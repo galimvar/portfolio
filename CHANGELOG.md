@@ -9,6 +9,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- Fond animé en mode aventure : nuit étoilée et brume.
+
 - Lien actif dans la navigation : la section en cours de lecture est mise en évidence et annoncée aux lecteurs d'écran.
 - En-tête collant en haut de l'écran pendant le défilement.
 

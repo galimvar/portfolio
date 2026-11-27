@@ -1,0 +1,60 @@
+/* Fixed behind the whole page; ignores clicks so it never blocks the content */
+.sky {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.star {
+	position: absolute;
+	border-radius: 50%;
+	background: var(--color-parchment);
+	box-shadow: 0 0 6px rgb(243 233 210 / 0.6);
+	opacity: 0.6;
+}
+
+.mist {
+	position: absolute;
+	left: -20%;
+	width: 140%;
+	height: 45%;
+	border-radius: 50%;
+	filter: blur(60px);
+}
+
+.mistFar {
+	top: 10%;
+	background: radial-gradient(ellipse at center, var(--color-border), transparent 70%);
+	opacity: 0.35;
+}
+
+.mistNear {
+	bottom: 0;
+	background: radial-gradient(ellipse at center, rgb(92 200 181 / 0.18), transparent 70%);
+	opacity: 0.4;
+}
+
+/*
+ * TODO(human): bring the sky to life.
+ *
+ * 1. Stars twinkle: write a @keyframes that varies their opacity, and apply it to .star.
+ *    Each star already has its own --duration and --delay (set in AnimatedBackground.jsx):
+ *    use them so the stars don't all blink together.
+ *
+ * 2. Mist drifts: write a @keyframes that slowly moves .mist horizontally, and apply it.
+ *    The near and far layers could move at different speeds or in opposite directions
+ *    (a parallax effect gives depth).
+ *
+ * 3. Respect visitors who asked their system to reduce motion:
+ *    inside @media (prefers-reduced-motion: reduce), the sky must stay still.
+ *
+ * To weigh:
+ * - Only animate `transform` and `opacity`: the browser hands them to the graphics card.
+ *   Animating `left`, `top` or `width` forces a page layout recalculation on every frame.
+ * - The background must stay discreet: the text in front has to remain easy to read.
+ * - Look at `animation-direction: alternate` and `animation-iteration-count: infinite`.
+ *
+ * Docs: https://developer.mozilla.org/fr/docs/Web/CSS/@keyframes
+ */

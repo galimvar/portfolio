@@ -52,6 +52,13 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 - Le lien de la section en cours de lecture est souligné en or et annoncé aux lecteurs d'écran (`aria-current="location"`).
 - Sur mobile, la navigation doit devenir **compacte** (bouton menu), pour que l'en-tête collant ne prenne pas l'espace de lecture. À faire dans une prochaine PR.
 
+## Fond animé
+
+- **Nuit étoilée et brume** : des étoiles qui scintillent doucement et deux nappes de brume qui dérivent lentement.
+- **Mode aventure uniquement.** L'accès direct reste épuré.
+- CSS seul, en animant uniquement `transform` et `opacity`. Le fond reste discret pour ne pas gêner la lecture.
+- Avec `prefers-reduced-motion`, le ciel reste immobile.
+
 ## Galimvar, point d'entrée de l'aventure
 
 En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite**. Au clic, il ouvre un petit menu :
