@@ -3,14 +3,10 @@ import { SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
 import ModeSwitch from './ModeSwitch'
 import styles from './Header.module.css'
-import { useActiveSection } from './useActiveSection'
 
-// Defined once, outside the component: a stable reference for useActiveSection's effect
-const SECTION_IDS = SECTIONS.map((section) => section.id)
-
-export default function Header() {
+/** @param {{ activeSectionId: string | null }} props - section being read (from Layout) */
+export default function Header({ activeSectionId }) {
 	const { isAdventure } = useMode()
-	const activeId = useActiveSection(SECTION_IDS)
 
 	return (
 		<header className={styles.header}>
@@ -27,7 +23,9 @@ export default function Header() {
 								to={`/#${section.id}`}
 								className={styles.link}
 								// Tells screen readers which section is being read
-								aria-current={activeId === section.id ? 'location' : undefined}
+								aria-current={
+									activeSectionId === section.id ? 'location' : undefined
+								}
 							>
 								{isAdventure ? section.scene : section.label}
 							</Link>

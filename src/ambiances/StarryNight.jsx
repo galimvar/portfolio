@@ -1,4 +1,4 @@
-import styles from './AnimatedBackground.module.css'
+import styles from './StarryNight.module.css'
 
 /**
  * Deterministic pseudo-random generator (Park-Miller).
@@ -26,10 +26,10 @@ const STARS = Array.from({ length: 70 }, (_, index) => ({
 	duration: 3 + random() * 4,
 }))
 
-/** Starry night with drifting mist, shown behind the page in adventure mode. */
-export default function AnimatedBackground() {
+/** Starry night with drifting mist: the oracle's temple (chapter 5), and the fallback ambiance. */
+export default function StarryNight() {
 	return (
-		<div className={styles.sky} aria-hidden="true" data-testid="animated-background">
+		<div className={styles.sky}>
 			{STARS.map((star) => (
 				<span
 					key={star.id}
