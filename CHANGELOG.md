@@ -9,6 +9,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- Navigation compacte sur mobile : un bouton « Menu » affiche les liens et l'interrupteur de mode.
+
 - Ambiance de l'auberge : une bougie dont la flamme vacille à l'approche de la souris ou du doigt.
 
 - Système d'ambiances en mode aventure : un décor animé par chapitre, chargé à la demande, avec la nuit étoilée comme premier décor.
