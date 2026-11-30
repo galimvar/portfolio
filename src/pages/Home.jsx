@@ -1,3 +1,4 @@
+import ProjectList from '../components/ProjectList'
 import { SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
 import styles from './Home.module.css'
@@ -39,7 +40,11 @@ export default function Home() {
 					<h2 id={`${section.id}-title`} className={styles.sectionTitle}>
 						{isAdventure ? section.scene : section.label}
 					</h2>
-					<p className={styles.placeholder}>Contenu à venir.</p>
+					{section.id === 'projets' ? (
+						<ProjectList />
+					) : (
+						<p className={styles.placeholder}>Contenu à venir.</p>
+					)}
 				</section>
 			))}
 		</>

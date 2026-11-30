@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Projets** : sept projets présentés en cartes, avec leur contexte, leurs technologies et les liens vers le code et la démo. En mode aventure, chaque projet devient une quête sur parchemin, avec le même contenu.
+
 ## [0.2.0] - 2026-11-30
 
 ### Ajouté

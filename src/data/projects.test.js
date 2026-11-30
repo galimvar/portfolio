@@ -33,6 +33,16 @@ describe('projects data', () => {
 		}
 	})
 
+	// Content rule (docs/design.md, "Cartes de projets"): a personal project is a solo project.
+	// getContextLabel relies on it and never reads teamSize for personal projects.
+	it('only has solo personal projects', () => {
+		for (const project of PROJECTS.filter(
+			(candidate) => candidate.context.kind === 'personal',
+		)) {
+			expect(project.context.teamSize, project.slug).toBe(1)
+		}
+	})
+
 	it('only links to https addresses', () => {
 		for (const project of PROJECTS) {
 			for (const url of Object.values(project.links).filter(Boolean)) {
