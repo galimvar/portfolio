@@ -7,11 +7,13 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
 ### Ajouté
 
-- **Projets** : sept projets présentés en cartes, avec leur contexte, leurs technologies et les liens vers le code et la démo. En mode aventure, chaque projet devient une quête sur parchemin, avec le même contenu.
-- **Filtres de projets** : par catégorie (frontend, backend) ou par technologie, un filtre à la fois. Le filtre est gardé dans l'adresse, pour partager une liste filtrée.
-- **Projets sur téléphone** : les cartes défilent au doigt sur une seule rangée et s'arrêtent sur chaque carte.
+- **Projets** : sept projets présentés en cartes, avec leur contexte (école ou perso, seul ou en équipe), leurs technologies et les liens vers le code et la démo. En mode aventure, chaque projet devient une quête sur parchemin, avec le même contenu.
+- **Filtres de projets** : par catégorie (frontend, backend) ou par technologie, un filtre à la fois. Les catégories sont déduites des technologies, et le filtre est gardé dans l'adresse, pour partager une liste filtrée.
+- **Projets sur téléphone** : les cartes défilent au doigt sur une seule rangée et s'arrêtent sur chaque carte. Ce défilement remplace le carrousel prévu dans les maquettes.
 
 ## [0.2.0] - 2026-11-30
 
@@ -46,7 +48,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/galimvar/portfolio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/galimvar/portfolio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/galimvar/portfolio/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/galimvar/portfolio/releases/tag/v0.1.0
