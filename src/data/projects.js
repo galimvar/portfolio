@@ -33,7 +33,7 @@ export const PROJECTS = [
 		title: 'AdaRemise',
 		context: { kind: 'school', teamSize: 3 },
 		summary:
-			"La gestion des stocks d'une remise : une API Express documentée avec Swagger, une base PostgreSQL et une interface React avec des graphiques.",
+			'Une application de gestion des stocks pour une recyclerie : une API Express documentée avec Swagger, une base PostgreSQL et une interface React avec des graphiques de suivi.',
 		technologies: ['react', 'javascript', 'node', 'express', 'sql', 'docker'],
 		links: { github: 'https://github.com/Ekkrog/Adaremise', demo: null },
 		description: null,
@@ -76,7 +76,8 @@ export const PROJECTS = [
 		slug: 'adataviz',
 		title: 'Adataviz',
 		context: { kind: 'school', teamSize: 1 },
-		summary: 'Les évènements culturels locaux, récupérés depuis une API et mis en page.',
+		summary:
+			"Les fêtes et manifestations de Loire-Atlantique, récupérées depuis l'open data du Département et présentées avec recherche.",
 		technologies: ['html-css', 'javascript', 'tests'],
 		links: {
 			github: 'https://github.com/galimvar/adataviz',
