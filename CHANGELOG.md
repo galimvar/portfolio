@@ -7,22 +7,16 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-30
+
 ### Ajouté
 
-- Navigation compacte sur mobile : un bouton « Menu » affiche les liens et l'interrupteur de mode.
-
-- Ambiance de l'auberge : une bougie dont la flamme vacille à l'approche de la souris ou du doigt.
-
-- Système d'ambiances en mode aventure : un décor animé par chapitre, chargé à la demande, avec la nuit étoilée comme premier décor.
-
-- Lien actif dans la navigation : la section en cours de lecture est mise en évidence et annoncée aux lecteurs d'écran.
-- En-tête collant en haut de l'écran pendant le défilement.
-
-- Squelette de l'application : routes `/`, `/projets/:slug` et page introuvable, en-tête, six sections.
-- Interrupteur entre le mode aventure et l'accès direct, qui change les noms des sections.
-- Tokens de design (palette, typographie, espacements) et polices auto-hébergées (Cinzel, Alegreya Sans).
-- `docs/design.md` : concept, modes de visite, chapitres, palette et typographie validés.
-- `CONTRIBUTING.md` : workflow Git, conventions de commit et processus de publication.
+- **Mode de visite** : un interrupteur entre le mode aventure, par défaut, et l'accès direct pour les visiteurs pressés. Les noms des sections changent selon le mode, et le choix est mémorisé, même si le stockage du navigateur est indisponible.
+- **Ambiances en mode aventure** : un décor animé par chapitre, chargé à la demande. Premiers décors : la nuit étoilée du temple de l'oracle, et la bougie de l'auberge, dont la flamme vacille à l'approche de la souris ou du doigt.
+- **Navigation** : un en-tête collant, le lien de la section en cours mis en évidence et annoncé aux lecteurs d'écran, et un menu compact sur mobile, utilisable au clavier.
+- **Squelette de l'application** : routes `/`, `/projets/:slug` et page introuvable, six sections, et un lien d'évitement « Aller au contenu ».
+- **Identité visuelle** : palette, typographie et espacements en variables CSS, polices auto-hébergées (Cinzel, Alegreya Sans), et animations désactivées avec `prefers-reduced-motion`.
+- **Documentation** : `docs/design.md` pour les décisions de design, et `CONTRIBUTING.md` pour le workflow Git et la publication.
 
 ## [0.1.1] - 2026-11-27
 
@@ -46,6 +40,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/galimvar/portfolio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/galimvar/portfolio/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/galimvar/portfolio/releases/tag/v0.1.0
