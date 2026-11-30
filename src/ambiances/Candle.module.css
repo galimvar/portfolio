@@ -3,11 +3,14 @@
 	inset: 0;
 }
 
-/* Bottom-left corner, out of the way of the text */
+/*
+ * Right side: texts are left-aligned with a limited width, so this area stays empty.
+ * Kept away from the bottom-right corner, reserved for Galimvar's floating portrait.
+ */
 .candle {
 	--agitation: 0; /* 0 = pointer far away, 1 = pointer on the flame (set by Candle.jsx) */
 	position: absolute;
-	left: clamp(1rem, 6vw, 5rem);
+	right: clamp(7rem, 14vw, 16rem);
 	bottom: 0;
 	width: 56px;
 	height: 220px;
@@ -97,11 +100,16 @@
 	}
 }
 
-/* Smaller candle on narrow screens, so it does not cover the text */
-@media (max-width: 40rem) {
+/*
+ * Narrow screens: texts take the full width, so the candle cannot avoid them.
+ * It becomes small and faded, a discreet presence in the corner.
+ */
+@media (max-width: 48rem) {
 	.candle {
-		scale: 0.7;
-		transform-origin: 0 100%;
+		right: 1rem;
+		scale: 0.6;
+		transform-origin: 100% 100%;
+		opacity: 0.4;
 	}
 }
 
