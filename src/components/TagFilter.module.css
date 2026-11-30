@@ -1,0 +1,60 @@
+.filter {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+/* First row: same pills as the mode switch, gold when active */
+.category {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	background: transparent;
+	color: var(--color-parchment);
+	font: 500 var(--text-sm) var(--font-body);
+	cursor: pointer;
+}
+
+.category[aria-pressed='true'] {
+	border-color: var(--color-gold);
+	background: var(--color-gold);
+	color: var(--color-ink);
+	font-weight: 700;
+}
+
+/* Second row, quieter: the technology tags of the cards, filled when active */
+.technology {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: transparent;
+	color: var(--color-text-muted);
+	font: 400 var(--text-sm) var(--font-body);
+	cursor: pointer;
+}
+
+.technology[aria-pressed='true'] {
+	border-color: var(--color-arcane);
+	background: var(--color-arcane);
+	color: var(--color-ink);
+	font-weight: 700;
+}
+
+.category:hover,
+.technology:hover {
+	border-color: var(--color-parchment);
+}
+
+.category:focus-visible,
+.technology:focus-visible {
+	outline: 2px solid var(--color-gold);
+	outline-offset: 2px;
+}

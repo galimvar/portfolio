@@ -98,6 +98,44 @@ Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom
 - Sur ordinateur, la carte est illustrée. Sur mobile, elle devient un sentier vertical.
 - Chaque lieu est un vrai lien, accessible au clavier et annoncé par les lecteurs d'écran (`aria-current="step"` sur l'étape en cours).
 
+## Cartes de projets
+
+Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
+
+|          | Accès direct                        | Mode aventure                              |
+| -------- | ----------------------------------- | ------------------------------------------ |
+| Fond     | Surface sombre, bordure             | Parchemin clair, accents en or bruni       |
+| Contexte | « Projet d'école · En équipe de 4 » | « Quête d'école · Compagnie de 4 »         |
+| Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
+
+- **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
+- **Liens** : « Code » (GitHub) et « Démo », seulement quand ils existent. Le lien vers la page projet s'ajoutera en v0.4.
+- **Taille de l'équipe en toutes lettres**, sans icône :
+
+  | Projet           | Accès direct                        | Mode aventure                      |
+  | ---------------- | ----------------------------------- | ---------------------------------- |
+  | École, en équipe | « Projet d'école · En équipe de n » | « Quête d'école · Compagnie de n » |
+  | École, seul      | « Projet d'école »                  | « Quête académique en solo »       |
+  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »      |
+
+  Un projet personnel est toujours un projet solo : un test d'intégrité des données le vérifie.
+
+## Filtres
+
+- **Un seul filtre actif à la fois** : choisir un filtre remplace le précédent, et « Tous » remet à zéro. Avec une sélection de projets, un recruteur pose une question à la fois (« montre-moi le backend »), et le résultat n'est jamais vide.
+- **Deux rangées** : d'abord « Tous » et les catégories (Frontend, Backend), en pastilles comme l'interrupteur de mode, en or quand elles sont actives. Ensuite, plus discrètes, les technologies utilisées par au moins un projet, en arcane quand elles sont actives.
+- **Les mêmes mots dans les deux modes.**
+- **Le filtre vit dans l'URL** (`/?tag=backend#projets`) : un lien filtré se partage et survit au rechargement. Un filtre inconnu dans l'URL est ignoré. Le bouton Retour quitte la page : il n'annule pas les filtres un par un.
+- Le nombre de projets affichés est annoncé aux lecteurs d'écran à chaque changement.
+
+## Défilement sur mobile
+
+Le carrousel des maquettes fil de fer est abandonné : avec une sélection de projets et des filtres, une grille montre tout d'un coup d'œil, alors qu'un carrousel cache des projets.
+
+- **Sur ordinateur**, la grille reste.
+- **Sur téléphone** (moins de 40rem), les cartes défilent au doigt sur une seule rangée, et s'aimantent sur chaque carte (`scroll-snap`, sans JavaScript). La carte suivante dépasse à droite, pour montrer qu'il y en a d'autres.
+- **La barre de défilement est fine**, couleur bordure sur fond transparent, et passe en or au survol. Sur un vrai téléphone, le système la superpose et l'efface de toute façon après le défilement.
+
 ## Objets secrets
 
 Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».
