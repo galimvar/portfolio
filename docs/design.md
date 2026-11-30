@@ -120,6 +120,14 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 
   Un projet personnel est toujours un projet solo : un test d'intégrité des données le vérifie.
 
+## Filtres
+
+- **Un seul filtre actif à la fois** : choisir un filtre remplace le précédent, et « Tous » remet à zéro. Avec une sélection de projets, un recruteur pose une question à la fois (« montre-moi le backend »), et le résultat n'est jamais vide.
+- **Deux rangées** : d'abord « Tous » et les catégories (Frontend, Backend), en pastilles comme l'interrupteur de mode, en or quand elles sont actives. Ensuite, plus discrètes, les technologies utilisées par au moins un projet, en arcane quand elles sont actives.
+- **Les mêmes mots dans les deux modes.**
+- **Le filtre vit dans l'URL** (`/?tag=backend#projets`) : un lien filtré se partage et survit au rechargement. Un filtre inconnu dans l'URL est ignoré. Le bouton Retour quitte la page : il n'annule pas les filtres un par un.
+- Le nombre de projets affichés est annoncé aux lecteurs d'écran à chaque changement.
+
 ## Objets secrets
 
 Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».
