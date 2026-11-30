@@ -14,6 +14,40 @@
 	list-style: none;
 }
 
+/*
+ * Phones: the cards scroll sideways instead of stacking (docs/design.md, "Défilement sur mobile").
+ * 40rem: below this width, the grid above only fits one column anyway.
+ */
+@media (max-width: 40rem) {
+	.grid {
+		/* A media query adds rules, it does not replace them: cancel the desktop columns */
+		grid-template-columns: none;
+		/* Each new card opens a new column, to the right, instead of a new row */
+		grid-auto-flow: column;
+		/* 85% of the width: the card stays readable and the next one peeks in from the right */
+		grid-auto-columns: 85%;
+		gap: var(--space-4);
+		/* The row is wider than the screen: let it scroll sideways */
+		overflow-x: auto;
+		/* Snap on the horizontal axis, always: the row never stops between two cards */
+		scroll-snap-type: x mandatory;
+		/* Room under the cards for the scrollbar, so it does not cover their bottom */
+		padding-bottom: var(--space-2);
+		/* A thin bar in the palette: thumb, then track (Baseline 2024; older browsers keep their own bar) */
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-border) transparent;
+	}
+
+	.grid:hover {
+		scrollbar-color: var(--color-gold) transparent;
+	}
+
+	.grid > li {
+		/* Each card's snap point is its left edge */
+		scroll-snap-align: start;
+	}
+}
+
 .status {
 	margin: 0;
 	color: var(--color-text-muted);

@@ -128,6 +128,14 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 - **Le filtre vit dans l'URL** (`/?tag=backend#projets`) : un lien filtré se partage et survit au rechargement. Un filtre inconnu dans l'URL est ignoré. Le bouton Retour quitte la page : il n'annule pas les filtres un par un.
 - Le nombre de projets affichés est annoncé aux lecteurs d'écran à chaque changement.
 
+## Défilement sur mobile
+
+Le carrousel des maquettes fil de fer est abandonné : avec une sélection de projets et des filtres, une grille montre tout d'un coup d'œil, alors qu'un carrousel cache des projets.
+
+- **Sur ordinateur**, la grille reste.
+- **Sur téléphone** (moins de 40rem), les cartes défilent au doigt sur une seule rangée, et s'aimantent sur chaque carte (`scroll-snap`, sans JavaScript). La carte suivante dépasse à droite, pour montrer qu'il y en a d'autres.
+- **La barre de défilement est fine**, couleur bordure sur fond transparent, et passe en or au survol. Sur un vrai téléphone, le système la superpose et l'efface de toute façon après le défilement.
+
 ## Objets secrets
 
 Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».
