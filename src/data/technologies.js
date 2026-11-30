@@ -30,18 +30,14 @@ export const CATEGORIES = {
  * @returns {string[]} keys of CATEGORIES, e.g. ['frontend', 'backend']
  */
 export function getCategories(technologyIds) {
-	// TODO(human): deduce the categories from the technologies.
-	//
-	// Examples of what the function must return:
-	//   ['react', 'javascript']           → ['frontend']
-	//   ['java', 'spring-boot']           → ['backend']
-	//   ['react', 'express', 'sql']       → ['frontend', 'backend']   (a fullstack project)
-	//   ['javascript', 'tests']           → []                       (no category)
-	//
-	// To weigh:
-	// - Each category must appear only once, even if several technologies share it.
-	// - What if an id is not in TECHNOLOGIES (a typo in the data)?
-	// - Keep a stable order (frontend before backend): the filter buttons will rely on it.
-	void technologyIds
-	return []
+	const foundCategories = new Set()
+
+	for (const id of technologyIds) {
+		const category = TECHNOLOGIES[id]?.category
+		if (category) {
+			foundCategories.add(category)
+		}
+	}
+
+	return Object.keys(CATEGORIES).filter((categoryKey) => foundCategories.has(categoryKey))
 }
