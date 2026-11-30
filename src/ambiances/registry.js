@@ -21,6 +21,7 @@ export const FALLBACK_AMBIANCE = 'starryNight'
  * a visitor only downloads the decor they actually reach.
  */
 export const AMBIANCE_COMPONENTS = {
+	candle: lazy(() => import('./Candle')),
 	starryNight: lazy(() => import('./StarryNight')),
 }
 
