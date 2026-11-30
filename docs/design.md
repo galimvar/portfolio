@@ -50,7 +50,7 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 
 - L'en-tête est **collant** sur tous les écrans : il reste en haut pendant le défilement.
 - Le lien de la section en cours de lecture est souligné en or et annoncé aux lecteurs d'écran (`aria-current="location"`).
-- Sur mobile, la navigation doit devenir **compacte** (bouton menu), pour que l'en-tête collant ne prenne pas l'espace de lecture. À faire dans une prochaine PR.
+- Sous 60rem, la navigation devient **compacte** : un bouton « Menu » affiche les liens et l'interrupteur de mode, qui ne tient plus sur la première ligne. Échap ferme le menu et rend le focus au bouton, et choisir un lien le ferme.
 
 ## Ambiances
 
