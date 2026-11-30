@@ -35,4 +35,15 @@ describe('Visit mode', () => {
 		await user.click(screen.getByRole('button', { name: 'Mode aventure' }))
 		expect(within(nav).getByRole('link', { name: 'Les exploits' })).toBeInTheDocument()
 	})
+
+	it('shows the ambiance stage in adventure mode only', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Mode aventure' }))
+		expect(screen.getByTestId('ambiance')).toBeInTheDocument()
+
+		await user.click(screen.getByRole('button', { name: 'Accès direct' }))
+		expect(screen.queryByTestId('ambiance')).not.toBeInTheDocument()
+	})
 })

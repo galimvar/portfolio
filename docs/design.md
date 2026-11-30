@@ -52,6 +52,37 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 - Le lien de la section en cours de lecture est souligné en or et annoncé aux lecteurs d'écran (`aria-current="location"`).
 - Sur mobile, la navigation doit devenir **compacte** (bouton menu), pour que l'en-tête collant ne prenne pas l'espace de lecture. À faire dans une prochaine PR.
 
+## Ambiances
+
+Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le contenu. Les décors n'existent qu'en **mode aventure** : l'accès direct reste épuré.
+
+| Chapitre                     | Lieu                    | Ambiance                                                                            | Interaction                                                             |
+| ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1 · La rencontre             | L'auberge               | Une bougie de cire, lumière chaude                                                  | La flamme vacille quand la souris s'approche                            |
+| 2 · Les origines             | Le village natal        | Ciel bleu, nuages, oiseaux qui passent, branches qui dépassent des bords de l'écran | Les branches bougent avec le vent et la souris, et perdent des feuilles |
+| 3 · Les pouvoirs             | La tour du mage         | Motifs runiques magiques                                                            | —                                                                       |
+| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                         | —                                                                       |
+| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                    | Une étoile filante au clic                                              |
+| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                    | —                                                                       |
+
+Règles :
+
+- **Le décor change pendant le voyage** sur la carte, entre deux chapitres. En attendant que le voyage existe (v0.5), il change avec la section en cours de lecture, par un fondu.
+- **Sur mobile, le toucher remplace la souris** : la flamme vacille là où l'on touche, une étoile filante part du doigt.
+- **Performance** : CSS en priorité, en animant uniquement `transform` et `opacity`. Chaque décor n'est téléchargé que lorsqu'il est affiché.
+- **Lisibilité** : un décor reste discret, et le texte devant doit rester facile à lire.
+- **`prefers-reduced-motion`** : les décors restent immobiles, et les interactions sont désactivées.
+- Tant qu'un décor n'est pas construit, la nuit étoilée le remplace.
+
+## Écran d'ouverture
+
+À l'arrivée en mode aventure, un **cercle runique** apparaît, tourne, puis disparaît. Un **parchemin brûle** ensuite pour révéler le premier chapitre.
+
+- Court (2 à 3 secondes) et passable d'un clic ou d'une touche.
+- Joué **à la première visite seulement**, et **en mode aventure seulement**.
+- Supprimé avec `prefers-reduced-motion`.
+- Il ne doit jamais retarder l'accès au contenu.
+
 ## Galimvar, point d'entrée de l'aventure
 
 En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite**. Au clic, il ouvre un petit menu :

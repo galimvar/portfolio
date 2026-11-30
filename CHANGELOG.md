@@ -9,6 +9,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- Système d'ambiances en mode aventure : un décor animé par chapitre, chargé à la demande, avec la nuit étoilée comme premier décor.
+
 - Lien actif dans la navigation : la section en cours de lecture est mise en évidence et annoncée aux lecteurs d'écran.
 - En-tête collant en haut de l'écran pendant le défilement.
 

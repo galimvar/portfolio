@@ -15,3 +15,6 @@ export const SECTIONS = [
 		place: 'La porte du village',
 	},
 ]
+
+/** Section ids in page order. A stable reference, safe to use as a hook dependency. */
+export const SECTION_IDS = SECTIONS.map((section) => section.id)
