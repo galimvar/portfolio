@@ -98,6 +98,28 @@ Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom
 - Sur ordinateur, la carte est illustrée. Sur mobile, elle devient un sentier vertical.
 - Chaque lieu est un vrai lien, accessible au clavier et annoncé par les lecteurs d'écran (`aria-current="step"` sur l'étape en cours).
 
+## Cartes de projets
+
+Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
+
+|          | Accès direct                        | Mode aventure                              |
+| -------- | ----------------------------------- | ------------------------------------------ |
+| Fond     | Surface sombre, bordure             | Parchemin clair, accents en or bruni       |
+| Contexte | « Projet d'école · En équipe de 4 » | « Quête d'école · Compagnie de 4 »         |
+| Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
+
+- **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
+- **Liens** : « Code » (GitHub) et « Démo », seulement quand ils existent. Le lien vers la page projet s'ajoutera en v0.4.
+- **Taille de l'équipe en toutes lettres**, sans icône :
+
+  | Projet           | Accès direct                        | Mode aventure                      |
+  | ---------------- | ----------------------------------- | ---------------------------------- |
+  | École, en équipe | « Projet d'école · En équipe de n » | « Quête d'école · Compagnie de n » |
+  | École, seul      | « Projet d'école »                  | « Quête académique en solo »       |
+  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »      |
+
+  Un projet personnel est toujours un projet solo : un test d'intégrité des données le vérifie.
+
 ## Objets secrets
 
 Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».

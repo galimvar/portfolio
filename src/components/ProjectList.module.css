@@ -1,0 +1,14 @@
+.grid {
+	display: grid;
+	/* As many 20rem columns as fit; min() keeps a single column from overflowing a phone */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.status {
+	margin: 0;
+	color: var(--color-text-muted);
+}
