@@ -13,8 +13,8 @@ describe('ambiance registry', () => {
 	})
 
 	it('falls back when the ambiance is not built yet', () => {
-		// 'candle' is planned for the inn, but not built yet
-		expect(getAmbianceName('accueil')).toBe(FALLBACK_AMBIANCE)
+		// 'village' is planned for the home village, but not built yet
+		expect(getAmbianceName('profil')).toBe(FALLBACK_AMBIANCE)
 	})
 
 	it('falls back when no chapter is active', () => {
