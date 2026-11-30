@@ -1,3 +1,9 @@
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
 .grid {
 	display: grid;
 	/* As many 20rem columns as fit; min() keeps a single column from overflowing a phone */
