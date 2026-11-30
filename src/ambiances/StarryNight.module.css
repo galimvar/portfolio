@@ -11,6 +11,7 @@
 	background: var(--color-parchment);
 	box-shadow: 0 0 6px rgb(243 233 210 / 0.6);
 	opacity: 0.6;
+	animation: pulse var(--duration) ease-in-out calc(var(--delay) * -1) infinite alternate;
 }
 
 .mist {
@@ -26,33 +27,37 @@
 	top: 10%;
 	background: radial-gradient(ellipse at center, var(--color-border), transparent 70%);
 	opacity: 0.35;
+	animation: drift 60s ease-in-out -20s infinite alternate;
 }
 
 .mistNear {
 	bottom: 0;
 	background: radial-gradient(ellipse at center, rgb(92 200 181 / 0.18), transparent 70%);
 	opacity: 0.4;
+	animation: drift 40s ease-in-out -10s infinite alternate-reverse;
 }
 
-/*
- * TODO(human): bring the sky to life.
- *
- * 1. Stars twinkle: write a @keyframes that varies their opacity, and apply it to .star.
- *    Each star already has its own --duration and --delay (set in AnimatedBackground.jsx):
- *    use them so the stars don't all blink together.
- *
- * 2. Mist drifts: write a @keyframes that slowly moves .mist horizontally, and apply it.
- *    The near and far layers could move at different speeds or in opposite directions
- *    (a parallax effect gives depth).
- *
- * 3. Respect visitors who asked their system to reduce motion:
- *    inside @media (prefers-reduced-motion: reduce), the sky must stay still.
- *
- * To weigh:
- * - Only animate `transform` and `opacity`: the browser hands them to the graphics card.
- *   Animating `left`, `top` or `width` forces a page layout recalculation on every frame.
- * - The background must stay discreet: the text in front has to remain easy to read.
- * - Look at `animation-direction: alternate` and `animation-iteration-count: infinite`.
- *
- * Docs: https://developer.mozilla.org/fr/docs/Web/CSS/@keyframes
- */
+@keyframes pulse {
+	from {
+		opacity: 0.2;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(8%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.star,
+	.mist {
+		animation: none;
+	}
+}
