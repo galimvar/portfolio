@@ -11,7 +11,8 @@
  * - technologies: keys of TECHNOLOGIES (src/data/technologies.js)
  * - links: { github: string | null, demo: string | null }
  * - description, role, challenge, learned: project page texts (v0.4)
- * - screenshots: { desktop: string[], mobile: string[] } (v0.4)
+ * - screenshots: { desktop: Screenshot[], mobile: Screenshot[] } (v0.4), where a Screenshot is
+ *   { src, alt, width, height, caption? }: width and height reserve the room before the image loads
  */
 export const PROJECTS = [
 	{

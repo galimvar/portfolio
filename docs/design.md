@@ -105,20 +105,44 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 |          | Accès direct                        | Mode aventure                              |
 | -------- | ----------------------------------- | ------------------------------------------ |
 | Fond     | Surface sombre, bordure             | Parchemin clair, accents en or bruni       |
-| Contexte | « Projet d'école · En équipe de 4 » | « Quête d'école · Compagnie de 4 »         |
+| Contexte | « Projet d'école · En équipe de 4 » | « Quête académique · Compagnie de 4 »      |
 | Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
 
 - **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
 - **Liens** : « Code » (GitHub) et « Démo », seulement quand ils existent. Le lien vers la page projet s'ajoutera en v0.4.
 - **Taille de l'équipe en toutes lettres**, sans icône :
 
-  | Projet           | Accès direct                        | Mode aventure                      |
-  | ---------------- | ----------------------------------- | ---------------------------------- |
-  | École, en équipe | « Projet d'école · En équipe de n » | « Quête d'école · Compagnie de n » |
-  | École, seul      | « Projet d'école »                  | « Quête académique en solo »       |
-  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »      |
+  | Projet           | Accès direct                        | Mode aventure                         |
+  | ---------------- | ----------------------------------- | ------------------------------------- |
+  | École, en équipe | « Projet d'école · En équipe de n » | « Quête académique · Compagnie de n » |
+  | École, seul      | « Projet d'école en solo »          | « Quête académique en solo »          |
+  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »         |
 
   Un projet personnel est toujours un projet solo : un test d'intégrité des données le vérifie.
+
+## Page projet
+
+Maquettes E1 (accès direct) et E2 (mode aventure), à l'adresse `/projets/:slug`.
+
+De haut en bas :
+
+1. **Retour à la liste**, en haut et en bas de la page.
+2. **En-tête** : contexte, titre, phrase de la carte, technologies, boutons « Voir le code » et « Voir la démo » quand ils existent.
+3. **Captures** avant les textes : un recruteur regarde d'abord les images. La capture ordinateur en grand, la capture téléphone à côté, chacune avec une légende.
+4. **Quatre blocs de texte**, affichés seulement s'ils sont rédigés :
+
+   | Champ         | Accès direct       | Mode aventure              |
+   | ------------- | ------------------ | -------------------------- |
+   | `description` | Le projet          | La quête                   |
+   | `role`        | Mon rôle           | Mon rôle dans la compagnie |
+   | `challenge`   | La difficulté      | L'épreuve                  |
+   | `learned`     | Ce que j'ai appris | La récompense              |
+
+5. **Projet précédent / suivant** (« Quête précédente / suivante » en aventure), dans l'ordre d'affichage des projets. La liste **boucle** : après le dernier projet vient le premier. Un projet seul n'a pas de voisin.
+
+- En accès direct, les textes sont des cartes sombres. En mode aventure, toute la page est **un seul parchemin**, le récit de la quête, avec le chapitre en surtitre et « Retour au panneau de la guilde ».
+- L'onglet du navigateur porte le nom du projet.
+- Un projet inconnu affiche « Projet introuvable » et le lien de retour.
 
 ## Filtres
 
