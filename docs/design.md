@@ -142,6 +142,7 @@ De haut en bas :
 
 - **Le filtre suit le visiteur** dans l'adresse : la carte mène à `/projets/viassist?tag=react`, précédent et suivant gardent le `?tag`, et le retour mène à `/?tag=react#projets`, la liste filtrée.
 
+- **Les textes** : 2 à 4 phrases par bloc (600 caractères au plus), écrits à la première personne. « Mon rôle » n'existe que pour les projets d'équipe : il distingue ce que Rémy a codé de ce que l'équipe a fait. Des tests d'intégrité vérifient ces règles.
 - En accès direct, les textes sont des cartes sombres. En mode aventure, toute la page est **un seul parchemin**, le récit de la quête, avec le chapitre en surtitre et « Retour au panneau de la guilde ».
 - L'onglet du navigateur porte le nom du projet.
 - Un projet inconnu affiche « Projet introuvable » et le lien de retour.

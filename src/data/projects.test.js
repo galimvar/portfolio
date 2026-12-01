@@ -43,6 +43,40 @@ describe('projects data', () => {
 		}
 	})
 
+	// Content rules (docs/design.md, "Page projet"): every page tells its story in short blocks,
+	// and "Mon rôle" only exists for team projects (alone, the answer would be "everything")
+	describe('project page texts', () => {
+		const MAX_LENGTH = 600 // about 4 sentences: a recruiter skims
+
+		it('gives every project a description, a challenge and what was learned', () => {
+			for (const project of PROJECTS) {
+				for (const field of ['description', 'challenge', 'learned']) {
+					expect(project[field], `${project.slug}.${field}`).toEqual(expect.any(String))
+					expect(project[field].trim(), `${project.slug}.${field}`).not.toBe('')
+				}
+			}
+		})
+
+		it('gives a role to team projects only', () => {
+			for (const project of PROJECTS) {
+				if (project.context.teamSize > 1) {
+					expect(project.role, `${project.slug}.role`).toEqual(expect.any(String))
+				} else {
+					expect(project.role, `${project.slug}.role`).toBeNull()
+				}
+			}
+		})
+
+		it('keeps every text short', () => {
+			for (const project of PROJECTS) {
+				for (const field of ['description', 'role', 'challenge', 'learned']) {
+					const length = project[field]?.length ?? 0
+					expect(length, `${project.slug}.${field}`).toBeLessThanOrEqual(MAX_LENGTH)
+				}
+			}
+		})
+	})
+
 	it('only links to https addresses', () => {
 		for (const project of PROJECTS) {
 			for (const url of Object.values(project.links).filter(Boolean)) {
