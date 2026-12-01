@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom'
 import AmbianceStage from '../ambiances/AmbianceStage'
 import { SECTION_IDS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
+import GalimvarMenu from './GalimvarMenu'
 import Header from './Header'
 import styles from './Layout.module.css'
 import { useActiveSection } from './useActiveSection'
@@ -24,6 +25,8 @@ export default function Layout() {
 			<main id="contenu" className={styles.main}>
 				<Outlet />
 			</main>
+			{/* After the content in the reading order: a keyboard user meets the page first */}
+			{isAdventure && <GalimvarMenu />}
 		</div>
 	)
 }
