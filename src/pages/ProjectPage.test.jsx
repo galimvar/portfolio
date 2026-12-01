@@ -1,14 +1,10 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PROJECTS } from '../data/projects'
 import { renderApp } from '../test/renderApp'
 
 const [first, second, third] = PROJECTS
 
-/*
- * Red until the TODO(human) of ProjectPage (loading) and getAdjacentProjects are written:
- * they describe what your code must do.
- */
 describe('ProjectPage', () => {
 	it('announces the loading, then shows the project', async () => {
 		renderApp(`/projets/${second.slug}`)
@@ -54,5 +50,18 @@ describe('ProjectPage', () => {
 		expect(
 			await screen.findByRole('heading', { level: 1, name: second.title }),
 		).toBeInTheDocument()
+	})
+
+	it('keeps the filter on the way back and between projects', async () => {
+		renderApp(`/projets/${first.slug}?tag=backend`)
+		await screen.findByRole('heading', { level: 1, name: first.title })
+
+		for (const backLink of screen.getAllByRole('link', { name: /Retour/ })) {
+			expect(backLink).toHaveAttribute('href', '/?tag=backend#projets')
+		}
+		const nav = screen.getByRole('navigation', { name: 'Autres projets' })
+		for (const link of within(nav).getAllByRole('link')) {
+			expect(link.getAttribute('href')).toMatch(/\?tag=backend$/)
+		}
 	})
 })

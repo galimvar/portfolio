@@ -1,3 +1,4 @@
+import { filterProjects } from '../data/filterProjects'
 import { PROJECTS } from '../data/projects'
 import { getProjectBySlug, getProjectPage, getProjects } from './projectsService'
 
@@ -36,5 +37,18 @@ describe('projectsService', () => {
 
 	it('returns no page for an unknown slug', async () => {
 		expect(await getProjectPage('does-not-exist')).toBeNull()
+	})
+
+	// Red until the TODO(human) of getProjectPage is written
+	it('takes the neighbours among the filtered projects', async () => {
+		// The last backend project: among all projects, its neighbours are not backend ones
+		const backend = filterProjects(PROJECTS, 'backend')
+		const first = backend[0]
+		const beforeLast = backend.at(-2)
+		const last = backend.at(-1)
+		const page = await getProjectPage(last.slug, 'backend')
+
+		expect(page.previous).toEqual({ slug: beforeLast.slug, title: beforeLast.title })
+		expect(page.next).toEqual({ slug: first.slug, title: first.title })
 	})
 })

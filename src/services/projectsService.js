@@ -1,5 +1,6 @@
 import { getAdjacentProjects } from '../data/adjacentProjects'
 import { PROJECTS } from '../data/projects'
+import { filterProjects } from '../data/filterProjects'
 
 /*
  * The only entry point to projects data.
@@ -27,15 +28,20 @@ export async function getProjectBySlug(slug) {
  * Everything a project page needs, in one call: the project and its neighbours.
  *
  * @param {string} slug
+ * @param {string | null} tag - the filter of the list the visitor came from (a valid
+ *   filter tag, see isFilterTag), or null: the neighbours are taken among the filtered projects
  * @returns {Promise<{ project: object, previous: object | null, next: object | null } | null>}
  *   null if no project has this slug. The neighbours only carry what a link needs.
  */
-export async function getProjectPage(slug) {
+export async function getProjectPage(slug, tag = null) {
 	const project = await getProjectBySlug(slug)
 	if (!project) {
 		return null
 	}
-	const { previous, next } = getAdjacentProjects(PROJECTS, slug)
+
+	const filteredProjects = filterProjects(PROJECTS, tag)
+	const { previous, next } = getAdjacentProjects(filteredProjects, slug)
+
 	return { project, previous: toLink(previous), next: toLink(next) }
 }
 

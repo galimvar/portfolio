@@ -109,7 +109,7 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 | Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
 
 - **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
-- **Liens** : « Code » (GitHub) et « Démo », seulement quand ils existent. Le lien vers la page projet s'ajoutera en v0.4.
+- **Liens** : d'abord un bouton plein « Voir le projet → » (« Lire la quête → » en aventure) vers la page projet, l'action principale de la carte. Puis « Code » (GitHub) et « Démo », seulement quand ils existent, en liens simples. Seul le bouton mène à la page : la carte entière n'est pas cliquable.
 - **Taille de l'équipe en toutes lettres**, sans icône :
 
   | Projet           | Accès direct                        | Mode aventure                         |
@@ -138,7 +138,9 @@ De haut en bas :
    | `challenge`   | La difficulté      | L'épreuve                  |
    | `learned`     | Ce que j'ai appris | La récompense              |
 
-5. **Projet précédent / suivant** (« Quête précédente / suivante » en aventure), dans l'ordre d'affichage des projets. La liste **boucle** : après le dernier projet vient le premier. Un projet seul n'a pas de voisin.
+5. **Projet précédent / suivant** (« Quête précédente / suivante » en aventure), dans l'ordre d'affichage des projets. La liste **boucle** : après le dernier projet vient le premier. Un projet seul n'a pas de voisin. Venu d'une liste filtrée, on ne parcourt que **les projets du filtre**. Une adresse bricolée dont le projet n'est pas dans le filtre (`/projets/viassist?tag=python`) affiche le projet, sans voisins.
+
+- **Le filtre suit le visiteur** dans l'adresse : la carte mène à `/projets/viassist?tag=react`, précédent et suivant gardent le `?tag`, et le retour mène à `/?tag=react#projets`, la liste filtrée.
 
 - En accès direct, les textes sont des cartes sombres. En mode aventure, toute la page est **un seul parchemin**, le récit de la quête, avec le chapitre en surtitre et « Retour au panneau de la guilde ».
 - L'onglet du navigateur porte le nom du projet.
