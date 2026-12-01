@@ -4,8 +4,10 @@ import { getContextLabel, PAGE_SECTIONS } from '../content/projectLabels'
 import { SECTIONS } from '../content/sections'
 import { TECHNOLOGIES } from '../data/technologies'
 import { useMode } from '../mode/ModeContext'
-import styles from './ProjectPage.module.css'
+import { projectPath, projectsPath } from '../components/projectPaths'
+import { useTagParam } from '../components/useTagParam'
 import { getProjectPage } from '../services/projectsService'
+import styles from './ProjectPage.module.css'
 
 const projectsSection = SECTIONS.find((section) => section.id === 'projets')
 const chapterNumber = SECTIONS.indexOf(projectsSection) + 1
@@ -13,40 +15,44 @@ const chapterNumber = SECTIONS.indexOf(projectsSection) + 1
 /** One project, in detail: /projets/:slug */
 export default function ProjectPage() {
 	const { slug } = useParams()
+	// The list's filter, if the visitor came from a filtered list: kept on every link of the page
+	const [activeTag] = useTagParam()
 	const { isAdventure } = useMode()
+	// The address this page answers: the slug, and the filter that picks the neighbours
+	const path = projectPath(slug, activeTag)
 	// What the page shows, one of:
 	//   { status: 'loading' }                                  before the first answer
-	//   { status: 'not-found', slug }
-	//   { status: 'loaded', slug, project, previous, next }    (what getProjectPage returns)
-	// The answer keeps its slug: when the URL moves on, the render sees the page is stale.
+	//   { status: 'not-found', path }
+	//   { status: 'loaded', path, project, previous, next }    (what getProjectPage returns)
+	// The answer keeps its path: when the URL moves on, the render sees the page is stale.
 	const [page, setPage] = useState({ status: 'loading' })
 
 	useEffect(() => {
 		let isCurrent = true
-		getProjectPage(slug).then((result) => {
+		getProjectPage(slug, activeTag).then((result) => {
 			if (!isCurrent) return
 			if (result === null) {
-				setPage({ status: 'not-found', slug })
+				setPage({ status: 'not-found', path })
 			} else {
-				setPage({ status: 'loaded', slug, ...result })
+				setPage({ status: 'loaded', path, ...result })
 			}
 		})
 
 		return () => {
 			isCurrent = false
 		}
-	}, [slug])
+	}, [slug, activeTag, path])
 
 	const backLabel = isAdventure ? 'Retour au panneau de la guilde' : 'Retour aux projets'
 	const backLink = (
-		<Link to="/#projets" className={styles.back}>
+		<Link to={projectsPath(activeTag)} className={styles.back}>
 			<span aria-hidden="true">← </span>
 			{backLabel}
 		</Link>
 	)
 
 	// Still loading, or the page belongs to the project we just left ("Projet suivant")
-	if (page.status === 'loading' || page.slug !== slug) {
+	if (page.status === 'loading' || page.path !== path) {
 		return (
 			<p role="status" className={styles.status}>
 				Chargement du projet…
@@ -158,7 +164,7 @@ export default function ProjectPage() {
 
 			<nav aria-label="Autres projets" className={styles.neighbours}>
 				{previous && (
-					<Link to={`/projets/${previous.slug}`} className={styles.previous}>
+					<Link to={projectPath(previous.slug, activeTag)} className={styles.previous}>
 						<span className={styles.neighbourLabel}>
 							{isAdventure ? 'Quête précédente' : 'Projet précédent'}
 						</span>
@@ -169,7 +175,7 @@ export default function ProjectPage() {
 					</Link>
 				)}
 				{next && (
-					<Link to={`/projets/${next.slug}`} className={styles.next}>
+					<Link to={projectPath(next.slug, activeTag)} className={styles.next}>
 						<span className={styles.neighbourLabel}>
 							{isAdventure ? 'Quête suivante' : 'Projet suivant'}
 						</span>

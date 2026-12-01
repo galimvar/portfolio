@@ -1,13 +1,19 @@
 import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { PROJECTS } from '../data/projects'
 import ProjectCard from './ProjectCard'
 
 const viassist = PROJECTS.find((project) => project.slug === 'viassist')
 const adaquiz = PROJECTS.find((project) => project.slug === 'adaquiz')
 
+// The card holds a router Link: it needs a router around it
+function renderCard(props) {
+	return render(<ProjectCard isAdventure={false} {...props} />, { wrapper: MemoryRouter })
+}
+
 describe('ProjectCard', () => {
 	it('shows the title, the summary and the technology names', () => {
-		render(<ProjectCard project={viassist} isAdventure={false} />)
+		renderCard({ project: viassist })
 
 		expect(screen.getByRole('heading', { level: 3, name: "Vi'Assist" })).toBeInTheDocument()
 		expect(screen.getByText(viassist.summary)).toBeInTheDocument()
@@ -20,7 +26,7 @@ describe('ProjectCard', () => {
 	})
 
 	it('only shows the links the project has', () => {
-		render(<ProjectCard project={viassist} isAdventure={false} />)
+		renderCard({ project: viassist })
 
 		expect(screen.getByRole('link', { name: /Code de Vi'Assist/ })).toHaveAttribute(
 			'href',
@@ -30,7 +36,7 @@ describe('ProjectCard', () => {
 	})
 
 	it('shows a demo link when there is one', () => {
-		render(<ProjectCard project={adaquiz} isAdventure={false} />)
+		renderCard({ project: adaquiz })
 
 		expect(screen.getByRole('link', { name: /Démo de AdaQuiz/ })).toHaveAttribute(
 			'href',
@@ -38,10 +44,32 @@ describe('ProjectCard', () => {
 		)
 	})
 
-	it('shows the same content in both modes', () => {
-		const { container, rerender } = render(
-			<ProjectCard project={viassist} isAdventure={false} />,
+	it('leads to the project page', () => {
+		renderCard({ project: viassist })
+
+		expect(screen.getByRole('link', { name: "Voir le projet Vi'Assist" })).toHaveAttribute(
+			'href',
+			'/projets/viassist',
 		)
+	})
+
+	it('carries the active filter to the project page', () => {
+		renderCard({ project: viassist, activeTag: 'react' })
+
+		expect(screen.getByRole('link', { name: /Voir le projet/ })).toHaveAttribute(
+			'href',
+			'/projets/viassist?tag=react',
+		)
+	})
+
+	it('reads the quest in adventure mode', () => {
+		renderCard({ project: viassist, isAdventure: true })
+
+		expect(screen.getByRole('link', { name: "Lire la quête Vi'Assist" })).toBeInTheDocument()
+	})
+
+	it('shows the same content in both modes', () => {
+		const { container, rerender } = renderCard({ project: viassist })
 		const linksInDirect = screen.getAllByRole('link').length
 		const itemsInDirect = container.querySelectorAll('li').length
 
