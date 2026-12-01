@@ -7,12 +7,18 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
 ### Ajouté
 
-- **Captures des projets** : des captures sur ordinateur et sur téléphone pour Vi'Assist, AdaRemise, AdaQuiz et Adataviz, au format WebP, chacune avec un texte alternatif et une légende.
-- **Textes des pages projet** : pour chaque projet, le projet, la difficulté et ce que j'ai appris, plus mon rôle pour les projets d'équipe.
-- **Lien vers la page projet** : chaque carte a un bouton « Voir le projet » (« Lire la quête » en aventure). Le filtre actif suit le visiteur : précédent et suivant ne parcourent que les projets filtrés, et le retour ramène à la liste filtrée.
 - **Page projet** : chaque projet a sa page, avec ses technologies, ses liens, ses captures et le récit du projet (le projet, mon rôle, la difficulté, ce que j'ai appris), ainsi que des liens vers le projet précédent et le suivant. En mode aventure, la page devient le récit de la quête, sur parchemin.
+- **Lien vers la page projet** : chaque carte a un bouton « Voir le projet » (« Lire la quête » en aventure). Le filtre actif suit le visiteur : précédent et suivant ne parcourent que les projets filtrés, et le retour ramène à la liste filtrée.
+- **Textes des pages projet** : pour chaque projet, le projet, la difficulté et ce que j'ai appris, plus mon rôle pour les projets d'équipe.
+- **Captures des projets** : des captures sur ordinateur et sur téléphone pour Vi'Assist, AdaRemise, AdaQuiz et Adataviz, au format WebP, chacune avec un texte alternatif et une légende.
+
+### Modifié
+
+- **Adalgo** : le lien « Code » mène à une copie publique du dépôt, l'original de l'école étant privé.
 
 ### Retiré
 
@@ -59,7 +65,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/galimvar/portfolio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/galimvar/portfolio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/galimvar/portfolio/compare/v0.1.0...v0.1.1
