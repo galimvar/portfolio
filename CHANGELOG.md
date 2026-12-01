@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Galimvar** : en mode aventure, le portrait de Galimvar, le mage arpenteur, flotte en bas à droite, entouré de son armure de mage. Il ouvre un menu en arc de sorts sur ordinateur, et en panneau sur téléphone. Première entrée : passer en accès direct.
+
 ## [0.4.0] - 2026-12-01
 
 ### Ajouté

@@ -85,13 +85,22 @@ Règles :
 
 ## Galimvar, point d'entrée de l'aventure
 
-En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite**. Au clic, il ouvre un petit menu :
+En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite** (84 px, 64 px sur téléphone), entouré d'un halo turquoise : son **armure de mage**, qui pulse lentement. Au clic, il ouvre un petit menu :
 
-- **Carte** : ouvre la carte de l'aventure ;
-- **Objets trouvés** : affiche les objets secrets découverts (n / 3) ;
-- **Mode** : bascule vers l'accès direct.
+- **Carte** : ouvre la carte de l'aventure (#49) ;
+- **Objets trouvés** : affiche les objets secrets découverts (n / 3) (#52) ;
+- **Revoir la visite guidée** (#51) ;
+- **Passer en accès direct**.
 
-Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom accessible (« Menu de Galimvar ») et indique s'il est ouvert (`aria-expanded`). L'interrupteur de mode reste aussi visible dans l'en-tête.
+Chaque entrée arrive avec l'issue de sa fonctionnalité : le menu n'affiche jamais un bouton qui ne mène nulle part.
+
+- **Sur ordinateur, un arc de sorts** (maquette F3) : des boutons ronds en éventail autour du portrait, avec un libellé court sous chacun. Les sorts jaillissent du portrait à l'ouverture.
+- **Sur téléphone, un panneau qui monte du bas** (maquette F5) : de grandes lignes avec le libellé complet, sous le pouce.
+- Un **bouton qui déplie une liste** (`aria-expanded`, `aria-controls`), pas un `role="menu"` : pour quatre actions, de vrais boutons suffisent, sans le comportement clavier complexe d'un menu d'application.
+- Échap ferme le menu et rend le focus au portrait ; un clic ailleurs le ferme aussi ; choisir une entrée le ferme.
+- Le bas de la page garde une marge, pour que le portrait ne cache jamais le dernier lien.
+
+Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom accessible (« Menu de Galimvar »). L'interrupteur de mode reste aussi visible dans l'en-tête.
 
 - Un bouton « Passer le voyage » est toujours présent.
 - Avec `prefers-reduced-motion`, il n'y a pas d'animation.
@@ -198,7 +207,13 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 
 ## Avatar
 
-Galimvar, mage de bataille, en style cartoon, animé et avec de l'humour. L'illustration est à créer : pour l'instant, les maquettes contiennent des emplacements réservés.
+**Galimvar Moeris, mage arpenteur** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
+
+- **Style** : cartoon aux traits nets, peu détaillé, humoristique. Tenue de mage (manteau bleu nuit à col haut, liserés dorés, broche turquoise), **sans armure de métal** : son armure est un sort, rendue en code par le halo turquoise.
+- **Arme et magie** : une rapière enchantée et la foudre, en **turquoise** (la couleur arcane de la palette).
+- **Images** : générées avec Canva à partir de son historique, de ses illustrations et d'une photo de Rémy, détourées en local (rembg), en WebP dans `public/galimvar/`. Un portrait officiel, un recadrage pour le bouton, et sept expressions pour la visite guidée : crâneur, incantation (cri), sceptique, rire, incantation, choqué, clin d'œil (maquette G4).
+- **Marques d'animé**, en SVG par-dessus les images : veine de colère, éclats de surprise, goutte de gêne, étincelle. Elles apparaissent avec un petit rebond, immobiles avec le mouvement réduit.
+- **Animation** : jamais à l'intérieur de l'image. Le halo pulse, les éclairs et les marques s'animent par-dessus, et une expression remplace l'autre en fondu.
 
 ## Contenus
 
