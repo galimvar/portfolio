@@ -108,7 +108,7 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 | Contexte | « Projet d'école · En équipe de 4 » | « Quête académique · Compagnie de 4 »      |
 | Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
 
-- **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
+- **Pas d'image sur les cartes** : la carte commence par le contexte et le titre. Les captures vivent sur la page projet, où elles ont la place d'être lues.
 - **Liens** : d'abord un bouton plein « Voir le projet → » (« Lire la quête → » en aventure) vers la page projet, l'action principale de la carte. Puis « Code » (GitHub) et « Démo », seulement quand ils existent, en liens simples. Seul le bouton mène à la page : la carte entière n'est pas cliquable.
 - **Taille de l'équipe en toutes lettres**, sans icône :
 
@@ -142,6 +142,7 @@ De haut en bas :
 
 - **Le filtre suit le visiteur** dans l'adresse : la carte mène à `/projets/viassist?tag=react`, précédent et suivant gardent le `?tag`, et le retour mène à `/?tag=react#projets`, la liste filtrée.
 
+- **Les captures** : prises sur les applications réelles, lancées avec leurs données de démonstration. Une capture ordinateur (1280 × 800) et une capture téléphone (375 × 812, en double densité) par projet, en WebP dans `public/projects/`. Chacune a un texte alternatif qui décrit ce qu'elle montre, ses dimensions déclarées et une légende. Pas de capture téléphone pour une application qui n'est pas adaptée au mobile (AdaRemise), ni de capture pour un projet sans interface (API Pokémon, Adalgo).
 - **Les textes** : 2 à 4 phrases par bloc (600 caractères au plus), écrits à la première personne. « Mon rôle » n'existe que pour les projets d'équipe : il distingue ce que Rémy a codé de ce que l'équipe a fait. Des tests d'intégrité vérifient ces règles.
 - En accès direct, les textes sont des cartes sombres. En mode aventure, toute la page est **un seul parchemin**, le récit de la quête, avec le chapitre en surtitre et « Retour au panneau de la guilde ».
 - L'onglet du navigateur porte le nom du projet.
