@@ -6,7 +6,7 @@ import { getProjects } from '../services/projectsService'
 import ProjectCard from './ProjectCard'
 import styles from './ProjectList.module.css'
 import TagFilter from './TagFilter'
-import { useTagParam } from './useTagParam.js'
+import { useTagParam } from './useTagParam'
 
 /** Loads the projects through projectsService, lets the visitor filter them, lays out their cards. */
 export default function ProjectList() {
@@ -59,7 +59,11 @@ export default function ProjectList() {
 			<ul className={styles.grid}>
 				{visibleProjects.map((project) => (
 					<li key={project.slug}>
-						<ProjectCard project={project} isAdventure={isAdventure} />
+						<ProjectCard
+							project={project}
+							isAdventure={isAdventure}
+							activeTag={activeTag}
+						/>
 					</li>
 				))}
 			</ul>

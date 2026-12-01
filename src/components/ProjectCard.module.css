@@ -49,8 +49,23 @@
 
 /* Pushes the links to the bottom, so they line up across cards of different heights */
 .links {
+	align-items: center;
 	margin-top: auto;
-	gap: var(--space-6);
+	gap: var(--space-2) var(--space-6);
+}
+
+/* The card's main action: a filled button, like "Voir le code" on the project page.
+   Code and Démo stay plain links beside it */
+.page {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border-radius: var(--radius-md);
+	background: var(--color-gold);
+	color: var(--color-ink);
+	font-weight: 700;
+	text-decoration: none;
 }
 
 .link {
@@ -83,4 +98,10 @@
 
 .quest .link {
 	color: var(--color-gold-dark);
+}
+
+/* Gold on parchment lacks contrast: the button takes the burnt gold, text in parchment */
+.quest .page {
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
 }

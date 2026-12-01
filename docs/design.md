@@ -105,20 +105,48 @@ Base : les cartes des maquettes D1 (accès direct) et D2 (mode aventure).
 |          | Accès direct                        | Mode aventure                              |
 | -------- | ----------------------------------- | ------------------------------------------ |
 | Fond     | Surface sombre, bordure             | Parchemin clair, accents en or bruni       |
-| Contexte | « Projet d'école · En équipe de 4 » | « Quête d'école · Compagnie de 4 »         |
+| Contexte | « Projet d'école · En équipe de 4 » | « Quête académique · Compagnie de 4 »      |
 | Contenu  | titre, phrase, technologies, liens  | **les mêmes**, seuls les libellés changent |
 
-- **Pas d'image pour l'instant** : la carte commence par le contexte et le titre. La zone de capture arrivera en v0.4, avec les vraies captures.
-- **Liens** : « Code » (GitHub) et « Démo », seulement quand ils existent. Le lien vers la page projet s'ajoutera en v0.4.
+- **Pas d'image sur les cartes** : la carte commence par le contexte et le titre. Les captures vivent sur la page projet, où elles ont la place d'être lues.
+- **Liens** : d'abord un bouton plein « Voir le projet → » (« Lire la quête → » en aventure) vers la page projet, l'action principale de la carte. Puis « Code » (GitHub) et « Démo », seulement quand ils existent, en liens simples. Seul le bouton mène à la page : la carte entière n'est pas cliquable.
 - **Taille de l'équipe en toutes lettres**, sans icône :
 
-  | Projet           | Accès direct                        | Mode aventure                      |
-  | ---------------- | ----------------------------------- | ---------------------------------- |
-  | École, en équipe | « Projet d'école · En équipe de n » | « Quête d'école · Compagnie de n » |
-  | École, seul      | « Projet d'école »                  | « Quête académique en solo »       |
-  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »      |
+  | Projet           | Accès direct                        | Mode aventure                         |
+  | ---------------- | ----------------------------------- | ------------------------------------- |
+  | École, en équipe | « Projet d'école · En équipe de n » | « Quête académique · Compagnie de n » |
+  | École, seul      | « Projet d'école en solo »          | « Quête académique en solo »          |
+  | Personnel        | « Projet personnel »                | « Quête personnelle en solo »         |
 
   Un projet personnel est toujours un projet solo : un test d'intégrité des données le vérifie.
+
+## Page projet
+
+Maquettes E1 (accès direct) et E2 (mode aventure), à l'adresse `/projets/:slug`.
+
+De haut en bas :
+
+1. **Retour à la liste**, en haut et en bas de la page.
+2. **En-tête** : contexte, titre, phrase de la carte, technologies, boutons « Voir le code » et « Voir la démo » quand ils existent.
+3. **Captures** avant les textes : un recruteur regarde d'abord les images. La capture ordinateur en grand, la capture téléphone à côté, chacune avec une légende.
+4. **Quatre blocs de texte**, affichés seulement s'ils sont rédigés :
+
+   | Champ         | Accès direct       | Mode aventure              |
+   | ------------- | ------------------ | -------------------------- |
+   | `description` | Le projet          | La quête                   |
+   | `role`        | Mon rôle           | Mon rôle dans la compagnie |
+   | `challenge`   | La difficulté      | L'épreuve                  |
+   | `learned`     | Ce que j'ai appris | La récompense              |
+
+5. **Projet précédent / suivant** (« Quête précédente / suivante » en aventure), dans l'ordre d'affichage des projets. La liste **boucle** : après le dernier projet vient le premier. Un projet seul n'a pas de voisin. Venu d'une liste filtrée, on ne parcourt que **les projets du filtre**. Une adresse bricolée dont le projet n'est pas dans le filtre (`/projets/viassist?tag=python`) affiche le projet, sans voisins.
+
+- **Le filtre suit le visiteur** dans l'adresse : la carte mène à `/projets/viassist?tag=react`, précédent et suivant gardent le `?tag`, et le retour mène à `/?tag=react#projets`, la liste filtrée.
+
+- **Les captures** : prises sur les applications réelles, lancées avec leurs données de démonstration. Une capture ordinateur (1280 × 800) et une capture téléphone (375 × 812, en double densité) par projet, en WebP dans `public/projects/`. Chacune a un texte alternatif qui décrit ce qu'elle montre, ses dimensions déclarées et une légende. Pas de capture téléphone pour une application qui n'est pas adaptée au mobile (AdaRemise), ni de capture pour un projet sans interface (API Pokémon, Adalgo).
+- **Les textes** : 2 à 4 phrases par bloc (600 caractères au plus), écrits à la première personne. « Mon rôle » n'existe que pour les projets d'équipe : il distingue ce que Rémy a codé de ce que l'équipe a fait. Des tests d'intégrité vérifient ces règles.
+- En accès direct, les textes sont des cartes sombres. En mode aventure, toute la page est **un seul parchemin**, le récit de la quête, avec le chapitre en surtitre et « Retour au panneau de la guilde ».
+- L'onglet du navigateur porte le nom du projet.
+- Un projet inconnu affiche « Projet introuvable » et le lien de retour.
 
 ## Filtres
 

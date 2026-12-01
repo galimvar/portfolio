@@ -1,0 +1,290 @@
+/* Direct mode (maquette E1) */
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+	padding-block: var(--space-8);
+}
+
+.status {
+	margin: 0;
+	padding-block: var(--space-8);
+	color: var(--color-text-muted);
+}
+
+.back {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap-target);
+	color: var(--color-gold);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.back:hover {
+	text-decoration: underline;
+}
+
+.intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	max-width: 52rem;
+}
+
+.eyebrow,
+.context {
+	margin: 0;
+}
+
+.eyebrow {
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+.context {
+	color: var(--color-text-muted);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-hero);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+.summary {
+	margin: 0;
+	font-size: var(--text-lg);
+}
+
+.technologies,
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.technology {
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--color-arcane);
+	border-radius: var(--radius-sm);
+	color: var(--color-arcane);
+	font-size: var(--text-sm);
+}
+
+.actions {
+	gap: var(--space-3);
+	padding-top: var(--space-2);
+}
+
+.primary,
+.secondary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 var(--space-6);
+	border: 1px solid var(--color-gold);
+	border-radius: var(--radius-md);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.primary {
+	background: var(--color-gold);
+	color: var(--color-ink);
+}
+
+.secondary {
+	color: var(--color-gold);
+}
+
+/* Screenshots: the desktop one large, the phone one beside it */
+.screenshots {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--space-6);
+}
+
+.desktop,
+.mobile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+}
+
+.desktop {
+	flex: 999 1 32rem;
+}
+
+.mobile {
+	flex: 1 1 12rem;
+	max-width: 15rem;
+}
+
+.desktop img,
+.mobile img {
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+.mobile img {
+	border-radius: 1.5rem;
+}
+
+.desktop figcaption,
+.mobile figcaption {
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+/* Text blocks: two columns when there is room */
+.texts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+	gap: var(--space-6);
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+.text p {
+	margin: 0;
+}
+
+.textTitle {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+/* Previous / next project */
+.neighbours {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--color-border);
+}
+
+.previous,
+.next {
+	flex: 0 1 20rem;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	padding: var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	color: var(--color-parchment);
+	text-decoration: none;
+}
+
+/* "Next" stays on the right, even when there is no previous project */
+.next {
+	margin-left: auto;
+	text-align: right;
+}
+
+.previous:hover,
+.next:hover {
+	border-color: var(--color-gold);
+}
+
+.neighbourLabel {
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+.neighbourTitle {
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+/* Adventure mode (maquette E2): the whole page is one parchment, the story of a quest */
+.quest {
+	padding: clamp(var(--space-6), 4vw, var(--space-12));
+	background: var(--color-parchment);
+	border-radius: var(--radius-lg);
+	color: var(--color-ink);
+}
+
+/* Arcane and gold are unreadable on parchment: burnt gold everywhere */
+.quest .back,
+.quest .secondary,
+.quest .textTitle,
+.quest .neighbourTitle {
+	color: var(--color-gold-dark);
+}
+
+.quest .context {
+	font-family: var(--font-display);
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+.quest .technology,
+.quest .secondary {
+	border-color: var(--color-gold-dark);
+}
+
+.quest .technology {
+	color: var(--color-gold-dark);
+}
+
+.quest .primary {
+	border-color: var(--color-gold-dark);
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+}
+
+/* On parchment, text blocks are not cards: a thin rule separates them */
+.quest .text {
+	padding: 0;
+	background: none;
+	border: 0;
+}
+
+.quest .texts {
+	padding-top: var(--space-8);
+	border-top: 1px solid var(--color-gold-dark);
+}
+
+.quest .neighbours {
+	border-top-color: var(--color-gold-dark);
+}
+
+.quest .previous,
+.quest .next {
+	border-color: var(--color-gold-dark);
+	color: var(--color-ink);
+}
+
+.quest .neighbourLabel,
+.quest figcaption {
+	color: var(--color-ink);
+}
