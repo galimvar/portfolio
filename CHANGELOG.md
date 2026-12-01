@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Page projet** : chaque projet a sa page, avec ses technologies, ses liens, ses captures et le récit du projet (le projet, mon rôle, la difficulté, ce que j'ai appris), ainsi que des liens vers le projet précédent et le suivant. En mode aventure, la page devient le récit de la quête, sur parchemin.
+
 ## [0.3.0] - 2026-11-30
 
 ### Ajouté

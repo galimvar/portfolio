@@ -1,3 +1,4 @@
+import { getAdjacentProjects } from '../data/adjacentProjects'
 import { PROJECTS } from '../data/projects'
 
 /*
@@ -20,4 +21,24 @@ export async function getProjects() {
 export async function getProjectBySlug(slug) {
 	const project = PROJECTS.find((candidate) => candidate.slug === slug)
 	return project ? { ...project } : null
+}
+
+/**
+ * Everything a project page needs, in one call: the project and its neighbours.
+ *
+ * @param {string} slug
+ * @returns {Promise<{ project: object, previous: object | null, next: object | null } | null>}
+ *   null if no project has this slug. The neighbours only carry what a link needs.
+ */
+export async function getProjectPage(slug) {
+	const project = await getProjectBySlug(slug)
+	if (!project) {
+		return null
+	}
+	const { previous, next } = getAdjacentProjects(PROJECTS, slug)
+	return { project, previous: toLink(previous), next: toLink(next) }
+}
+
+function toLink(project) {
+	return project ? { slug: project.slug, title: project.title } : null
 }

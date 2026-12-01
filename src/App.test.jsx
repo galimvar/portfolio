@@ -15,7 +15,8 @@ describe('App', () => {
 
 	it('renders the project page for /projets/:slug', () => {
 		renderApp('/projets/adalgo')
-		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('adalgo')
+		// The page itself is tested in pages/ProjectPage.test.jsx
+		expect(screen.getByText('Chargement du projet…')).toBeInTheDocument()
 	})
 })
 
