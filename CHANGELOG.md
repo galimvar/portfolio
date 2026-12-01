@@ -9,6 +9,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Captures des projets** : des captures sur ordinateur et sur téléphone pour Vi'Assist, AdaRemise, AdaQuiz et Adataviz, au format WebP, chacune avec un texte alternatif et une légende.
 - **Textes des pages projet** : pour chaque projet, le projet, la difficulté et ce que j'ai appris, plus mon rôle pour les projets d'équipe.
 - **Lien vers la page projet** : chaque carte a un bouton « Voir le projet » (« Lire la quête » en aventure). Le filtre actif suit le visiteur : précédent et suivant ne parcourent que les projets filtrés, et le retour ramène à la liste filtrée.
 - **Page projet** : chaque projet a sa page, avec ses technologies, ses liens, ses captures et le récit du projet (le projet, mon rôle, la difficulté, ce que j'ai appris), ainsi que des liens vers le projet précédent et le suivant. En mode aventure, la page devient le récit de la quête, sur parchemin.

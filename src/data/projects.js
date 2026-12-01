@@ -30,7 +30,26 @@ export const PROJECTS = [
 			"La conception d'abord : écrire toutes les user stories et penser la structure de la base de données. Nous avons accepté de commencer à coder plus tard, pour moins hésiter ensuite. Puis il a fallu admettre que notre V1 était trop ambitieuse, et trancher : la fiche personne, pourtant centrale, a été repoussée à une version suivante.",
 		learned:
 			"L'authentification m'a fait comprendre à quoi sert un middleware côté back : il s'intercale entre la requête et la route, par exemple pour vérifier qui est connecté. Côté équipe, nous voulions travailler en Agile, mais les cours nous laissaient peu de temps en commun. Si c'était à refaire, j'instaurerais des points réguliers pour partager nos blocages et prendre ensemble les décisions importantes.",
-		screenshots: { desktop: [], mobile: [] },
+		screenshots: {
+			desktop: [
+				{
+					src: '/projects/viassist-desktop.webp',
+					alt: "Le journal de bord de Vi'Assist sur ordinateur : quatre messages du jour, chacun avec sa catégorie, son auteur et un niveau d'importance, dont une note de santé « À surveiller ».",
+					width: 1280,
+					height: 800,
+					caption: 'Le journal de bord, partagé entre la famille et les intervenants.',
+				},
+			],
+			mobile: [
+				{
+					src: '/projects/viassist-mobile.webp',
+					alt: "L'agenda de Vi'Assist sur téléphone, en vue jour : une toilette à 9 h 15 et une séance d'orthophonie à 15 h, avec la barre de navigation en bas de l'écran.",
+					width: 750,
+					height: 1624,
+					caption: "L'agenda du jour, sur téléphone.",
+				},
+			],
+		},
 	},
 	{
 		slug: 'adaremise',
@@ -47,7 +66,18 @@ export const PROJECTS = [
 			"Un membre de l'équipe avait du mal à suivre en code. Plutôt que de faire à sa place, je l'ai accompagné : nous avons repris les bases ensemble, puis avancé en pair programming.",
 		learned:
 			"Les props de React, encore floues pour moi avant ce projet : le panier m'a appris à faire passer les données d'un composant à l'autre. Savoir faire quelque chose ne veut pas dire être à l'aise pour l'expliquer : réexpliquer les bases m'a obligé à les comprendre plus finement, et m'a confirmé que j'aime transmettre.",
-		screenshots: { desktop: [], mobile: [] },
+		screenshots: {
+			desktop: [
+				{
+					src: '/projects/adaremise-desktop.webp',
+					alt: "La page de vente d'AdaRemise : une cliente sélectionnée, les articles en rayon avec leur prix, et un panier de deux articles avec la réduction adhérent de 20 % et le total.",
+					width: 1280,
+					height: 800,
+					caption: 'La vente : le panier, avec la réduction adhérent.',
+				},
+			],
+			mobile: [],
+		},
 	},
 	{
 		slug: 'api-pokemon',
@@ -83,7 +113,26 @@ export const PROJECTS = [
 			"Le responsive : faire tenir les mêmes écrans d'un téléphone à un grand écran a été le plus dur du projet. J'en suis venu à bout à force d'essais, en concevant d'abord pour mobile et en passant aux unités relatives.",
 		learned:
 			"C'était mon premier projet en JavaScript : créer des éléments dans le DOM, réagir aux clics, charger des données avec fetch. Aujourd'hui, je générerais les quatre boutons de réponse avec une boucle au lieu de répéter le code, et j'afficherais les réponses dans une fenêtre modale, mieux adaptée au mobile. J'ajouterais aussi une base de données pour les questions, des niveaux de difficulté et un tableau des scores.",
-		screenshots: { desktop: [], mobile: [] },
+		screenshots: {
+			desktop: [
+				{
+					src: '/projects/adaquiz-desktop.webp',
+					alt: "Une question d'AdaQuiz sur ordinateur : sous le Choixpeau, la question sur le marchand de baguettes, et quatre réponses dans des boutons aux couleurs des maisons.",
+					width: 1280,
+					height: 800,
+					caption: 'Une question, et ses quatre réponses.',
+				},
+			],
+			mobile: [
+				{
+					src: '/projects/adaquiz-mobile.webp',
+					alt: "La même question d'AdaQuiz sur téléphone : les quatre réponses s'empilent en colonne.",
+					width: 750,
+					height: 1624,
+					caption: 'Sur téléphone, les réponses passent en colonne.',
+				},
+			],
+		},
 	},
 	{
 		slug: 'adataviz',
@@ -103,7 +152,26 @@ export const PROJECTS = [
 			"Les filtres. Au début, je modifiais directement le tableau des données, et des événements disparaissaient en chemin : j'ai appris à travailler sur une copie. Il fallait aussi que la carte Google Maps suive les résultats filtrés.",
 		learned:
 			"Manipuler des tableaux de données : filtrer, trier, reformater. J'ai écrit ces traitements sous forme de fonctions pures, et je les ai toutes testées avec Vitest. J'ai aussi découvert la quantité de données ouvertes disponibles, et le plaisir d'en faire quelque chose d'utile.",
-		screenshots: { desktop: [], mobile: [] },
+		screenshots: {
+			desktop: [
+				{
+					src: '/projects/adataviz-desktop.webp',
+					alt: "Adataviz sur ordinateur : une recherche « festival » donne six événements en cartes, à côté d'une carte de la Loire-Atlantique.",
+					width: 1280,
+					height: 800,
+					caption: 'La recherche, et la carte des événements.',
+				},
+			],
+			mobile: [
+				{
+					src: '/projects/adataviz-mobile.webp',
+					alt: 'Adataviz sur téléphone : les résultats de la recherche « festival », dont une carte ouverte qui affiche ses dates et ses heures.',
+					width: 750,
+					height: 1624,
+					caption: 'Sur téléphone, une carte ouverte avec ses dates.',
+				},
+			],
+		},
 	},
 	{
 		slug: 'adalgo',
