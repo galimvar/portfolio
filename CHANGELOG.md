@@ -12,6 +12,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - **Galimvar** : en mode aventure, le portrait de Galimvar, le mage arpenteur, flotte en bas à droite, entouré de son armure de mage. Il ouvre un menu en arc de sorts sur ordinateur, et en panneau sur téléphone. Première entrée : passer en accès direct.
 - **Carte de l'aventure** : ouverte depuis le menu de Galimvar, une vieille carte à l'encre où les chemins parcourus s'écrivent sous les yeux, avec une lumière turquoise sur chaque chapitre lu et une lueur or sur le chapitre en cours. Les chapitres lus sont mémorisés d'une visite à l'autre.
 
+### Corrigé
+
+- **Dernière section** : en bas de la page, le contact devient la section en cours, même s'il est trop court pour atteindre le milieu de l'écran. Il est souligné dans la navigation et compte comme parcouru sur la carte.
+
 ## [0.4.0] - 2026-12-01
 
 ### Ajouté

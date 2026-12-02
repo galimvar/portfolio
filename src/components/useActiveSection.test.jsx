@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { activeObserverCount, triggerIntersection } from '../test/intersectionObserver'
+import { scrollPage, setPageMetrics } from '../test/scroll'
 import { useActiveSection } from './useActiveSection'
 
 /*
@@ -96,6 +97,56 @@ describe('useActiveSection', () => {
 		triggerIntersection([{ id: 'profil', isIntersecting: true }])
 
 		expect(activeText()).toBe('profil')
+	})
+
+	// Red until the TODO(human) of isAtPageBottom is written
+	describe('at the bottom of the page (issue #11)', () => {
+		it('activates the last section, even if it never reached the band', () => {
+			render(<TestPage />)
+			triggerIntersection([{ id: 'projets', isIntersecting: true }])
+
+			scrollPage({ scrollTop: 2200, viewportHeight: 800, pageHeight: 3000 })
+
+			expect(activeText()).toBe('contact')
+		})
+
+		it('keeps the observed section while the bottom is not reached', () => {
+			render(<TestPage />)
+			triggerIntersection([{ id: 'projets', isIntersecting: true }])
+
+			scrollPage({ scrollTop: 1500, viewportHeight: 800, pageHeight: 3000 })
+
+			expect(activeText()).toBe('projets')
+		})
+
+		it('follows the observer again when the visitor scrolls back up', () => {
+			render(<TestPage />)
+			scrollPage({ scrollTop: 2200, viewportHeight: 800, pageHeight: 3000 })
+
+			triggerIntersection([{ id: 'profil', isIntersecting: true }])
+
+			expect(activeText()).toBe('profil')
+		})
+
+		it('activates the last section on arrival when the whole page fits on the screen', () => {
+			// Nothing to scroll, so no scroll event: the hook must check once when it starts
+			setPageMetrics({ scrollTop: 0, viewportHeight: 1200, pageHeight: 1200 })
+
+			render(<TestPage />)
+
+			expect(activeText()).toBe('contact')
+		})
+
+		it('stops listening to the scroll when the component unmounts', () => {
+			// Same leak as a forgotten disconnect(): a listener left on window after unmount
+			const removeListener = vi.spyOn(window, 'removeEventListener')
+			const { unmount } = render(<TestPage />)
+
+			unmount()
+
+			expect(removeListener).toHaveBeenCalledWith('scroll', expect.any(Function))
+			removeListener.mockRestore()
+		})
 	})
 
 	it('disconnects the observer when the component unmounts', () => {
