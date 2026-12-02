@@ -15,6 +15,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - **Chapitre suivant** : à la fin de chaque chapitre, un lien vers le suivant.
 - **Visite guidée** : à la première visite en mode aventure, Galimvar propose de faire visiter le portfolio, en cinq étapes avec un projecteur sur chaque commande. Il dit aussi une réplique à la première arrivée dans chaque chapitre, avec dix expressions.
 - **Objets secrets** : un luth, un champignon et un cube-casse-tête se cachent dans l'aventure. Chacun se gagne par un mini-jeu ; les trois trouvés, Galimvar célèbre et décerne l'insigne « Maître des secrets ».
+- **Mini-jeu du luth, la mélodie oubliée** : Galimvar joue trois mélodies de plus en plus longues sur quatre cordes qui s'illuminent, et le visiteur les rejoue au clic, au toucher ou au clavier (touches 1 à 4). Une fausse note fait réécouter la mélodie, et Galimvar donne un indice après 2 puis 4 échecs. Le son est facultatif et coupé par défaut.
 - **Recommencer l'aventure** : une entrée du menu de Galimvar oublie la progression et ramène à l'auberge.
 
 ### Corrigé

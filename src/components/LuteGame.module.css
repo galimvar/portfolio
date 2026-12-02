@@ -1,0 +1,201 @@
+/* The lute's mini-game (maquette L1), on the parchment of the SecretGame window */
+.game {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding-top: var(--space-3);
+}
+
+.instructions,
+.status,
+.help {
+	margin: 0;
+}
+
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-4);
+	font-size: 0.875rem;
+	color: #4a4458;
+}
+
+.status strong {
+	color: var(--color-ink);
+}
+
+.sound {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 1px solid var(--color-gold-dark);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--color-gold-dark);
+	font: 700 0.875rem var(--font-body);
+	cursor: pointer;
+}
+
+.sound[aria-pressed='true'] {
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+}
+
+.sound svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* The lute's wooden neck */
+.strings {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(8px, 2vw, 14px);
+	padding: clamp(10px, 2.5vw, 18px);
+	border-radius: 14px;
+	background: #7a4e22;
+	box-shadow: inset 0 0 0 3px #5a3816;
+}
+
+.string {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: clamp(150px, 30vh, 200px);
+	padding: 10px 0;
+	border: 2px solid #5a3816;
+	border-radius: 10px;
+	background: rgb(23 20 31 / 25%);
+	cursor: pointer;
+}
+
+.string[aria-disabled='true'] {
+	cursor: default;
+}
+
+/* The lit string: a golden glow that fades in and out (opacity only) */
+.string::before {
+	position: absolute;
+	inset: -2px;
+	border: 2px solid var(--color-gold);
+	border-radius: 10px;
+	background: rgb(224 176 74 / 35%);
+	opacity: 0;
+	transition: opacity 0.15s;
+	content: '';
+}
+
+.string[data-lit]::before {
+	opacity: 1;
+}
+
+/* The string itself: the lowest note (string 1) is the thickest, as on a real lute */
+.line {
+	position: relative;
+	flex: 1;
+	width: 6px;
+	border-radius: 2px;
+	background: #d9c9a3;
+}
+
+.string:nth-child(2) .line {
+	width: 5px;
+}
+
+.string:nth-child(3) .line {
+	width: 4px;
+}
+
+.string:nth-child(4) .line {
+	width: 3px;
+}
+
+.string[data-lit] .line {
+	background: var(--color-parchment);
+	box-shadow: 0 0 14px 4px rgb(224 176 74 / 90%);
+}
+
+.label {
+	position: relative;
+	margin-top: 8px;
+	font: 700 0.875rem var(--font-body);
+	color: var(--color-parchment);
+}
+
+.hint {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--space-3);
+	padding-top: 6px;
+	border-top: 1px solid #d9c9a3;
+}
+
+.hint img {
+	flex: none;
+	width: 72px;
+	height: auto;
+}
+
+.bubble {
+	flex: 1;
+	/* A line break in Galimvar's text ("\n" in src/content/lute.js) starts a new line */
+	white-space: pre-line;
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: #eaddbf;
+	font-size: 0.9375rem;
+}
+
+.hintLabel {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 0.6875rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+.help {
+	font-size: 0.8125rem;
+	color: #4a4458;
+}
+
+.victory {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+	padding-top: var(--space-4);
+	text-align: center;
+}
+
+.victory img {
+	width: 140px;
+	height: auto;
+}
+
+.take {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-6);
+	border: 0;
+	border-radius: var(--radius-md);
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+	font: 700 var(--text-base) var(--font-body);
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.string::before {
+		transition: none;
+	}
+}
