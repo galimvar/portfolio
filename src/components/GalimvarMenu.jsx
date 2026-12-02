@@ -1,12 +1,20 @@
+import { useState } from 'react'
 import { useDisclosure } from '../hooks/useDisclosure'
 import { useMode } from '../mode/ModeContext'
 import { MODES } from '../mode/modes'
+import AdventureMap from './AdventureMap'
 import styles from './GalimvarMenu.module.css'
 
 const MENU_ID = 'galimvar-menu'
 
 /** Stroke icons (24 x 24), drawn in currentColor */
 const ICONS = {
+	map: (
+		<>
+			<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" />
+			<path d="M9 4v14M15 6v14" />
+		</>
+	),
 	direct: <path d="M4 7h13l-3-3M20 17H7l3 3" />,
 }
 
@@ -15,14 +23,29 @@ const ICONS = {
  * an arc of spells around him on a computer, a panel rising from the bottom on a phone
  * (docs/design.md, "Galimvar, point d'entrée de l'aventure").
  *
- * The map (#49), the found objects (#52) and the guided tour (#51) join the menu
- * with their own issues: each is one more entry in `actions`.
+ * The found objects (#52) and the guided tour (#51) join the menu with their own issues:
+ * each is one more entry in `actions`.
+ *
+ * @param {{ activeSectionId: string | null, visited: string[] }} props - for the map
  */
-export default function GalimvarMenu() {
+export default function GalimvarMenu({ activeSectionId, visited }) {
 	const { setMode } = useMode()
 	const menu = useDisclosure()
+	const [isMapOpen, setIsMapOpen] = useState(false)
+
+	function closeMap() {
+		setIsMapOpen(false)
+		// The menu entry that opened the map is gone: the focus goes back to Galimvar
+		menu.buttonRef.current?.focus()
+	}
 
 	const actions = [
+		{
+			id: 'map',
+			label: "Carte de l'aventure",
+			shortLabel: 'Carte',
+			onSelect: () => setIsMapOpen(true),
+		},
 		{
 			id: 'direct',
 			label: 'Passer en accès direct',
@@ -32,55 +55,67 @@ export default function GalimvarMenu() {
 	]
 
 	return (
-		<div ref={menu.containerRef} className={styles.galimvar} data-open={menu.isOpen}>
-			{menu.isOpen && (
-				<ul id={MENU_ID} className={styles.actions}>
-					{actions.map((action, index) => (
-						// --slot places the entry on the arc (see GalimvarMenu.module.css)
-						<li key={action.id} className={styles.action} style={{ '--slot': index }}>
-							<button
-								type="button"
-								className={styles.actionButton}
-								onClick={() => {
-									menu.close()
-									action.onSelect()
-								}}
+		<>
+			<AdventureMap
+				isOpen={isMapOpen}
+				onClose={closeMap}
+				currentId={activeSectionId}
+				visited={visited}
+			/>
+			<div ref={menu.containerRef} className={styles.galimvar} data-open={menu.isOpen}>
+				{menu.isOpen && (
+					<ul id={MENU_ID} className={styles.actions}>
+						{actions.map((action, index) => (
+							// --slot places the entry on the arc (see GalimvarMenu.module.css)
+							<li
+								key={action.id}
+								className={styles.action}
+								style={{ '--slot': index }}
 							>
-								<svg
-									aria-hidden="true"
-									className={styles.icon}
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									strokeWidth="2"
-									strokeLinecap="round"
-									strokeLinejoin="round"
+								<button
+									type="button"
+									className={styles.actionButton}
+									onClick={() => {
+										menu.close()
+										action.onSelect()
+									}}
 								>
-									{ICONS[action.id]}
-								</svg>
-								{/* The full label on a phone, the short one under the arc's round buttons */}
-								<span className={styles.label}>{action.label}</span>
-								<span className={styles.shortLabel} aria-hidden="true">
-									{action.shortLabel}
-								</span>
-							</button>
-						</li>
-					))}
-				</ul>
-			)}
+									<svg
+										aria-hidden="true"
+										className={styles.icon}
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="2"
+										strokeLinecap="round"
+										strokeLinejoin="round"
+									>
+										{ICONS[action.id]}
+									</svg>
+									{/* The full label on a phone, the short one under the arc's round buttons */}
+									<span className={styles.label}>{action.label}</span>
+									<span className={styles.shortLabel} aria-hidden="true">
+										{action.shortLabel}
+									</span>
+								</button>
+							</li>
+						))}
+					</ul>
+				)}
 
-			<button
-				ref={menu.buttonRef}
-				type="button"
-				className={styles.portrait}
-				aria-label="Menu de Galimvar"
-				aria-expanded={menu.isOpen}
-				aria-controls={MENU_ID}
-				onClick={menu.toggle}
-			>
-				{/* Decorative: the button's name says who he is */}
-				<img src="/galimvar/avatar.webp" alt="" width="192" height="192" />
-			</button>
-		</div>
+				<button
+					ref={menu.buttonRef}
+					type="button"
+					className={styles.portrait}
+					aria-label="Menu de Galimvar"
+					aria-expanded={menu.isOpen}
+					aria-controls={MENU_ID}
+					onClick={menu.toggle}
+				>
+					{/* Decorative: the button's name says who he is */}
+					<img src="/galimvar/avatar.webp" alt="" width="192" height="192" />
+				</button>
+			</div>
+		</>
 	)
 }

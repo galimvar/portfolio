@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import { useVisitedChapters } from '../adventure/useVisitedChapters'
 import AmbianceStage from '../ambiances/AmbianceStage'
 import { SECTION_IDS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
@@ -13,6 +14,8 @@ export default function Layout() {
 	const { isAdventure } = useMode()
 	// One observer for the whole page, shared by the navigation and the ambiance
 	const activeSectionId = useActiveSection(SECTION_IDS)
+	// Remembered in both modes: a visitor who switches to the adventure keeps their progress
+	const visitedChapters = useVisitedChapters(activeSectionId)
 
 	return (
 		<div className={styles.container}>
@@ -26,7 +29,9 @@ export default function Layout() {
 				<Outlet />
 			</main>
 			{/* After the content in the reading order: a keyboard user meets the page first */}
-			{isAdventure && <GalimvarMenu />}
+			{isAdventure && (
+				<GalimvarMenu activeSectionId={activeSectionId} visited={visitedChapters} />
+			)}
 		</div>
 	)
 }
