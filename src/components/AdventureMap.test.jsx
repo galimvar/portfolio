@@ -8,7 +8,11 @@ async function openMap(user) {
 }
 
 describe('AdventureMap', () => {
-	beforeEach(() => localStorage.clear())
+	beforeEach(() => {
+		localStorage.clear()
+		// The guided tour's offer would cover the page: these tests start after it
+		localStorage.setItem('visite-guidee', 'done')
+	})
 
 	it("opens from Galimvar's menu, as a dialog", async () => {
 		const user = userEvent.setup()

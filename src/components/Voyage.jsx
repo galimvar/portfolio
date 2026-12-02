@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { getRoadDuration } from '../adventure/voyage'
+import { CHAPTER_LINES } from '../content/galimvarLines'
 import { SECTIONS } from '../content/sections'
 import InkMap from './InkMap'
 import styles from './Voyage.module.css'
@@ -68,12 +69,12 @@ export default function Voyage({ toId, route, visited, fromId, onEnd }) {
 				Passer le voyage
 			</button>
 
-			{/* Galimvar's lines come with the guided tour (#51) */}
+			{/* The chapter's line (src/content/galimvarLines.js): seen here, or on arrival */}
 			<p className={styles.galimvar}>
 				<img src="/galimvar/avatar.webp" alt="" width="192" height="192" />
 				<span className={styles.bubble}>
 					<strong className={styles.speaker}>Galimvar</strong>
-					Prochaine étape : {destination.place.toLowerCase()}.
+					{CHAPTER_LINES[toId].text}
 				</span>
 			</p>
 

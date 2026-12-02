@@ -6,7 +6,11 @@ import { renderApp } from '../test/renderApp'
 describe('GalimvarMenu', () => {
 	// The mode is remembered in localStorage: a test that leaves for direct access
 	// would otherwise start the next one in direct access
-	beforeEach(() => localStorage.clear())
+	beforeEach(() => {
+		localStorage.clear()
+		// The guided tour's offer would cover the page: these tests start after it
+		localStorage.setItem('visite-guidee', 'done')
+	})
 
 	it('shows Galimvar in adventure mode, menu closed', () => {
 		renderApp('/')
