@@ -3,6 +3,7 @@ import { getHint } from '../adventure/hints'
 import { initialLuteState, luteReducer } from '../adventure/lute'
 import { pluck, unlockSound } from '../adventure/luteSound'
 import { LUTE_STRINGS, LUTE_TEXTS, MELODIES } from '../content/lute'
+import { GalimvarHint, GameVictory } from './GamePieces'
 import styles from './LuteGame.module.css'
 
 // Galimvar's tempo, in ms: a pause before he plays, then one note every NOTE_STEP
@@ -94,22 +95,7 @@ export default function LuteGame({ onWin }) {
 	}
 
 	if (state.phase === 'won') {
-		return (
-			<div className={styles.victory}>
-				<img
-					src={`/galimvar/expressions/${LUTE_TEXTS.victory.expression}.webp`}
-					alt=""
-					width="160"
-					height="160"
-				/>
-				<p role="status" className={styles.bubble}>
-					{LUTE_TEXTS.victory.text}
-				</p>
-				<button type="button" className={styles.take} onClick={onWin}>
-					Emporter le luth
-				</button>
-			</div>
-		)
+		return <GameVictory line={LUTE_TEXTS.victory} takeLabel="Emporter le luth" onTake={onWin} />
 	}
 
 	return (
@@ -161,15 +147,7 @@ export default function LuteGame({ onWin }) {
 				))}
 			</div>
 
-			{hint && (
-				<div className={styles.hint}>
-					<img src="/galimvar/expressions/sceptique.webp" alt="" width="96" height="96" />
-					<p className={styles.bubble}>
-						<strong className={styles.hintLabel}>Indice de Galimvar</strong>
-						{hint}
-					</p>
-				</div>
-			)}
+			{hint && <GalimvarHint>{hint}</GalimvarHint>}
 
 			<p className={styles.help}>{LUTE_TEXTS.help}</p>
 		</div>
