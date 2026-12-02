@@ -40,6 +40,19 @@ describe('AdventureMap', () => {
 		).toBeInTheDocument()
 	})
 
+	it("starts again from zero with « Recommencer l'aventure »", async () => {
+		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Menu de Galimvar' }))
+		await user.click(screen.getByRole('button', { name: "Recommencer l'aventure" }))
+		await openMap(user)
+
+		expect(screen.getByText('0 chapitre parcouru sur 6')).toBeInTheDocument()
+		expect(localStorage.getItem('chapitres-parcourus')).toBe('[]')
+	})
+
 	it('closes on Escape and gives the focus back to Galimvar', async () => {
 		const user = userEvent.setup()
 		renderApp('/')

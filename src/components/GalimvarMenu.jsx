@@ -15,6 +15,12 @@ const ICONS = {
 			<path d="M9 4v14M15 6v14" />
 		</>
 	),
+	restart: (
+		<>
+			<path d="M3 12a9 9 0 1 0 3-6.7" />
+			<path d="M3 4v5h5" />
+		</>
+	),
 	direct: <path d="M4 7h13l-3-3M20 17H7l3 3" />,
 }
 
@@ -26,9 +32,13 @@ const ICONS = {
  * The found objects (#52) and the guided tour (#51) join the menu with their own issues:
  * each is one more entry in `actions`.
  *
- * @param {{ activeSectionId: string | null, visited: string[] }} props - for the map
+ * @param {{
+ *   activeSectionId: string | null,
+ *   visited: string[],
+ *   onRestart: () => void,
+ * }} props - the map needs the chapters; onRestart forgets the progress
  */
-export default function GalimvarMenu({ activeSectionId, visited }) {
+export default function GalimvarMenu({ activeSectionId, visited, onRestart }) {
 	const { setMode } = useMode()
 	const menu = useDisclosure()
 	const [isMapOpen, setIsMapOpen] = useState(false)
@@ -45,6 +55,12 @@ export default function GalimvarMenu({ activeSectionId, visited }) {
 			label: "Carte de l'aventure",
 			shortLabel: 'Carte',
 			onSelect: () => setIsMapOpen(true),
+		},
+		{
+			id: 'restart',
+			label: "Recommencer l'aventure",
+			shortLabel: 'Recommencer',
+			onSelect: onRestart,
 		},
 		{
 			id: 'direct',

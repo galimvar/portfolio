@@ -8,6 +8,11 @@
  */
 export const MAP_SIZE = { width: 1680, height: 944 }
 
+/** Position of a map point, in % of the map (the map keeps the image's proportions) */
+export function placeStyle({ x, y }) {
+	return { left: `${(x / MAP_SIZE.width) * 100}%`, top: `${(y / MAP_SIZE.height) * 100}%` }
+}
+
 export const MAP_PLACES = {
 	accueil: {
 		point: { x: 422, y: 240 },

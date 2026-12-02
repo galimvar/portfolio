@@ -58,104 +58,6 @@
 	stroke-linecap: round;
 }
 
-/* The map keeps the image's proportions; everything on it is placed in % */
-.map {
-	position: relative;
-	aspect-ratio: 1680 / 944;
-	border-radius: 10px;
-	overflow: hidden;
-}
-
-.image,
-.roads {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
-.image {
-	display: block;
-}
-
-/* Roads still to travel: faint dots of ink */
-.coming {
-	fill: none;
-	stroke: #2b1d10;
-	stroke-width: 5;
-	stroke-linecap: round;
-	stroke-dasharray: 3 16;
-	opacity: 0.45;
-}
-
-/* Roads travelled: the ink runs along them, one after the other.
-   With pathLength="1", a dash of 1 is the whole road: moving the offset from 1 to 0 draws it.
-   stroke-dashoffset is the one exception to "transform and opacity only" (CLAUDE.md) */
-.ink {
-	fill: none;
-	stroke: #2b1d10;
-	stroke-width: 6;
-	stroke-linecap: round;
-	stroke-dasharray: 1;
-	stroke-dashoffset: 1;
-	animation: ink 1.4s ease-in-out forwards;
-	animation-delay: calc(var(--road) * 1.2s + 0.3s);
-}
-
-@keyframes ink {
-	to {
-		stroke-dashoffset: 0;
-	}
-}
-
-/* The lights on the places */
-.light {
-	position: absolute;
-	width: 16px;
-	height: 16px;
-	margin: -8px 0 0 -8px;
-	border-radius: 50%;
-	pointer-events: none;
-}
-
-.light[data-state='ahead'] {
-	display: none;
-}
-
-.light[data-state='visited'] {
-	background: var(--color-arcane);
-	box-shadow:
-		0 0 0 3px rgb(23 20 31 / 85%),
-		0 0 14px 6px rgb(92 200 181 / 75%);
-}
-
-/* The current chapter: a gold glow that pulses (opacity and transform only) */
-.light[data-state='current'] {
-	width: 40px;
-	height: 40px;
-	margin: -20px 0 0 -20px;
-	background: radial-gradient(
-		circle,
-		rgb(224 176 74 / 95%) 0 22%,
-		rgb(224 176 74 / 45%) 45%,
-		rgb(224 176 74 / 0%) 70%
-	);
-	animation: glow 2.4s ease-in-out infinite;
-}
-
-@keyframes glow {
-	0%,
-	100% {
-		opacity: 0.55;
-		transform: scale(1);
-	}
-
-	50% {
-		opacity: 1;
-		transform: scale(1.25);
-	}
-}
-
 /* Galimvar and "Vous êtes ici", up and to the right of the current place */
 .here {
 	position: absolute;
@@ -300,17 +202,5 @@
 
 	.step[data-state='current'] .stepState {
 		color: var(--color-gold);
-	}
-}
-
-/* Reduced motion: the roads are already drawn, the glow stays still */
-@media (prefers-reduced-motion: reduce) {
-	.ink {
-		stroke-dashoffset: 0;
-		animation: none;
-	}
-
-	.light[data-state='current'] {
-		animation: none;
 	}
 }

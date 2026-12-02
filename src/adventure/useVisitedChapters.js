@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react'
-import { addVisitedChapter, loadVisitedChapters, saveVisitedChapters } from './visitedChapters'
+import { useCallback, useEffect, useState } from 'react'
+import {
+	addVisitedChapter,
+	clearVisitedChapters,
+	loadVisitedChapters,
+	saveVisitedChapters,
+} from './visitedChapters'
 
 /**
  * The chapters the visitor has read, remembered from one visit to the next.
  *
  * @param {string | null} activeSectionId - the section being read (useActiveSection)
- * @returns {string[]} visited chapter ids, in page order
+ * @returns {[string[], () => void]} visited chapter ids in page order, and a function
+ *   that forgets them all ("Recommencer l'aventure")
  */
 export function useVisitedChapters(activeSectionId) {
 	// Lazy initializer: the storage is read once, on the first render
@@ -27,5 +33,12 @@ export function useVisitedChapters(activeSectionId) {
 		saveVisitedChapters(visited)
 	}, [visited])
 
-	return visited
+	const reset = useCallback(() => {
+		clearVisitedChapters()
+		setVisited([])
+		// The next section on screen counts again, even if it is the one being read now
+		setLastSectionId(null)
+	}, [])
+
+	return [visited, reset]
 }

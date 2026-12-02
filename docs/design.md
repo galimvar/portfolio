@@ -44,6 +44,13 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 ## Carte et voyage
 
 - La carte apparaît **entre deux chapitres** : le sentier se dessine jusqu'au lieu suivant (environ 2 secondes), puis la scène commence.
+- **Le voyage** (maquettes I1, I2, I3) :
+  - **Déclenché par un choix du visiteur** : un lien de la navigation, un lieu de la carte, ou le bouton « Chapitre suivant » en fin de chapitre. Jamais au défilement libre : on ne coupe pas la lecture.
+  - **Une seule fois par lieu** : vers un chapitre déjà parcouru, on y va directement. Pas de voyage en accès direct, ni avec le mouvement réduit.
+  - **En plein écran** : la carte à l'encre, le chemin qui s'écrit du chapitre en cours au chapitre choisi (2 s pour un tronçon), la lueur or qui s'allume à l'arrivée, Galimvar et sa réplique (écrites avec la visite guidée, #51), une fine barre or qui se remplit, et « Passer le voyage » toujours visible (Échap aussi).
+  - **Un saut de plusieurs chapitres** trace tout le trajet, en accélérant pour durer au plus 2,5 s. En remontant la carte, les chemins s'écrivent depuis leur fin.
+  - **Le lien fait son travail tout de suite** : la page part vers le chapitre derrière la carte, son décor est déjà en place quand la carte s'efface. Le voyage ne retarde jamais le contenu.
+- **« Chapitre suivant »** à la fin de chaque chapitre (sauf le dernier, une fin ouverte) : une carte « En route vers… » en aventure, un lien « Section suivante » en accès direct. Même contenu, même adresse.
 - Elle reste aussi **accessible en permanence**, par Galimvar (voir « Galimvar, point d'entrée de l'aventure »). Une fois ouverte, elle se comporte comme une boîte de dialogue : le focus est piégé dedans, Échap la ferme, et le focus revient au bouton qui l'a ouverte.
 - **Le style** (maquettes H1, H2) : une **vieille carte parcheminée, dessinée à l'encre** (`public/map/carte-encre.webp`, générée avec Canva d'après les références de Rémy), avec les six lieux et leurs noms. Les chemins ne sont pas dans l'image : ils sont tracés en SVG par-dessus.
 - **Les chemins parcourus s'écrivent à l'encre**, l'un après l'autre, à chaque ouverture (`stroke-dashoffset`). La suite du voyage reste en pointillés pâles.
@@ -96,6 +103,7 @@ En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimv
 - **Carte** : ouvre la carte de l'aventure (#49) ;
 - **Objets trouvés** : affiche les objets secrets découverts (n / 3) (#52) ;
 - **Revoir la visite guidée** (#51) ;
+- **Recommencer l'aventure** : oublie la progression (chapitres parcourus, et plus tard la visite et les objets trouvés) et ramène à l'auberge, pour revivre l'expérience de zéro ;
 - **Passer en accès direct**.
 
 Chaque entrée arrive avec l'issue de sa fonctionnalité : le menu n'affiche jamais un bouton qui ne mène nulle part.
