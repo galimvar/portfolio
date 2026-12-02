@@ -12,7 +12,11 @@ async function goFromInnToVillage(user) {
 
 // Red until the TODO(human) of shouldTravel is written
 describe('Voyage', () => {
-	beforeEach(() => localStorage.clear())
+	beforeEach(() => {
+		localStorage.clear()
+		// The guided tour's offer would cover the page: these tests start after it
+		localStorage.setItem('visite-guidee', 'done')
+	})
 	afterEach(() => setReducedMotion(false))
 
 	it('plays on a first trip to a chapter, in adventure mode', async () => {

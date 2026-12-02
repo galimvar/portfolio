@@ -1,11 +1,14 @@
 import { Outlet, useNavigate } from 'react-router-dom'
+import { useTour } from '../adventure/useTour'
 import { useVisitedChapters } from '../adventure/useVisitedChapters'
 import { VoyageProvider } from '../adventure/VoyageContext'
 import AmbianceStage from '../ambiances/AmbianceStage'
 import { SECTION_IDS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
+import ChapterArrival from './ChapterArrival'
 import GalimvarMenu from './GalimvarMenu'
 import Header from './Header'
+import TourGuide from './TourGuide'
 import styles from './Layout.module.css'
 import { useActiveSection } from './useActiveSection'
 import { useScrollToHash } from './useScrollToHash'
@@ -18,11 +21,13 @@ export default function Layout() {
 	// Remembered in both modes: a visitor who switches to the adventure keeps their progress
 	const [visitedChapters, resetVisitedChapters] = useVisitedChapters(activeSectionId)
 	const navigate = useNavigate()
+	const tour = useTour(isAdventure)
 
-	// "Recommencer l'aventure": progress forgotten, back to the inn. The tour (#51) and the
-	// found objects (#52) will be forgotten here too.
+	// "Recommencer l'aventure": progress forgotten, back to the inn, the tour offered again.
+	// The found objects (#52) will be forgotten here too.
 	function restartAdventure() {
 		resetVisitedChapters()
+		tour.reset()
 		navigate('/#accueil')
 		// Already on /#accueil, the hash does not change and nothing would scroll
 		window.scrollTo({ top: 0 })
@@ -42,11 +47,21 @@ export default function Layout() {
 				</main>
 				{/* After the content in the reading order: a keyboard user meets the page first */}
 				{isAdventure && (
-					<GalimvarMenu
-						activeSectionId={activeSectionId}
-						visited={visitedChapters}
-						onRestart={restartAdventure}
-					/>
+					<>
+						<GalimvarMenu
+							activeSectionId={activeSectionId}
+							visited={visitedChapters}
+							onRestart={restartAdventure}
+							onReplayTour={tour.replay}
+						/>
+						<TourGuide tour={tour} />
+						<ChapterArrival
+							visited={visitedChapters}
+							currentId={activeSectionId}
+							// Galimvar says one thing at a time: no line while the tour talks
+							isTourShown={['offered', 'running'].includes(tour.state.status)}
+						/>
+					</>
 				)}
 			</div>
 		</VoyageProvider>

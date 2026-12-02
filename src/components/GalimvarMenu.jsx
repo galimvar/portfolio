@@ -15,6 +15,12 @@ const ICONS = {
 			<path d="M9 4v14M15 6v14" />
 		</>
 	),
+	tour: (
+		<>
+			<circle cx="12" cy="12" r="9" />
+			<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01" />
+		</>
+	),
 	restart: (
 		<>
 			<path d="M3 12a9 9 0 1 0 3-6.7" />
@@ -29,16 +35,16 @@ const ICONS = {
  * an arc of spells around him on a computer, a panel rising from the bottom on a phone
  * (docs/design.md, "Galimvar, point d'entrée de l'aventure").
  *
- * The found objects (#52) and the guided tour (#51) join the menu with their own issues:
- * each is one more entry in `actions`.
+ * The found objects (#52) join the menu with their own issue: one more entry in `actions`.
  *
  * @param {{
  *   activeSectionId: string | null,
  *   visited: string[],
  *   onRestart: () => void,
+ *   onReplayTour: () => void,
  * }} props - the map needs the chapters; onRestart forgets the progress
  */
-export default function GalimvarMenu({ activeSectionId, visited, onRestart }) {
+export default function GalimvarMenu({ activeSectionId, visited, onRestart, onReplayTour }) {
 	const { setMode } = useMode()
 	const menu = useDisclosure()
 	const [isMapOpen, setIsMapOpen] = useState(false)
@@ -55,6 +61,12 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart }) {
 			label: "Carte de l'aventure",
 			shortLabel: 'Carte',
 			onSelect: () => setIsMapOpen(true),
+		},
+		{
+			id: 'tour',
+			label: 'Revoir la visite guidée',
+			shortLabel: 'Visite',
+			onSelect: onReplayTour,
 		},
 		{
 			id: 'restart',
@@ -124,6 +136,7 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart }) {
 					type="button"
 					className={styles.portrait}
 					aria-label="Menu de Galimvar"
+					data-tour="galimvar"
 					aria-expanded={menu.isOpen}
 					aria-controls={MENU_ID}
 					onClick={menu.toggle}

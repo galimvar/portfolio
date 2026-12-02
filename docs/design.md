@@ -114,6 +114,14 @@ Chaque entrée arrive avec l'issue de sa fonctionnalité : le menu n'affiche jam
 - Échap ferme le menu et rend le focus au portrait ; un clic ailleurs le ferme aussi ; choisir une entrée le ferme.
 - Le bas de la page garde une marge, pour que le portrait ne cache jamais le dernier lien.
 
+**La visite guidée** (maquettes J1 à J4, #51) :
+
+- **Galimvar la propose** à la première visite en mode aventure (« Oui, guide-moi » / « Non merci »). Terminée, refusée ou passée, elle n'est plus proposée ; « Revoir la visite guidée » la relance, « Recommencer l'aventure » la proposera de nouveau.
+- **Cinq étapes sur l'interface** : l'interrupteur de mode, les chapitres (le bouton « Menu » sur téléphone), « Chapitre suivant », le menu de Galimvar, puis « À toi de jouer ». Un **projecteur** assombrit la page sauf l'élément commenté, entouré d'un halo or. Suivant, Précédent, Passer la visite, et Échap.
+- **Une réplique par chapitre**, dite une seule fois : dans la bulle du voyage s'il y en a un, sinon à la première arrivée dans le chapitre, dans une bulle qui ne bloque rien, disparaît seule et se ferme d'un clic.
+- **Les expressions** : dix bustes entiers (neutre, crâneur, parle, rire, colère, choqué, clin d'œil, sceptique, incantation, gêné), générés avec ChatGPT, détourés, dans `public/galimvar/expressions/`. Galimvar se tient sur le bord bas de l'écran, à gauche de sa bulle ; sur téléphone, seule la bulle s'affiche.
+- **Les textes** sont dans `src/content/galimvarLines.js`, écrits par Rémy.
+
 Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom accessible (« Menu de Galimvar »). L'interrupteur de mode reste aussi visible dans l'en-tête.
 
 - Un bouton « Passer le voyage » est toujours présent.

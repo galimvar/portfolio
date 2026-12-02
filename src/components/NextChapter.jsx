@@ -18,6 +18,8 @@ export default function NextChapter({ next }) {
 			to={`/#${next.id}`}
 			className={isAdventure ? styles.quest : styles.direct}
 			onClick={() => travelTo(next.id)}
+			// The tour points at the first one, at the end of the inn
+			data-tour="next-chapter"
 		>
 			{isAdventure ? (
 				<>

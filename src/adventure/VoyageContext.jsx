@@ -18,6 +18,8 @@ const VoyageContext = createContext(null)
 export function VoyageProvider({ currentId, visited, children }) {
 	const { isAdventure } = useMode()
 	const [voyage, setVoyage] = useState(null)
+	// The chapter the last voyage led to: Galimvar already said its line in the voyage
+	const [lastDestination, setLastDestination] = useState(null)
 
 	// Called by every link that leads to a chapter: navigation, map, "Chapitre suivant"
 	const travelTo = useCallback(
@@ -31,12 +33,13 @@ export function VoyageProvider({ currentId, visited, children }) {
 			}
 			if (shouldTravel(situation)) {
 				setVoyage({ fromId: currentId, toId, route: getRoute(currentId, toId), visited })
+				setLastDestination(toId)
 			}
 		},
 		[isAdventure, visited, currentId],
 	)
 
-	const value = useMemo(() => ({ travelTo }), [travelTo])
+	const value = useMemo(() => ({ travelTo, lastDestination }), [travelTo, lastDestination])
 
 	return (
 		<VoyageContext.Provider value={value}>
@@ -46,10 +49,10 @@ export function VoyageProvider({ currentId, visited, children }) {
 	)
 }
 
-/** @returns {{ travelTo: (toId: string) => void }} */
+/** @returns {{ travelTo: (toId: string) => void, lastDestination: string | null }} */
 // eslint-disable-next-line react/only-export-components
 export function useVoyage() {
 	const context = useContext(VoyageContext)
 	// Outside the provider (a test rendering one component), links simply navigate
-	return context ?? { travelTo: () => {} }
+	return context ?? { travelTo: () => {}, lastDestination: null }
 }
