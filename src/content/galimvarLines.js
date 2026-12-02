@@ -50,6 +50,28 @@ export const TOUR_DECLINED = {
 	expression: 'sceptique',
 }
 
+/** When a secret object is won (src/content/secretObjects.js) */
+export const OBJECT_LINES = {
+	luth: {
+		text: "Le luth ! Rémy joue de la guitare… moi, j'ai rien d'un troubadour des temps morderne, je joue de la foudre.",
+		expression: 'rire',
+	},
+	champignon: {
+		text: "Un cèpe ! Rémy et la cueillette, une longue histoire, depuis petit, il ne rate pas une occasion de sortir son panier en osier. Si t'as une p'tite faim, croque un bout t'inquiètes !",
+		expression: 'clin-oeil',
+	},
+	cube: {
+		text: "Le Rubik Cube Mystique ! Rémy va pouvoir s'occuper les mains pendant qu'il réfléchit aux prochaines étapes de son projet.",
+		expression: 'crane',
+	},
+}
+
+/** When the three objects are found */
+export const CELEBRATION_LINE = {
+	text: "Le luth, le champignon, le cube… T'as trouvé les trois reliques et déjoué les pièges ! Tu es désormais Maître des secrets !",
+	expression: 'rire',
+}
+
 /** One line per chapter: in the voyage bubble, or on arrival when there is no voyage */
 export const CHAPTER_LINES = {
 	accueil: { text: "L'auberge, là où toute bonne aventure commence.", expression: 'neutre' },
