@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useVoyage } from '../adventure/VoyageContext'
 import { SECTIONS } from '../content/sections'
 import { useDisclosure } from '../hooks/useDisclosure'
 import { useMode } from '../mode/ModeContext'
@@ -11,6 +12,7 @@ const NAV_ID = 'main-navigation'
 export default function Header({ activeSectionId }) {
 	const { isAdventure } = useMode()
 	const menu = useDisclosure()
+	const { travelTo } = useVoyage()
 
 	return (
 		// data-menu-open drives the narrow-screen layout in Header.module.css
@@ -59,7 +61,11 @@ export default function Header({ activeSectionId }) {
 								aria-current={
 									activeSectionId === section.id ? 'location' : undefined
 								}
-								onClick={menu.close}
+								onClick={() => {
+									menu.close()
+									// In adventure mode, a first trip to this chapter plays the voyage
+									travelTo(section.id)
+								}}
 							>
 								{isAdventure ? section.scene : section.label}
 							</Link>

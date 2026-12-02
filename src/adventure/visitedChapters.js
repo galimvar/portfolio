@@ -42,6 +42,13 @@ export function loadVisitedChapters() {
 	return []
 }
 
+/** Forgets every visited chapter: the adventure starts again from the inn. */
+export function clearVisitedChapters() {
+	try {
+		localStorage.removeItem(STORAGE_KEY)
+	} catch {}
+}
+
 /** Remembers the visited chapters for the next visit (silently, if storage is unavailable). */
 export function saveVisitedChapters(visited) {
 	try {
