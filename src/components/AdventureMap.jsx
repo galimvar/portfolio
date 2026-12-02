@@ -6,6 +6,7 @@ import { MAP_PLACES, placeStyle } from '../content/mapPlaces'
 import { SECTIONS } from '../content/sections'
 import styles from './AdventureMap.module.css'
 import InkMap from './InkMap'
+import SecretObject from './SecretObject'
 
 const STATE_LABELS = {
 	visited: 'déjà parcouru',
@@ -106,6 +107,9 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 										Vous êtes ici
 									</span>
 								))}
+
+							{/* The mushroom grows at the foot of the great forest's firs */}
+							<SecretObject id="champignon" />
 
 							{/* Computer: invisible links over each drawing */}
 							{chapters.map((chapter) => (

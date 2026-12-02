@@ -14,6 +14,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - **Voyage entre les chapitres** : en mode aventure, aller pour la première fois vers un chapitre (navigation, carte ou bouton « Chapitre suivant ») affiche la carte en plein écran, et le chemin s'écrit à l'encre jusqu'au lieu choisi. « Passer le voyage » est toujours là, et la page est déjà arrivée derrière.
 - **Chapitre suivant** : à la fin de chaque chapitre, un lien vers le suivant.
 - **Visite guidée** : à la première visite en mode aventure, Galimvar propose de faire visiter le portfolio, en cinq étapes avec un projecteur sur chaque commande. Il dit aussi une réplique à la première arrivée dans chaque chapitre, avec dix expressions.
+- **Objets secrets** : un luth, un champignon et un cube-casse-tête se cachent dans l'aventure. Chacun se gagne par un mini-jeu ; les trois trouvés, Galimvar célèbre et décerne l'insigne « Maître des secrets ».
 - **Recommencer l'aventure** : une entrée du menu de Galimvar oublie la progression et ramène à l'auberge.
 
 ### Corrigé

@@ -197,15 +197,19 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 ## Objets secrets
 
-Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».
+Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     |
-| ------------------------------------------ | ---------------------------------------- |
-| Un champignon                              | l'amour de la nature et de la cueillette |
-| Un luth                                    | la guitare                               |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                 | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | ---------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                   | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3)             | la rune du casse-tête (#60)     |
 
-À décider : l'emplacement de chaque objet et la récompense quand les trois sont trouvés.
+- **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
+- **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
+- **Les trois trouvés** : une pluie de runes dorées, Galimvar qui éclate de rire avec une réplique inédite, et l'insigne « Maître des secrets » à la place du compteur. Une récompense de mise en scène : aucun contenu n'est réservé au mode aventure.
+- Les objets trouvés sont mémorisés ; « Recommencer l'aventure » les remet en place.
+- **Illustrations** : générées avec ChatGPT dans le style de Galimvar, détourées, dans `public/secrets/` (avec les quatre champignons du mini-jeu).
 
 ## Palette
 
