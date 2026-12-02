@@ -1,18 +1,27 @@
 import { useEffect, useRef } from 'react'
+import { LUTE_TEXTS } from '../content/lute'
 import { SECRET_OBJECTS } from '../content/secretObjects'
+import LuteGame from './LuteGame'
 import styles from './SecretGame.module.css'
 
+/** Each object's mini-game: its title and its component, which calls onWin when it is won */
+const GAMES = {
+	luth: { title: LUTE_TEXTS.title, Game: LuteGame },
+}
+
 /**
- * The window of an object's mini-game (maquettes L1 to L3).
+ * The window of an object's mini-game (maquettes L1 to L3): a native modal dialog that the
+ * visitor can leave at any time (× or Escape), and the object's game inside.
  *
- * The three games come with their own issues (#58, #59, #60). Until then, this window holds
- * a placeholder with a "Gagner" button, so the whole journey (find, win, celebrate) works.
+ * The games without their issue done yet (#59, #60) hold a placeholder with a "Gagner"
+ * button, so the whole journey (find, win, celebrate) works.
  *
  * @param {{ objectId: string, onWin: () => void, onGiveUp: () => void }} props
  */
 export default function SecretGame({ objectId, onWin, onGiveUp }) {
 	const dialogRef = useRef(null)
 	const object = SECRET_OBJECTS.find((candidate) => candidate.id === objectId)
+	const game = GAMES[objectId]
 
 	useEffect(() => {
 		const dialog = dialogRef.current
@@ -32,7 +41,7 @@ export default function SecretGame({ objectId, onWin, onGiveUp }) {
 				<div>
 					<p className={styles.eyebrow}>Objet secret · {object.name}</p>
 					<h2 id="game-title" className={styles.title}>
-						Le mini-jeu de {object.name.toLowerCase()}
+						{game ? game.title : `Le mini-jeu de ${object.name.toLowerCase()}`}
 					</h2>
 				</div>
 				<button
@@ -47,14 +56,18 @@ export default function SecretGame({ objectId, onWin, onGiveUp }) {
 				</button>
 			</header>
 
-			{/* Placeholder until the mini-game of this object exists (#58, #59, #60) */}
-			<div className={styles.placeholder}>
-				<img src={`/secrets/${object.image}.webp`} alt="" width="320" height="320" />
-				<p>Le mini-jeu arrive bientôt. En attendant, l'objet est à toi.</p>
-				<button type="button" className={styles.win} onClick={onWin}>
-					Gagner
-				</button>
-			</div>
+			{game ? (
+				<game.Game onWin={onWin} />
+			) : (
+				// Placeholder until the mini-game of this object exists (#59, #60)
+				<div className={styles.placeholder}>
+					<img src={`/secrets/${object.image}.webp`} alt="" width="320" height="320" />
+					<p>Le mini-jeu arrive bientôt. En attendant, l'objet est à toi.</p>
+					<button type="button" className={styles.win} onClick={onWin}>
+						Gagner
+					</button>
+				</div>
+			)}
 		</dialog>
 	)
 }

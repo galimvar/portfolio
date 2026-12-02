@@ -3,7 +3,17 @@ import userEvent from '@testing-library/user-event'
 import { CELEBRATION_LINE, OBJECT_LINES } from '../content/galimvarLines'
 import { renderApp } from '../test/renderApp'
 
-/** Opens an object's mini-game and wins it (the placeholder until #58, #59, #60) */
+// These tests follow the journey (find, win, celebrate), not the games: each game has its
+// own tests. The lute's game is replaced by a "Gagner" button, like the placeholders
+vi.mock('./LuteGame', () => ({
+	default: ({ onWin }) => (
+		<button type="button" onClick={onWin}>
+			Gagner
+		</button>
+	),
+}))
+
+/** Opens an object's mini-game and wins it */
 async function win(user, label) {
 	await user.click(screen.getByRole('button', { name: label }))
 	await user.click(screen.getByRole('button', { name: 'Gagner' }))
