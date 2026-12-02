@@ -45,6 +45,12 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 
 - La carte apparaît **entre deux chapitres** : le sentier se dessine jusqu'au lieu suivant (environ 2 secondes), puis la scène commence.
 - Elle reste aussi **accessible en permanence**, par Galimvar (voir « Galimvar, point d'entrée de l'aventure »). Une fois ouverte, elle se comporte comme une boîte de dialogue : le focus est piégé dedans, Échap la ferme, et le focus revient au bouton qui l'a ouverte.
+- **Le style** (maquettes H1, H2) : une **vieille carte parcheminée, dessinée à l'encre** (`public/map/carte-encre.webp`, générée avec Canva d'après les références de Rémy), avec les six lieux et leurs noms. Les chemins ne sont pas dans l'image : ils sont tracés en SVG par-dessus.
+- **Les chemins parcourus s'écrivent à l'encre**, l'un après l'autre, à chaque ouverture (`stroke-dashoffset`). La suite du voyage reste en pointillés pâles.
+- **Un point de lumière turquoise** sur chaque chapitre parcouru, **une lueur or qui pulse** sur le chapitre en cours, avec Galimvar et « Vous êtes ici ». Un compteur : « n chapitres parcourus sur 6 ».
+- **Parcouru** = une section réellement lue (devenue la section active), mémorisée d'une visite à l'autre. Sauter directement aux projets ne compte pas le profil comme lu.
+- Chaque lieu est un lien invisible posé sur son dessin, avec un nom complet (« Chapitre 3 · La tour du mage · vous êtes ici »). Un clic ferme la carte et mène au chapitre.
+- **Sur téléphone**, la carte reste en image, et une liste verticale des chapitres porte les liens. En attendant une carte verticale (crédits Canva le 1er janvier, ou un autre générateur), c'est la même image.
 
 ## En-tête et navigation
 

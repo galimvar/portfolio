@@ -1,0 +1,316 @@
+/* The map dialog (maquettes H1, H2) */
+.dialog {
+	width: min(72rem, 100% - 2 * var(--space-8));
+	max-height: calc(100% - 2 * var(--space-8));
+	padding: var(--space-4) var(--space-6) var(--space-6);
+	border: 1px solid var(--color-gold);
+	border-radius: 18px;
+	background: var(--color-surface);
+	color: var(--color-parchment);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 60%);
+}
+
+/* The page behind, dimmed (::backdrop is the browser's own layer under a modal dialog) */
+.dialog::backdrop {
+	background: rgb(10 8 16 / 65%);
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-4);
+}
+
+.progress {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--color-arcane);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+}
+
+.close {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--tap-target);
+	height: var(--tap-target);
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.close svg {
+	fill: none;
+	stroke: var(--color-parchment);
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+/* The map keeps the image's proportions; everything on it is placed in % */
+.map {
+	position: relative;
+	aspect-ratio: 1680 / 944;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.image,
+.roads {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.image {
+	display: block;
+}
+
+/* Roads still to travel: faint dots of ink */
+.coming {
+	fill: none;
+	stroke: #2b1d10;
+	stroke-width: 5;
+	stroke-linecap: round;
+	stroke-dasharray: 3 16;
+	opacity: 0.45;
+}
+
+/* Roads travelled: the ink runs along them, one after the other.
+   With pathLength="1", a dash of 1 is the whole road: moving the offset from 1 to 0 draws it.
+   stroke-dashoffset is the one exception to "transform and opacity only" (CLAUDE.md) */
+.ink {
+	fill: none;
+	stroke: #2b1d10;
+	stroke-width: 6;
+	stroke-linecap: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: ink 1.4s ease-in-out forwards;
+	animation-delay: calc(var(--road) * 1.2s + 0.3s);
+}
+
+@keyframes ink {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* The lights on the places */
+.light {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	margin: -8px 0 0 -8px;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.light[data-state='ahead'] {
+	display: none;
+}
+
+.light[data-state='visited'] {
+	background: var(--color-arcane);
+	box-shadow:
+		0 0 0 3px rgb(23 20 31 / 85%),
+		0 0 14px 6px rgb(92 200 181 / 75%);
+}
+
+/* The current chapter: a gold glow that pulses (opacity and transform only) */
+.light[data-state='current'] {
+	width: 40px;
+	height: 40px;
+	margin: -20px 0 0 -20px;
+	background: radial-gradient(
+		circle,
+		rgb(224 176 74 / 95%) 0 22%,
+		rgb(224 176 74 / 45%) 45%,
+		rgb(224 176 74 / 0%) 70%
+	);
+	animation: glow 2.4s ease-in-out infinite;
+}
+
+@keyframes glow {
+	0%,
+	100% {
+		opacity: 0.55;
+		transform: scale(1);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1.25);
+	}
+}
+
+/* Galimvar and "Vous êtes ici", up and to the right of the current place */
+.here {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	transform: translate(18px, -64px);
+	padding: 2px 10px 2px 2px;
+	border-radius: var(--radius-pill);
+	background: var(--color-ink);
+	color: var(--color-gold);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.here img {
+	width: 40px;
+	height: 40px;
+	border: 2px solid var(--color-gold);
+	border-radius: 50%;
+	background: var(--color-surface);
+	object-fit: cover;
+}
+
+/* Invisible links over the drawings, outlined in gold when focused */
+.hotspot {
+	position: absolute;
+	border-radius: 12px;
+}
+
+.hotspot:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 4px;
+}
+
+.hotspot:hover {
+	background: rgb(224 176 74 / 12%);
+}
+
+/* The list is the phone's way through the map */
+.list {
+	display: none;
+}
+
+@media (max-width: 40rem) {
+	.dialog {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: var(--space-4);
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* The map stays as a picture; the list takes the links (and Galimvar) */
+	.hotspot,
+	.here {
+		display: none;
+	}
+
+	.list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.step {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		min-height: 64px;
+		padding: 0 var(--space-3);
+		border: 1px solid transparent;
+		border-radius: var(--radius-lg);
+		color: var(--color-parchment);
+		text-decoration: none;
+	}
+
+	.step[data-state='current'] {
+		border-color: rgb(224 176 74 / 50%);
+		background: rgb(224 176 74 / 14%);
+	}
+
+	.step[data-state='ahead'] {
+		color: var(--color-text-muted);
+	}
+
+	.stepLight {
+		flex: none;
+		box-sizing: border-box;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		border: 2px dashed var(--color-text-muted);
+	}
+
+	.step[data-state='visited'] .stepLight {
+		border: 0;
+		background: var(--color-arcane);
+		box-shadow: 0 0 10px 4px rgb(92 200 181 / 60%);
+	}
+
+	.step[data-state='current'] .stepLight {
+		border: 0;
+		background: var(--color-gold);
+		box-shadow: 0 0 12px 5px rgb(224 176 74 / 70%);
+	}
+
+	.stepText {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.25;
+	}
+
+	.stepChapter {
+		font-family: var(--font-display);
+		font-size: 0.7rem;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+	}
+
+	.stepPlace {
+		font-weight: 700;
+		font-size: var(--text-base);
+	}
+
+	.stepState {
+		margin-left: auto;
+		font-size: var(--text-sm);
+	}
+
+	.step[data-state='visited'] .stepState {
+		color: var(--color-arcane);
+	}
+
+	.step[data-state='current'] .stepState {
+		color: var(--color-gold);
+	}
+}
+
+/* Reduced motion: the roads are already drawn, the glow stays still */
+@media (prefers-reduced-motion: reduce) {
+	.ink {
+		stroke-dashoffset: 0;
+		animation: none;
+	}
+
+	.light[data-state='current'] {
+		animation: none;
+	}
+}
