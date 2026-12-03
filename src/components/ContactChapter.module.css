@@ -1,0 +1,293 @@
+/* Chapter 6, the contact (maquette validated on 2026-12-03, docs/design.md "Contact") */
+.direct,
+.adventure {
+	display: grid;
+	grid-template-columns: 1fr 1.3fr;
+	gap: var(--space-12);
+	align-items: start;
+}
+
+.intro {
+	margin: 0 0 var(--space-6);
+}
+
+.linksTitle {
+	margin: 0 0 var(--space-3);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border: 1px solid rgb(92 200 181 / 55%);
+	border-radius: var(--radius-pill);
+	font-weight: 700;
+	color: var(--color-parchment);
+	text-decoration: none;
+	transition: background-color 0.2s;
+}
+
+.link:hover {
+	background: rgb(92 200 181 / 10%);
+}
+
+.linkIcon {
+	color: var(--color-arcane);
+}
+
+.adventure .link {
+	border-color: rgb(224 176 74 / 60%);
+}
+
+.adventure .link:hover {
+	background: rgb(224 176 74 / 10%);
+}
+
+.adventure .linkIcon {
+	color: var(--color-gold);
+}
+
+.link:focus-visible,
+.submit:focus-visible,
+.sent:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 2px;
+}
+
+/* The form, and the confirmation that takes its place */
+.panel {
+	position: relative;
+}
+
+.form,
+.sent {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	padding: var(--space-8);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+
+.field label {
+	font-weight: 700;
+}
+
+.field input,
+.field textarea {
+	width: 100%;
+	min-height: var(--tap-target);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	background: var(--color-ink);
+	color: var(--color-parchment);
+	font: inherit;
+}
+
+.field textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 1px;
+}
+
+.field [aria-invalid='true'] {
+	border-color: #ff8f8f;
+}
+
+.error {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: #ff9d9d;
+}
+
+/* Out of sight and out of reach, but still in the form sent by robots */
+.honeypot {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.failure {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	padding: var(--space-4);
+	border: 1px solid #ff8f8f;
+	border-radius: var(--radius-md);
+	background: rgb(255 143 143 / 8%);
+}
+
+.failure p,
+.sent p {
+	margin: 0;
+}
+
+.failure a {
+	font-weight: 700;
+	color: inherit;
+}
+
+.submit {
+	align-self: flex-start;
+	min-height: var(--tap-target);
+	padding: 0 var(--space-8);
+	border: 0;
+	border-radius: var(--radius-pill);
+	background: var(--color-gold);
+	color: var(--color-ink);
+	font: 700 1.05rem var(--font-body);
+	cursor: pointer;
+}
+
+.submit[aria-disabled='true'] {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.sent {
+	align-items: center;
+	padding-block: var(--space-12);
+	text-align: center;
+}
+
+.sentTitle {
+	font: 700 var(--text-lg) / 1.2 var(--font-display);
+}
+
+.bust {
+	flex: none;
+	width: 96px;
+	height: auto;
+}
+
+/* Adventure: a parchment, and its ink */
+.adventure .form,
+.adventure .sent {
+	border-color: var(--color-parchment);
+	background: var(--color-parchment);
+	color: var(--color-ink);
+}
+
+.adventure .field input,
+.adventure .field textarea {
+	border-color: #b9a47a;
+	background: #fbf5e6;
+	color: var(--color-ink);
+}
+
+.adventure .field [aria-invalid='true'],
+.adventure .failure {
+	border-color: #a12a2a;
+}
+
+.adventure .error {
+	color: #9b1f1f;
+}
+
+.adventure .failure {
+	background: rgb(161 42 42 / 8%);
+}
+
+/* Gold lacks contrast on parchment: the burnt gold, text in parchment */
+.adventure .submit {
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+}
+
+/* The owl flies off the parchment, once */
+.owl {
+	position: absolute;
+	top: var(--space-4);
+	right: var(--space-8);
+	width: 96px;
+	opacity: 0;
+	animation: fly-away 1.6s ease-in 0.3s forwards;
+	pointer-events: none;
+}
+
+@keyframes fly-away {
+	0% {
+		opacity: 0;
+		transform: translate(-60px, 40px) rotate(6deg) scale(0.9);
+	}
+
+	15% {
+		opacity: 1;
+	}
+
+	50% {
+		transform: translate(0, -40px) rotate(-6deg) scale(0.75);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(120px, -260px) rotate(-14deg) scale(0.4);
+	}
+}
+
+/* Phone: one column, Galimvar's bust left out like his speech bubbles */
+@media (max-width: 40rem) {
+	.direct,
+	.adventure {
+		grid-template-columns: 1fr;
+		gap: var(--space-8);
+	}
+
+	.form,
+	.sent {
+		padding: var(--space-6) var(--space-4);
+	}
+
+	.bust {
+		display: none;
+	}
+
+	.submit {
+		align-self: stretch;
+	}
+}
+
+/* Without motion, the owl just perches on the parchment */
+@media (prefers-reduced-motion: reduce) {
+	.link {
+		transition: none;
+	}
+
+	.owl {
+		opacity: 1;
+		animation: none;
+		transform: translateY(-50%) scale(0.75);
+	}
+}

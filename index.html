@@ -12,6 +12,18 @@
 	</head>
 	<body>
 		<div id="root"></div>
+		<!--
+			Netlify Forms reads this hidden form at build time, to create the "contact" form.
+			The visible one is drawn by React (src/components/ContactChapter.jsx) and sends the
+			same fields with fetch: keep both lists of fields in step.
+		-->
+		<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+			<input name="name" />
+			<input name="company" />
+			<input name="email" />
+			<textarea name="message"></textarea>
+			<input name="bot-field" />
+		</form>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>
 </html>

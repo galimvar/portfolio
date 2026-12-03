@@ -200,11 +200,11 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                 | Mini-jeu (issue)                |
-| ------------------------------------------ | ---------------------------------------- | ---------------------------------------- | ------------------------------- |
-| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                   | la mélodie oubliée (#58)        |
-| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt | la devinette du cueilleur (#59) |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3)             | la rune du casse-tête (#60)     |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                              | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                                                | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                              | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), au coin de la carte « Base de données » | la rune du casse-tête (#60)     |
 
 - **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
 - **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
@@ -244,6 +244,46 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 - **Images** : générées avec Canva à partir de son historique, de ses illustrations et d'une photo de Rémy, détourées en local (rembg), en WebP dans `public/galimvar/`. Un portrait officiel, un recadrage pour le bouton, et sept expressions pour la visite guidée : crâneur, incantation (cri), sceptique, rire, incantation, choqué, clin d'œil (maquette G4).
 - **Marques d'animé**, en SVG par-dessus les images : veine de colère, éclats de surprise, goutte de gêne, étincelle. Elles apparaissent avec un petit rebond, immobiles avec le mouvement réduit.
 - **Animation** : jamais à l'intérieur de l'image. Le halo pulse, les éclairs et les marques s'animent par-dessus, et une expression remplace l'autre en fondu.
+
+## Profil
+
+Chapitre 2 (#71), maquette validée par Rémy le 3 décembre 2026. Textes dans `src/content/profile.js`, écrits avec Rémy d'après son CV.
+
+- **En haut**, sa photo (`public/profile/remy.webp`), sa présentation en texte un peu plus grand, et le badge **« Ouvert aux opportunités »** : un cadre turquoise avec un point lumineux, la couleur des chapitres parcourus sur la carte. Il dit le contrat (alternance en contrat de professionnalisation, titre RNCP de niveau 6 ou 7), le rythme, la disponibilité et la zone.
+- **Le parcours** : une frise verticale, du plus récent au plus ancien. Les dates en or, un rail, l'étape, et une ligne « J'en garde » qui relie chaque étape au métier de développeur. Les deux étapes du développement (Ada Tech School et le BTS) ont un **point plein** : la frise commence et finit par du code, le « je reviens au développement » se voit.
+- **L'engagement associatif** en petit, sous la frise.
+- **Pas de téléphone ni d'e-mail** sur le site : le contact passe par le formulaire du chapitre 6.
+- **En aventure**, seule la mise en scène change : « Les origines », la photo en **médaillon rond cerclé d'or**, la frise sur **parchemin** (comme la page projet) sous le titre « La chronique du voyageur ».
+- **Sur téléphone**, une seule colonne, et la date passe au-dessus de chaque étape.
+
+## Compétences
+
+Chapitre 3 (#72), maquette validée par Rémy le 3 décembre 2026. Contenu dans `src/content/skills.js`.
+
+- **Quatre groupes**, repris du CV : Frontend, Backend, Base de données, Outils et méthodes. Chacun a une carte, avec une phrase sur ce que Rémy sait **faire**, puis ses technologies en pastilles. Deux par deux sur ordinateur, une colonne sur téléphone.
+- **Pas de jauges** : une technologie utilisée par des projets du site est un **lien** (bordure turquoise, « React 2 projets → ») vers la liste filtrée (`/?tag=react#projets`). Le nombre est **calculé** à partir des projets (`countProjectsByTechnology`), jamais écrit à la main. Les autres compétences (Git et GitHub, API REST, Linear…) sont des pastilles simples, sans lien. Une légende rappelle la règle.
+- **Tailwind CSS et DaisyUI** rejoignent le catalogue des technologies (et donc les filtres), utilisés par Vi'Assist. **MySQL** n'apparaît pas : sans jauges, une mention « notions » attirerait l'œil sur ce qui est le moins maîtrisé.
+- **En aventure** : « Les pouvoirs », des cartes cerclées d'or scellées d'une rune (décorative), et les liens en or. Le cube-casse-tête se cache au coin de la carte « Base de données », la plus aérée.
+
+## FAQ
+
+Chapitre 5 (#73), maquette validée par Rémy le 3 décembre 2026. Questions et réponses de Rémy, dans `src/content/faq.js`.
+
+- **Cinq questions**, celles d'un recruteur : la reconversion, l'alternance, le travail en équipe, le portfolio codé avec un agent IA, l'entreprise recherchée. La question sur l'IA est posée franchement : y répondre inspire plus confiance que l'esquiver, et la réponse rejoint la section « Développement assisté par IA » du README.
+- **Accordéon natif** `<details>` / `<summary>` : clavier, annonce aux lecteurs d'écran et recherche du navigateur dans les réponses fermées, sans JavaScript. **Toutes les réponses sont fermées à l'arrivée** : les cinq questions se lisent d'un coup d'œil.
+- Une carte par question ; un **+** à droite pivote en **×** à l'ouverture (seule animation, en `transform`, coupée avec `prefers-reduced-motion`). La carte ouverte a un cadre turquoise.
+- **En aventure** : « Les questions », au temple de l'oracle. Chaque question est marquée d'une étoile ✦ dorée (décorative), et la carte ouverte prend le cadre et le reflet dorés des Compétences.
+
+## Contact
+
+Chapitre 6 (#74), maquette validée par Rémy le 3 décembre 2026. Textes dans `src/content/contact.js`.
+
+- **Une fin ouverte** : Rémy cherche une guilde (une équipe) pour ses prochaines aventures. Même contenu dans les deux modes, seul le ton change : **vouvoiement en accès direct**, **tutoiement en aventure** (jeu de rôle), jusque dans les étiquettes (« Ta guilde (entreprise, facultatif) ») et les messages d'erreur (« Le parchemin est vide. »). En aventure, une étiquette garde le vrai mot entre parenthèses quand le jeu le cache.
+- **Sur ordinateur**, le texte et les liens à gauche (LinkedIn, GitHub, CV en PDF), le formulaire à droite ; **sur téléphone**, une colonne et un bouton pleine largeur. En aventure, le formulaire est un **parchemin**, avec le bouton en or bruni.
+- **Champs** : nom, entreprise (facultative), e-mail, message. **Netlify Forms** reçoit les messages : un formulaire caché dans `index.html` le déclare au build, le formulaire React l'envoie avec `fetch`, sans recharger la page. Un **pot de miel** contre le spam, pas de captcha.
+- **Validation** par `validateContact` (`noValidate` : pas les bulles du navigateur) : le champ fautif a un cadre rouge et son message en dessous, précédé de ⚠, relié par `aria-describedby`. Le focus va au premier champ fautif.
+- **Les états** : pendant l'envoi, le bouton annonce l'envoi et ne réagit plus (`aria-disabled`, pour garder le focus). **Envoyé** : le formulaire laisse place à une confirmation, qui reçoit le focus (pas de bouton « Écrire un autre message »). En aventure, Galimvar lance un sort et **un hibou s'envole** hors du parchemin : une seule image, ailes déployées, animée en `transform` et `opacity` ; il reste posé avec `prefers-reduced-motion`. **Erreur** : un encadré en `role="alert"` renvoie vers LinkedIn, Galimvar en colère en aventure, et **les champs restent remplis**.
+- **Le CV en PDF** contient le téléphone et l'e-mail de Rémy : exception assumée par Rémy à la règle « ni téléphone ni e-mail sur le site ».
 
 ## Contenus
 

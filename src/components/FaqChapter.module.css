@@ -1,0 +1,100 @@
+/* Chapter 5, the questions (maquette validated on 2026-12-03, docs/design.md "FAQ") */
+.direct,
+.adventure {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	max-width: 48rem;
+}
+
+.item {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.item[open] {
+	border-color: rgb(92 200 181 / 55%);
+}
+
+.question {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	min-height: var(--tap-target);
+	padding: var(--space-4) var(--space-6);
+	font-size: 1.1rem;
+	font-weight: 700;
+	cursor: pointer;
+	/* No native triangle: the + below replaces it */
+	list-style: none;
+}
+
+.question::-webkit-details-marker {
+	display: none;
+}
+
+/* A + that turns into a × when the answer opens */
+.question::after {
+	content: '+';
+	flex: none;
+	margin-left: auto;
+	font-size: 1.5rem;
+	line-height: 1;
+	color: var(--color-arcane);
+	transition: transform 0.2s;
+}
+
+.item[open] > .question::after {
+	transform: rotate(45deg);
+}
+
+.question:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 2px;
+	border-radius: var(--radius-lg);
+}
+
+.answer {
+	margin: 0;
+	padding: 0 var(--space-6) var(--space-6);
+	color: var(--color-text-muted);
+}
+
+/* Adventure: questions to the oracle, framed in gold */
+.adventure .item {
+	border-color: rgb(224 176 74 / 35%);
+}
+
+.adventure .item[open] {
+	border-color: rgb(224 176 74 / 70%);
+	background:
+		linear-gradient(180deg, rgb(224 176 74 / 7%), transparent 60%), var(--color-surface);
+}
+
+.adventure .question::after,
+.sigil {
+	color: var(--color-gold);
+}
+
+.sigil {
+	flex: none;
+	text-shadow: 0 0 10px rgb(224 176 74 / 60%);
+}
+
+@media (max-width: 40rem) {
+	.question {
+		padding: var(--space-3) var(--space-4);
+		font-size: 1rem;
+	}
+
+	.answer {
+		padding: 0 var(--space-4) var(--space-4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.question::after {
+		transition: none;
+	}
+}

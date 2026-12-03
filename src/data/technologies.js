@@ -9,6 +9,8 @@ export const TECHNOLOGIES = {
 	'html-css': { label: 'HTML/CSS', category: 'frontend' },
 	javascript: { label: 'JavaScript', category: null },
 	react: { label: 'React', category: 'frontend' },
+	tailwind: { label: 'Tailwind CSS', category: 'frontend' },
+	daisyui: { label: 'DaisyUI', category: 'frontend' },
 	node: { label: 'Node.js', category: 'backend' },
 	express: { label: 'Express', category: 'backend' },
 	java: { label: 'Java', category: 'backend' },
