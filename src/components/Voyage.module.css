@@ -23,7 +23,8 @@
 	}
 }
 
-/* The map, as large as the screen allows, centred, with darkened edges */
+/* The map, as large as the screen allows, centred, with darkened edges. --map-ratio is the
+   drawing's width / height (wide on a computer, tall on a phone) */
 .stage {
 	position: absolute;
 	inset: 0;
@@ -32,7 +33,7 @@
 }
 
 .stage > * {
-	width: min(100%, (100vh - 2rem) * 1680 / 944);
+	width: min(100%, (100vh - 2rem) * var(--map-ratio));
 }
 
 .stage::after {

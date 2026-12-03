@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { getChapterState } from '../adventure/visitedChapters'
 import { useVoyage } from '../adventure/VoyageContext'
-import { MAP_PLACES, placeStyle } from '../content/mapPlaces'
+import { useMapLayout } from '../adventure/useMapLayout'
+import { placeStyle } from '../content/mapPlaces'
 import { SECTIONS } from '../content/sections'
 import styles from './AdventureMap.module.css'
 import InkMap from './InkMap'
@@ -32,6 +33,8 @@ const STATE_LABELS = {
 export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 	const dialogRef = useRef(null)
 	const { travelTo } = useVoyage()
+	// The wide drawing on a computer, the tall one on a phone
+	const layout = useMapLayout()
 
 	// A place closes the map; a first trip there plays the voyage
 	function chooseChapter(chapterId) {
@@ -50,7 +53,7 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 		...section,
 		number: index + 1,
 		state: getChapterState(section.id, visited, currentId),
-		...MAP_PLACES[section.id],
+		...layout.places[section.id],
 	}))
 
 	return (
@@ -87,7 +90,7 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 					</header>
 
 					<nav aria-label="Chapitres de l'aventure" className={styles.nav}>
-						<InkMap visited={visited} currentId={currentId}>
+						<InkMap visited={visited} currentId={currentId} layout={layout}>
 							{/* Galimvar waits on the current chapter */}
 							{chapters
 								.filter((chapter) => chapter.state === 'current')
@@ -96,7 +99,7 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 										key={chapter.id}
 										aria-hidden="true"
 										className={styles.here}
-										style={placeStyle(chapter.point)}
+										style={placeStyle(chapter.point, layout.size)}
 									>
 										<img
 											src="/galimvar/avatar.webp"
@@ -109,9 +112,9 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 								))}
 
 							{/* The mushroom grows at the foot of the great forest's firs */}
-							<SecretObject id="champignon" />
+							<SecretObject id="champignon" spot={layout.secretSpots.champignon} />
 
-							{/* Computer: invisible links over each drawing */}
+							{/* Invisible links over each drawing, on both maps */}
 							{chapters.map((chapter) => (
 								<Link
 									key={chapter.id}
@@ -129,36 +132,6 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 								/>
 							))}
 						</InkMap>
-
-						{/* Phone: the same chapters as a vertical path (the hotspots are hidden) */}
-						<ol className={styles.list}>
-							{chapters.map((chapter) => (
-								<li key={chapter.id}>
-									<Link
-										to={`/#${chapter.id}`}
-										className={styles.step}
-										data-state={chapter.state}
-										aria-current={
-											chapter.state === 'current' ? 'step' : undefined
-										}
-										onClick={() => chooseChapter(chapter.id)}
-									>
-										<span className={styles.stepLight} aria-hidden="true" />
-										<span className={styles.stepText}>
-											<span className={styles.stepChapter}>
-												Chapitre {chapter.number} · {chapter.scene}
-											</span>
-											<span className={styles.stepPlace}>
-												{chapter.place}
-											</span>
-										</span>
-										<span className={styles.stepState}>
-											{STATE_LABELS[chapter.state]}
-										</span>
-									</Link>
-								</li>
-							))}
-						</ol>
 					</nav>
 				</>
 			)}

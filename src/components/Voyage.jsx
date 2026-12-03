@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useMapLayout } from '../adventure/useMapLayout'
 import { getRoadDuration } from '../adventure/voyage'
 import { CHAPTER_LINES } from '../content/galimvarLines'
 import { SECTIONS } from '../content/sections'
@@ -22,6 +23,7 @@ const PAUSE_ON_ARRIVAL = 700
  */
 export default function Voyage({ toId, route, visited, fromId, onEnd }) {
 	const dialogRef = useRef(null)
+	const layout = useMapLayout()
 	const index = SECTIONS.findIndex((section) => section.id === toId)
 	const destination = SECTIONS[index]
 	const roadDuration = getRoadDuration(route.length)
@@ -46,7 +48,11 @@ export default function Voyage({ toId, route, visited, fromId, onEnd }) {
 			className={styles.voyage}
 			aria-labelledby="voyage-title"
 			onClose={onEnd}
-			style={{ '--voyage-duration': `${totalDuration}ms` }}
+			style={{
+				'--voyage-duration': `${totalDuration}ms`,
+				// The drawing's proportions, to fit the map in the screen (see .stage)
+				'--map-ratio': layout.size.width / layout.size.height,
+			}}
 		>
 			<div className={styles.stage}>
 				<InkMap
@@ -54,6 +60,7 @@ export default function Voyage({ toId, route, visited, fromId, onEnd }) {
 					currentId={fromId}
 					route={route}
 					roadDuration={roadDuration}
+					layout={layout}
 				/>
 			</div>
 

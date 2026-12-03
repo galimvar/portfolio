@@ -18,6 +18,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - **Mini-jeu du luth, la mélodie oubliée** : Galimvar joue trois mélodies de plus en plus longues sur quatre cordes qui s'illuminent, et le visiteur les rejoue au clic, au toucher ou au clavier (touches 1 à 4). Une fausse note fait réécouter la mélodie, et Galimvar donne un indice après 2 puis 4 échecs. Le son est facultatif et coupé par défaut.
 - **Mini-jeu du champignon, la devinette du cueilleur** : une énigme en vers et quatre champignons illustrés, un seul finit dans le panier de Rémy. Les choix sont des boutons radio, jouables au clavier ; un champignon raté reste au choix, Galimvar le commente, et ses indices arrivent après 2 puis 4 échecs.
 - **Mini-jeu du cube, la rune du casse-tête** : sept pièces d'une grille de 3 × 3 à tourner d'un quart de tour (clic, toucher ou Entrée) jusqu'à reformer la rune Raidho, à côté de son modèle. Une pièce bien placée s'illumine, les coups sont comptés, Galimvar donne un indice après 20 puis 40 coups, et la rune restaurée brille au cœur d'un cercle magique.
+- **Carte verticale sur téléphone** : sur un petit écran, la carte de l'aventure et le voyage passent sur une carte dessinée en hauteur, qui remplit l'écran. Ses lieux sont cliquables comme sur ordinateur, et remplacent la liste des chapitres.
 - **Recommencer l'aventure** : une entrée du menu de Galimvar oublie la progression et ramène à l'auberge.
 
 ### Corrigé
