@@ -274,6 +274,17 @@ Chapitre 5 (#73), maquette validée par Rémy le 3 décembre 2026. Questions et 
 - Une carte par question ; un **+** à droite pivote en **×** à l'ouverture (seule animation, en `transform`, coupée avec `prefers-reduced-motion`). La carte ouverte a un cadre turquoise.
 - **En aventure** : « Les questions », au temple de l'oracle. Chaque question est marquée d'une étoile ✦ dorée (décorative), et la carte ouverte prend le cadre et le reflet dorés des Compétences.
 
+## Contact
+
+Chapitre 6 (#74), maquette validée par Rémy le 3 décembre 2026. Textes dans `src/content/contact.js`.
+
+- **Une fin ouverte** : Rémy cherche une guilde (une équipe) pour ses prochaines aventures. Même contenu dans les deux modes, seul le ton change : **vouvoiement en accès direct**, **tutoiement en aventure** (jeu de rôle), jusque dans les étiquettes (« Ta guilde (entreprise, facultatif) ») et les messages d'erreur (« Le parchemin est vide. »). En aventure, une étiquette garde le vrai mot entre parenthèses quand le jeu le cache.
+- **Sur ordinateur**, le texte et les liens à gauche (LinkedIn, GitHub, CV en PDF), le formulaire à droite ; **sur téléphone**, une colonne et un bouton pleine largeur. En aventure, le formulaire est un **parchemin**, avec le bouton en or bruni.
+- **Champs** : nom, entreprise (facultative), e-mail, message. **Netlify Forms** reçoit les messages : un formulaire caché dans `index.html` le déclare au build, le formulaire React l'envoie avec `fetch`, sans recharger la page. Un **pot de miel** contre le spam, pas de captcha.
+- **Validation** par `validateContact` (`noValidate` : pas les bulles du navigateur) : le champ fautif a un cadre rouge et son message en dessous, précédé de ⚠, relié par `aria-describedby`. Le focus va au premier champ fautif.
+- **Les états** : pendant l'envoi, le bouton annonce l'envoi et ne réagit plus (`aria-disabled`, pour garder le focus). **Envoyé** : le formulaire laisse place à une confirmation, qui reçoit le focus (pas de bouton « Écrire un autre message »). En aventure, Galimvar lance un sort et **un hibou s'envole** hors du parchemin : une seule image, ailes déployées, animée en `transform` et `opacity` ; il reste posé avec `prefers-reduced-motion`. **Erreur** : un encadré en `role="alert"` renvoie vers LinkedIn, Galimvar en colère en aventure, et **les champs restent remplis**.
+- **Le CV en PDF** contient le téléphone et l'e-mail de Rémy : exception assumée par Rémy à la règle « ni téléphone ni e-mail sur le site ».
+
 ## Contenus
 
 - Pas de jauges en pourcentage pour les compétences : chaque techno renvoie aux projets où elle a été utilisée.
