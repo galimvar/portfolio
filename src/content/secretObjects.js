@@ -5,7 +5,8 @@
  *
  * - hiddenIn: the chapter (section id) whose decor hides it, or 'map' for the adventure map
  * - label: the accessible name of its button, while hidden
- * - spot: where it sits in its hiding place, in % (x, y) of the chapter or of the map
+ * - spot: where it sits in its hiding place, in % (x, y) of the chapter; on the map, the
+ *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js)
  * - image: its picture in public/secrets/ (the mushroom of the collection is the brown cep)
  */
 export const SECRET_OBJECTS = [
@@ -22,7 +23,6 @@ export const SECRET_OBJECTS = [
 		name: 'Le champignon',
 		label: 'Un champignon, au pied des sapins',
 		hiddenIn: 'map',
-		spot: { x: 68.5, y: 18.5 },
 		image: 'champignon-brun',
 	},
 	{

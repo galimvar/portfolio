@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { setNarrowScreen } from '../test/matchMedia'
 import { renderApp } from '../test/renderApp'
 
 async function openMap(user) {
@@ -88,5 +89,34 @@ describe('AdventureMap', () => {
 		await user.click(place)
 
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+	})
+
+	describe('on a phone', () => {
+		const drawing = () => screen.getByRole('dialog').querySelector('img[src^="/map/"]')
+		const places = () => screen.getAllByRole('link', { name: /^Chapitre \d/ })
+
+		// Red until the TODO(human) of useMediaQuery is written
+		it('shows the tall map, with every chapter still a link on it', async () => {
+			setNarrowScreen(true)
+			const user = userEvent.setup()
+			renderApp('/')
+
+			await openMap(user)
+
+			expect(drawing()).toHaveAttribute('src', '/map/carte-verticale.webp')
+			expect(places()).toHaveLength(6)
+		})
+
+		it('changes drawing when the phone is turned, the map open', async () => {
+			const user = userEvent.setup()
+			renderApp('/')
+			await openMap(user)
+			expect(drawing()).toHaveAttribute('src', '/map/carte-encre.webp')
+
+			setNarrowScreen(true)
+
+			expect(drawing()).toHaveAttribute('src', '/map/carte-verticale.webp')
+			expect(places()).toHaveLength(6)
+		})
 	})
 })

@@ -1,5 +1,5 @@
 import { getChapterState } from '../adventure/visitedChapters'
-import { MAP_PLACES, MAP_SIZE, placeStyle } from '../content/mapPlaces'
+import { placeStyle } from '../content/mapPlaces'
 import { SECTIONS } from '../content/sections'
 import styles from './InkMap.module.css'
 
@@ -16,10 +16,13 @@ import styles from './InkMap.module.css'
  *   currentId: string | null,
  *   route?: { id: string, backward: boolean }[],
  *   roadDuration?: number,
+ *   layout: typeof import('../content/mapPlaces').MAP_LAYOUTS.wide,
  *   children?: import('react').ReactNode,
- * }} props - children are laid over the map (links, Galimvar…)
+ * }} props - layout: the drawing for this screen (useMapLayout); children are laid over the
+ *   map (links, Galimvar…)
  */
-export default function InkMap({ visited, currentId, route, roadDuration = 0, children }) {
+export default function InkMap({ visited, currentId, route, roadDuration = 0, layout, children }) {
+	const { image, size, places } = layout
 	const isVoyage = Boolean(route)
 	const destinationId = isVoyage && route.length > 0 ? route.at(-1).id : null
 	const routeIds = isVoyage ? route.map((road) => road.id) : []
@@ -34,7 +37,7 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, ch
 					? 'visited'
 					: 'ahead'
 			: getChapterState(section.id, visited, currentId),
-		...MAP_PLACES[section.id],
+		...places[section.id],
 	}))
 	const roads = chapters.filter((chapter) => chapter.pathFromPrevious)
 	// The map draws the roads already travelled; the voyage draws them at once, and inks its route
@@ -49,19 +52,24 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, ch
 	return (
 		<div
 			className={styles.map}
-			style={{ '--road-duration': `${roadDuration}ms`, '--road-count': route?.length ?? 0 }}
+			style={{
+				// The map keeps its drawing's proportions: everything on it is placed in %
+				aspectRatio: `${size.width} / ${size.height}`,
+				'--road-duration': `${roadDuration}ms`,
+				'--road-count': route?.length ?? 0,
+			}}
 		>
 			<img
-				src="/map/carte-encre.webp"
+				src={image}
 				alt=""
-				width={MAP_SIZE.width}
-				height={MAP_SIZE.height}
+				width={size.width}
+				height={size.height}
 				className={styles.image}
 			/>
 			<svg
 				aria-hidden="true"
 				className={styles.roads}
-				viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`}
+				viewBox={`0 0 ${size.width} ${size.height}`}
 			>
 				{/* A quill does not draw clean curves: a light noise makes the line
 				    waver like hand-drawn ink */}
@@ -99,7 +107,7 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, ch
 						route.map((road, index) => (
 							<path
 								key={road.id}
-								d={MAP_PLACES[road.id].pathFromPrevious}
+								d={places[road.id].pathFromPrevious}
 								pathLength="1"
 								className={styles.travel}
 								data-backward={road.backward}
@@ -115,7 +123,7 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, ch
 					aria-hidden="true"
 					className={styles.light}
 					data-state={chapter.state}
-					style={placeStyle(chapter.point)}
+					style={placeStyle(chapter.point, size)}
 				/>
 			))}
 

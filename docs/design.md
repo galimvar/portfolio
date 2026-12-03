@@ -57,7 +57,8 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 - **Un point de lumière turquoise** sur chaque chapitre parcouru, **une lueur or qui pulse** sur le chapitre en cours, avec Galimvar et « Vous êtes ici ». Un compteur : « n chapitres parcourus sur 6 ».
 - **Parcouru** = une section réellement lue (devenue la section active), mémorisée d'une visite à l'autre. Sauter directement aux projets ne compte pas le profil comme lu.
 - Chaque lieu est un lien invisible posé sur son dessin, avec un nom complet (« Chapitre 3 · La tour du mage · vous êtes ici »). Un clic ferme la carte et mène au chapitre.
-- **Sur téléphone**, la carte reste en image, et une liste verticale des chapitres porte les liens. En attendant une carte verticale (crédits Canva le 1er janvier, ou un autre générateur), c'est la même image.
+- **Sur téléphone** (moins de 40rem), une **carte verticale** du même pays la remplace (`public/map/carte-verticale.webp`, dessinée par Rémy, #66) : mêmes lieux, mêmes chemins à l'encre, mêmes liens invisibles, Galimvar « Vous êtes ici » au-dessus de son lieu. Sa teinte est harmonisée avec la carte horizontale (même moyenne et même contraste par couleur), pour qu'un téléphone tourné ne change pas d'ambiance. La liste des chapitres a disparu : la carte elle-même est cliquable. Le voyage utilise aussi la carte verticale. Le champignon y pousse dans les sapins à gauche de la tour, un peu plus petit (44 px).
+- **Une seule carte dans la page** : le hook `useMediaQuery` choisit le dessin (`useMapLayout`), plutôt que deux cartes dont une cachée en CSS. Une seule image téléchargée, et pas de liens en double pour le clavier.
 
 ## En-tête et navigation
 

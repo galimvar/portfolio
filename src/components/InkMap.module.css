@@ -1,7 +1,7 @@
-/* The old ink map: everything on it is placed in %, so it keeps the image's proportions */
+/* The old ink map: everything on it is placed in %, so it keeps the image's proportions
+   (aspect-ratio, set by InkMap from the drawing: wide or tall) */
 .map {
 	position: relative;
-	aspect-ratio: 1680 / 944;
 	border-radius: 10px;
 	overflow: hidden;
 }

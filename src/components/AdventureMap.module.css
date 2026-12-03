@@ -99,11 +99,7 @@
 	background: rgb(224 176 74 / 12%);
 }
 
-/* The list is the phone's way through the map */
-.list {
-	display: none;
-}
-
+/* Phone: the dialog takes the whole screen, and the tall map as much of it as fits */
 @media (max-width: 40rem) {
 	.dialog {
 		width: 100%;
@@ -116,91 +112,23 @@
 		border-radius: 0;
 	}
 
-	/* The map stays as a picture; the list takes the links (and Galimvar) */
-	.hotspot,
+	/* The map's width follows the screen's height too: the tall drawing (2 / 3) stays whole
+	   under the header (about 6rem with its margins) */
+	.nav > * {
+		width: min(100%, (100dvh - 7rem) * 2 / 3);
+		margin-inline: auto;
+	}
+
+	/* Galimvar above his place, centred: on the right of the map, "Vous êtes ici" would
+	   overflow the edge */
 	.here {
-		display: none;
+		transform: translate(-50%, -64px);
 	}
 
-	.list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-1);
-		margin: var(--space-3) 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.step {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		min-height: 64px;
-		padding: 0 var(--space-3);
-		border: 1px solid transparent;
-		border-radius: var(--radius-lg);
-		color: var(--color-parchment);
-		text-decoration: none;
-	}
-
-	.step[data-state='current'] {
-		border-color: rgb(224 176 74 / 50%);
-		background: rgb(224 176 74 / 14%);
-	}
-
-	.step[data-state='ahead'] {
-		color: var(--color-text-muted);
-	}
-
-	.stepLight {
-		flex: none;
-		box-sizing: border-box;
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		border: 2px dashed var(--color-text-muted);
-	}
-
-	.step[data-state='visited'] .stepLight {
-		border: 0;
-		background: var(--color-arcane);
-		box-shadow: 0 0 10px 4px rgb(92 200 181 / 60%);
-	}
-
-	.step[data-state='current'] .stepLight {
-		border: 0;
-		background: var(--color-gold);
-		box-shadow: 0 0 12px 5px rgb(224 176 74 / 70%);
-	}
-
-	.stepText {
-		display: flex;
-		flex-direction: column;
-		line-height: 1.25;
-	}
-
-	.stepChapter {
-		font-family: var(--font-display);
-		font-size: 0.7rem;
-		letter-spacing: 1px;
-		text-transform: uppercase;
-	}
-
-	.stepPlace {
-		font-weight: 700;
-		font-size: var(--text-base);
-	}
-
-	.stepState {
-		margin-left: auto;
-		font-size: var(--text-sm);
-	}
-
-	.step[data-state='visited'] .stepState {
-		color: var(--color-arcane);
-	}
-
-	.step[data-state='current'] .stepState {
-		color: var(--color-gold);
+	/* The tall map is narrow: a smaller mushroom hides as well, still a comfortable target */
+	.nav [data-object] {
+		width: var(--tap-target);
+		height: var(--tap-target);
+		margin: calc(var(--tap-target) / -2) 0 0 calc(var(--tap-target) / -2);
 	}
 }

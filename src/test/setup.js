@@ -2,6 +2,7 @@ import * as matchers from '@testing-library/jest-dom/matchers'
 import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { installDialog } from './dialog'
 import { MockIntersectionObserver, resetObservers } from './intersectionObserver'
+import { installMatchMedia, resetMatchMedia } from './matchMedia'
 import { resetPageMetrics } from './scroll'
 
 // Register jest-dom matchers (toBeInTheDocument, toHaveTextContent...) explicitly
@@ -22,11 +23,8 @@ beforeEach(() => resetPageMetrics())
 window.IntersectionObserver = MockIntersectionObserver
 afterEach(() => resetObservers())
 
-// jsdom has no matchMedia: by default, the visitor does not prefer reduced motion.
-// A test can override it with setReducedMotion(true) from ./pointer.js
-window.matchMedia = (query) => ({
-	matches: false,
-	media: query,
-	addEventListener() {},
-	removeEventListener() {},
-})
+// jsdom has no matchMedia: a fake that behaves like the browser's (./matchMedia.js).
+// By default, a wide screen and no reduced motion. A test can change it with
+// setNarrowScreen(true) from ./matchMedia.js, or setReducedMotion(true) from ./pointer.js
+installMatchMedia()
+afterEach(() => resetMatchMedia())
