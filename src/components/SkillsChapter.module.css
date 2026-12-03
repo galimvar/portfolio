@@ -1,0 +1,138 @@
+/* Chapter 3, the skills (maquette validated on 2026-12-03, docs/design.md "Compétences") */
+.direct,
+.adventure {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.legend {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+/* Four cards, two by two */
+.groups {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.group {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-6);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+/* Adventure: a spell's page, framed in gold, sealed with a rune */
+.adventure .group {
+	border-color: rgb(224 176 74 / 45%);
+	background:
+		linear-gradient(180deg, rgb(224 176 74 / 7%), transparent 60%), var(--color-surface);
+}
+
+.rune {
+	position: absolute;
+	top: var(--space-4);
+	right: var(--space-6);
+	font-size: 1.6rem;
+	line-height: 1;
+	color: var(--color-gold);
+	opacity: 0.7;
+	text-shadow: 0 0 12px rgb(224 176 74 / 60%);
+}
+
+.title {
+	font-size: var(--text-lg);
+}
+
+.phrase {
+	margin: 0;
+	font-style: italic;
+	color: var(--color-text-muted);
+}
+
+.skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A pill, at least a finger high */
+.linked,
+.plain {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	font-size: 1rem;
+	color: var(--color-parchment);
+}
+
+/* A technology that leads to its projects: turquoise, gold in adventure mode */
+.linked {
+	border-color: rgb(92 200 181 / 55%);
+	text-decoration: none;
+	transition: background-color 0.2s;
+}
+
+.linked:hover {
+	background: rgb(92 200 181 / 10%);
+}
+
+.linked:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 2px;
+}
+
+.count,
+.arrow {
+	font-size: var(--text-sm);
+	font-weight: 700;
+	color: var(--color-arcane);
+}
+
+.adventure .linked {
+	border-color: rgb(224 176 74 / 60%);
+}
+
+.adventure .linked:hover {
+	background: rgb(224 176 74 / 10%);
+}
+
+.adventure .count,
+.adventure .arrow {
+	color: var(--color-gold);
+}
+
+/* Phone: one card per row */
+@media (max-width: 40rem) {
+	.groups {
+		grid-template-columns: 1fr;
+	}
+
+	.group {
+		padding: var(--space-4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.linked {
+		transition: none;
+	}
+}
