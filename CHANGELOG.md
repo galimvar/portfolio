@@ -7,6 +7,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
 ### Ajouté
 
 - **Galimvar** : en mode aventure, le portrait de Galimvar, le mage arpenteur, flotte en bas à droite, entouré de son armure de mage. Il ouvre un menu en arc de sorts sur ordinateur, et en panneau sur téléphone. Première entrée : passer en accès direct.
@@ -83,7 +85,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/galimvar/portfolio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/galimvar/portfolio/compare/v0.1.1...v0.2.0
