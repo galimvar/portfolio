@@ -1,0 +1,302 @@
+/* Chapter 2, the profile (maquette validated on 2026-12-03, docs/design.md "Profil") */
+.direct,
+.adventure {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+}
+
+/* Who: the photo, the presentation and the badge */
+.who {
+	display: grid;
+	grid-template-columns: 13rem 1fr;
+	gap: var(--space-8);
+	align-items: start;
+}
+
+.photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 55% center;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+/* Adventure: a character's portrait, a gold medallion */
+.adventure .photo {
+	aspect-ratio: 1;
+	border: 3px solid var(--color-gold);
+	border-radius: 50%;
+	box-shadow:
+		0 0 0 6px rgb(224 176 74 / 15%),
+		0 0 32px rgb(224 176 74 / 25%);
+}
+
+.intro {
+	max-width: 40rem;
+	margin: 0 0 var(--space-6);
+	font-size: 1.3rem;
+	line-height: 1.5;
+}
+
+/* Open to opportunities: turquoise, like the chapters travelled on the map */
+.badge {
+	max-width: 40rem;
+	padding: var(--space-4) var(--space-6);
+	border: 1px solid rgb(92 200 181 / 45%);
+	border-radius: var(--radius-lg);
+	background: rgb(92 200 181 / 8%);
+}
+
+.badgeTitle {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-sm);
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-arcane);
+}
+
+.badgeTitle::before {
+	content: '';
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--color-arcane);
+	box-shadow: 0 0 10px 3px rgb(92 200 181 / 60%);
+}
+
+.badgeLines {
+	display: grid;
+	gap: var(--space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-text-muted);
+}
+
+.badgeLines strong {
+	color: var(--color-parchment);
+}
+
+/* The journey */
+.journey {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* Adventure: the chronicle, on parchment like the project page (maquette E2) */
+.adventure .journey {
+	padding: clamp(var(--space-6), 4vw, var(--space-12));
+	border-radius: var(--radius-lg);
+	background: var(--color-parchment);
+	color: var(--color-ink);
+}
+
+.journeyTitle {
+	font-size: var(--text-lg);
+}
+
+.adventure .journeyTitle {
+	color: var(--color-gold-dark);
+}
+
+.timeline {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The period, the rail with its dot, the step */
+.step {
+	display: grid;
+	grid-template-columns: 9.5rem 24px 1fr;
+	column-gap: var(--space-4);
+}
+
+.period {
+	padding-top: 2px;
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-align: right;
+	color: var(--color-gold);
+}
+
+.adventure .period {
+	color: var(--color-gold-dark);
+}
+
+.rail {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+.rail::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	background: var(--color-border);
+}
+
+.adventure .rail::before {
+	background: rgb(122 90 18 / 35%);
+}
+
+/* The rail starts at the first dot and stops at the last one */
+.step:first-child .rail::before {
+	top: 8px;
+}
+
+.step:last-child .rail::before {
+	bottom: auto;
+	height: 8px;
+}
+
+.dot {
+	position: relative;
+	width: 14px;
+	height: 14px;
+	margin-top: 6px;
+	border: 2px solid var(--color-arcane);
+	border-radius: 50%;
+	background: var(--color-ink);
+}
+
+.adventure .dot {
+	border-color: var(--color-gold-dark);
+	background: var(--color-parchment);
+}
+
+/* The developer's road: full dots, so the timeline starts and ends with code */
+.step[data-dev] .dot {
+	background: var(--color-arcane);
+	box-shadow: 0 0 10px 3px rgb(92 200 181 / 50%);
+}
+
+.adventure .step[data-dev] .dot {
+	background: var(--color-gold-dark);
+	box-shadow: none;
+}
+
+.body {
+	padding-bottom: var(--space-6);
+}
+
+.name {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.detail {
+	margin: 0;
+	color: var(--color-text-muted);
+}
+
+/* Muted text on parchment: a warm brown, AA on the parchment */
+.adventure .detail {
+	color: #5a4f3c;
+}
+
+.kept {
+	margin: var(--space-2) 0 0;
+	padding-left: var(--space-3);
+	border-left: 2px solid var(--color-gold);
+	font-style: italic;
+}
+
+.adventure .kept {
+	border-left-color: var(--color-gold-dark);
+}
+
+.keptLabel {
+	margin-right: var(--space-1);
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	font-style: normal;
+	font-weight: 700;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--color-gold);
+}
+
+.adventure .keptLabel {
+	color: var(--color-gold-dark);
+}
+
+.engagement {
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--color-border);
+}
+
+.adventure .engagement {
+	border-top-color: rgb(122 90 18 / 35%);
+}
+
+.engagementTitle {
+	margin: 0 0 var(--space-2);
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.adventure .engagementTitle {
+	color: var(--color-gold-dark);
+}
+
+.engagement ul {
+	margin: 0;
+	padding-left: var(--space-6);
+}
+
+/* Phone: one column, the period above each step */
+@media (max-width: 40rem) {
+	.who {
+		grid-template-columns: 1fr;
+		gap: var(--space-6);
+	}
+
+	.photo {
+		width: 9rem;
+	}
+
+	.intro {
+		font-size: 1.15rem;
+	}
+
+	.step {
+		grid-template-columns: 20px 1fr;
+		column-gap: var(--space-3);
+	}
+
+	.period {
+		grid-row: 1;
+		grid-column: 2;
+		text-align: left;
+	}
+
+	.rail {
+		grid-row: 1 / span 2;
+		grid-column: 1;
+	}
+
+	.body {
+		grid-column: 2;
+	}
+}
