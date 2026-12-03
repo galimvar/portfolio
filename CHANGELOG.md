@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Chapitre Profil** : ma photo, ma présentation et un badge « Ouvert aux opportunités » (alternance en contrat de professionnalisation, disponible dès maintenant, Nantes et nord Loire-Atlantique), puis mon parcours en frise, avec ce que chaque étape m'apporte comme développeur. En mode aventure, la frise devient « La chronique du voyageur », sur parchemin.
+
 ## [0.5.0] - 2026-12-03
 
 ### Ajouté

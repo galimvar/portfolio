@@ -245,6 +245,17 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 - **Marques d'animé**, en SVG par-dessus les images : veine de colère, éclats de surprise, goutte de gêne, étincelle. Elles apparaissent avec un petit rebond, immobiles avec le mouvement réduit.
 - **Animation** : jamais à l'intérieur de l'image. Le halo pulse, les éclairs et les marques s'animent par-dessus, et une expression remplace l'autre en fondu.
 
+## Profil
+
+Chapitre 2 (#71), maquette validée par Rémy le 3 décembre 2026. Textes dans `src/content/profile.js`, écrits avec Rémy d'après son CV.
+
+- **En haut**, sa photo (`public/profile/remy.webp`), sa présentation en texte un peu plus grand, et le badge **« Ouvert aux opportunités »** : un cadre turquoise avec un point lumineux, la couleur des chapitres parcourus sur la carte. Il dit le contrat (alternance en contrat de professionnalisation, titre RNCP de niveau 6 ou 7), le rythme, la disponibilité et la zone.
+- **Le parcours** : une frise verticale, du plus récent au plus ancien. Les dates en or, un rail, l'étape, et une ligne « J'en garde » qui relie chaque étape au métier de développeur. Les deux étapes du développement (Ada Tech School et le BTS) ont un **point plein** : la frise commence et finit par du code, le « je reviens au développement » se voit.
+- **L'engagement associatif** en petit, sous la frise.
+- **Pas de téléphone ni d'e-mail** sur le site : le contact passe par le formulaire du chapitre 6.
+- **En aventure**, seule la mise en scène change : « Les origines », la photo en **médaillon rond cerclé d'or**, la frise sur **parchemin** (comme la page projet) sous le titre « La chronique du voyageur ».
+- **Sur téléphone**, une seule colonne, et la date passe au-dessus de chaque étape.
+
 ## Contenus
 
 - Pas de jauges en pourcentage pour les compétences : chaque techno renvoie aux projets où elle a été utilisée.
