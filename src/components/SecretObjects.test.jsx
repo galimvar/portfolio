@@ -4,14 +4,10 @@ import { CELEBRATION_LINE, OBJECT_LINES } from '../content/galimvarLines'
 import { renderApp } from '../test/renderApp'
 
 // These tests follow the journey (find, win, celebrate), not the games: each game has its
-// own tests. The lute's game is replaced by a "Gagner" button, like the placeholders
-vi.mock('./LuteGame', () => ({
-	default: ({ onWin }) => (
-		<button type="button" onClick={onWin}>
-			Gagner
-		</button>
-	),
-}))
+// own tests. Here, every game is replaced by a "Gagner" button
+vi.mock('./LuteGame', () => import('../test/fakeGame'))
+vi.mock('./MushroomGame', () => import('../test/fakeGame'))
+vi.mock('./CubeGame', () => import('../test/fakeGame'))
 
 /** Opens an object's mini-game and wins it */
 async function win(user, label) {
