@@ -19,7 +19,7 @@ export const PROFILE = {
 			},
 			{ strong: '', text: '4 jours en entreprise, 1 jour en formation (le vendredi)' },
 			{
-				strong: 'Disponible dès maintenant',
+				strong: 'Disponible dès janvier',
 				text: ' · Nantes et nord Loire-Atlantique, télétravail partiel ou total bienvenu',
 			},
 		],

@@ -1,6 +1,7 @@
 import NextChapter from '../components/NextChapter'
 import ProfileChapter from '../components/ProfileChapter'
 import SkillsChapter from '../components/SkillsChapter'
+import FaqChapter from '../components/FaqChapter'
 import ProjectList from '../components/ProjectList'
 import SecretObject from '../components/SecretObject'
 import { SECTIONS } from '../content/sections'
@@ -12,6 +13,7 @@ const CHAPTERS = {
 	profil: <ProfileChapter />,
 	competences: <SkillsChapter />,
 	projets: <ProjectList />,
+	faq: <FaqChapter />,
 }
 
 export default function Home() {

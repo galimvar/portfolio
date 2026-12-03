@@ -265,6 +265,15 @@ Chapitre 3 (#72), maquette validée par Rémy le 3 décembre 2026. Contenu dans 
 - **Tailwind CSS et DaisyUI** rejoignent le catalogue des technologies (et donc les filtres), utilisés par Vi'Assist. **MySQL** n'apparaît pas : sans jauges, une mention « notions » attirerait l'œil sur ce qui est le moins maîtrisé.
 - **En aventure** : « Les pouvoirs », des cartes cerclées d'or scellées d'une rune (décorative), et les liens en or. Le cube-casse-tête se cache au coin de la carte « Base de données », la plus aérée.
 
+## FAQ
+
+Chapitre 5 (#73), maquette validée par Rémy le 3 décembre 2026. Questions et réponses de Rémy, dans `src/content/faq.js`.
+
+- **Cinq questions**, celles d'un recruteur : la reconversion, l'alternance, le travail en équipe, le portfolio codé avec un agent IA, l'entreprise recherchée. La question sur l'IA est posée franchement : y répondre inspire plus confiance que l'esquiver, et la réponse rejoint la section « Développement assisté par IA » du README.
+- **Accordéon natif** `<details>` / `<summary>` : clavier, annonce aux lecteurs d'écran et recherche du navigateur dans les réponses fermées, sans JavaScript. **Toutes les réponses sont fermées à l'arrivée** : les cinq questions se lisent d'un coup d'œil.
+- Une carte par question ; un **+** à droite pivote en **×** à l'ouverture (seule animation, en `transform`, coupée avec `prefers-reduced-motion`). La carte ouverte a un cadre turquoise.
+- **En aventure** : « Les questions », au temple de l'oracle. Chaque question est marquée d'une étoile ✦ dorée (décorative), et la carte ouverte prend le cadre et le reflet dorés des Compétences.
+
 ## Contenus
 
 - Pas de jauges en pourcentage pour les compétences : chaque techno renvoie aux projets où elle a été utilisée.
