@@ -7,6 +7,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-03
+
 ### Ajouté
 
 - **Chapitre Profil** : ma photo, ma présentation et un badge « Ouvert aux opportunités » (alternance en contrat de professionnalisation, disponible dès janvier, Nantes et nord Loire-Atlantique), puis mon parcours en frise, avec ce que chaque étape m'apporte comme développeur. En mode aventure, la frise devient « La chronique du voyageur », sur parchemin.
@@ -92,7 +94,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/galimvar/portfolio/compare/v0.2.0...v0.3.0

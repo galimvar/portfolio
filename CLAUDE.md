@@ -50,9 +50,10 @@ Issues et milestones GitHub. Chaque PR référence son issue (`Closes #n`, ou `R
 | v0.1      | Fondations : outillage, CI, Netlify, dépôt GitHub et protections                                                                                       |
 | —         | Phase design : questionnaire, maquettes, validation, `docs/design.md` et `tokens.css`                                                                  |
 | v0.2      | Squelette et routes, mode de visite mémorisé, lien actif et en-tête collant, système d'ambiances, navigation mobile (#10)                              |
-| Ambiances | Un décor animé par chapitre (#12 à #17) et l'écran d'ouverture (#18), livrés au fil des versions                                                       |
+| Ambiances | Un décor animé par chapitre (#12 à #17), livré au fil des versions                                                                                     |
 | v0.3      | Données (`data/projects.js` derrière `services/projectsService.js`), filtres, carrousel                                                                |
 | v0.4      | Page Projet                                                                                                                                            |
 | v0.5      | Aventure : carte et voyage entre les chapitres, Galimvar (menu, visite guidée `useTour`), objets secrets, dernière section active en bas de page (#11) |
 | v0.6      | Contenus : Profil, Compétences, FAQ, Contact (Netlify Forms)                                                                                           |
+| v0.7      | L'aventure se découvre : choix du mode à l'arrivée (#18), chapitres à découvrir en aventure (#80)                                                      |
 | v1.0      | Finitions (SEO, accessibilité, Lighthouse ≥ 90) et mise en ligne                                                                                       |
