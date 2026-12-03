@@ -1,5 +1,6 @@
 import NextChapter from '../components/NextChapter'
 import ProfileChapter from '../components/ProfileChapter'
+import SkillsChapter from '../components/SkillsChapter'
 import ProjectList from '../components/ProjectList'
 import SecretObject from '../components/SecretObject'
 import { SECTIONS } from '../content/sections'
@@ -9,6 +10,7 @@ import styles from './Home.module.css'
 /** The content of each chapter written so far; the others wait for theirs (v0.6) */
 const CHAPTERS = {
 	profil: <ProfileChapter />,
+	competences: <SkillsChapter />,
 	projets: <ProjectList />,
 }
 
@@ -53,8 +55,6 @@ export default function Home() {
 						{isAdventure ? section.scene : section.label}
 					</h2>
 					{CHAPTERS[section.id] ?? <p className={styles.placeholder}>Contenu à venir.</p>}
-					{/* The mage's tower hides the puzzle cube */}
-					{section.id === 'competences' && <SecretObject id="cube" />}
 					{/* The last chapter is an open ending: no next one */}
 					{otherSections[index + 1] && <NextChapter next={otherSections[index + 1]} />}
 				</section>

@@ -6,7 +6,8 @@
  * - hiddenIn: the chapter (section id) whose decor hides it, or 'map' for the adventure map
  * - label: the accessible name of its button, while hidden
  * - spot: where it sits in its hiding place, in % (x, y) of the chapter; on the map, the
- *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js)
+ *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js); the
+ *   cube's, on its skills card (SKILL_GROUPS in src/content/skills.js)
  * - image: its picture in public/secrets/ (the mushroom of the collection is the brown cep)
  */
 export const SECRET_OBJECTS = [
@@ -30,7 +31,6 @@ export const SECRET_OBJECTS = [
 		name: 'Le cube-casse-tête',
 		label: 'Un cube étrange, couvert de rouages',
 		hiddenIn: 'competences',
-		spot: { x: 88, y: 30 },
 		image: 'cube',
 	},
 ]

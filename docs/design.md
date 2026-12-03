@@ -200,11 +200,11 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                 | Mini-jeu (issue)                |
-| ------------------------------------------ | ---------------------------------------- | ---------------------------------------- | ------------------------------- |
-| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                   | la mélodie oubliée (#58)        |
-| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt | la devinette du cueilleur (#59) |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3)             | la rune du casse-tête (#60)     |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                              | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                                                | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                              | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), au coin de la carte « Base de données » | la rune du casse-tête (#60)     |
 
 - **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
 - **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
@@ -255,6 +255,15 @@ Chapitre 2 (#71), maquette validée par Rémy le 3 décembre 2026. Textes dans `
 - **Pas de téléphone ni d'e-mail** sur le site : le contact passe par le formulaire du chapitre 6.
 - **En aventure**, seule la mise en scène change : « Les origines », la photo en **médaillon rond cerclé d'or**, la frise sur **parchemin** (comme la page projet) sous le titre « La chronique du voyageur ».
 - **Sur téléphone**, une seule colonne, et la date passe au-dessus de chaque étape.
+
+## Compétences
+
+Chapitre 3 (#72), maquette validée par Rémy le 3 décembre 2026. Contenu dans `src/content/skills.js`.
+
+- **Quatre groupes**, repris du CV : Frontend, Backend, Base de données, Outils et méthodes. Chacun a une carte, avec une phrase sur ce que Rémy sait **faire**, puis ses technologies en pastilles. Deux par deux sur ordinateur, une colonne sur téléphone.
+- **Pas de jauges** : une technologie utilisée par des projets du site est un **lien** (bordure turquoise, « React 2 projets → ») vers la liste filtrée (`/?tag=react#projets`). Le nombre est **calculé** à partir des projets (`countProjectsByTechnology`), jamais écrit à la main. Les autres compétences (Git et GitHub, API REST, Linear…) sont des pastilles simples, sans lien. Une légende rappelle la règle.
+- **Tailwind CSS et DaisyUI** rejoignent le catalogue des technologies (et donc les filtres), utilisés par Vi'Assist. **MySQL** n'apparaît pas : sans jauges, une mention « notions » attirerait l'œil sur ce qui est le moins maîtrisé.
+- **En aventure** : « Les pouvoirs », des cartes cerclées d'or scellées d'une rune (décorative), et les liens en or. Le cube-casse-tête se cache au coin de la carte « Base de données », la plus aérée.
 
 ## Contenus
 

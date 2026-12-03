@@ -10,6 +10,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 ### Ajouté
 
 - **Chapitre Profil** : ma photo, ma présentation et un badge « Ouvert aux opportunités » (alternance en contrat de professionnalisation, disponible dès maintenant, Nantes et nord Loire-Atlantique), puis mon parcours en frise, avec ce que chaque étape m'apporte comme développeur. En mode aventure, la frise devient « La chronique du voyageur », sur parchemin.
+- **Chapitre Compétences** : quatre groupes (Frontend, Backend, Base de données, Outils et méthodes), chacun avec ce que je sais faire. Pas de jauges : chaque technologie utilisée dans mes projets indique leur nombre et mène à la liste filtrée. Tailwind CSS et DaisyUI rejoignent les filtres des projets.
 
 ## [0.5.0] - 2026-12-03
 

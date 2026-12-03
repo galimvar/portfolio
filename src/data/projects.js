@@ -21,7 +21,16 @@ export const PROJECTS = [
 		context: { kind: 'school', teamSize: 4 },
 		summary:
 			"Une application web pour les aidants d'un proche en perte d'autonomie : agenda partagé, journal de bord et fiche personne, accessibles aux intervenants à domicile.",
-		technologies: ['react', 'javascript', 'node', 'express', 'sql', 'docker'],
+		technologies: [
+			'react',
+			'tailwind',
+			'daisyui',
+			'javascript',
+			'node',
+			'express',
+			'sql',
+			'docker',
+		],
 		links: { github: 'https://github.com/galimvar/viassist', demo: null },
 		description:
 			"Le sujet imposé par l'école était une application de gestion de tâches, type Kanban. Nous avons préféré répondre à un vrai problème : j'ai raconté le quotidien de ma mère, qui s'occupait de mon père atteint d'Alzheimer, et Vi'Assist est né. L'application veut alléger la charge mentale des aidants : on s'y connecte, on partage un agenda et un journal de bord avec les intervenants. La saisie de nouvelles entrées et la fiche personne sont en cours de développement.",
