@@ -12,6 +12,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - **Chapitre Profil** : ma photo, ma présentation et un badge « Ouvert aux opportunités » (alternance en contrat de professionnalisation, disponible dès janvier, Nantes et nord Loire-Atlantique), puis mon parcours en frise, avec ce que chaque étape m'apporte comme développeur. En mode aventure, la frise devient « La chronique du voyageur », sur parchemin.
 - **Chapitre Compétences** : quatre groupes (Frontend, Backend, Base de données, Outils et méthodes), chacun avec ce que je sais faire. Pas de jauges : chaque technologie utilisée dans mes projets indique leur nombre et mène à la liste filtrée. Tailwind CSS et DaisyUI rejoignent les filtres des projets.
 - **Chapitre FAQ** : cinq questions qu'un recruteur peut se poser (ma reconversion, mon alternance, le travail en équipe, ce portfolio codé avec un agent IA, l'entreprise que je cherche), en accordéon utilisable au clavier. En mode aventure, ce sont les questions posées à l'oracle.
+- **Chapitre Contact** : un formulaire pour m'écrire (nom, entreprise, e-mail, message), avec des erreurs expliquées sous chaque champ, et mes liens LinkedIn, GitHub et mon CV en PDF. En cas d'échec, le message reste dans les champs. En mode aventure, on m'envoie un hibou, et Galimvar le regarde s'envoler.
 
 ## [0.5.0] - 2026-12-03
 
