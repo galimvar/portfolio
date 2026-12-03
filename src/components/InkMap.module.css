@@ -1,0 +1,169 @@
+/* The old ink map: everything on it is placed in %, so it keeps the image's proportions
+   (aspect-ratio, set by InkMap from the drawing: wide or tall) */
+.map {
+	position: relative;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.image,
+.roads {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.image {
+	display: block;
+}
+
+.coming,
+.ink,
+.drawn,
+.travel {
+	fill: none;
+	stroke: #2b1d10;
+	stroke-linecap: round;
+}
+
+/* Roads still to travel: faint dots of ink */
+.coming {
+	stroke-width: 5;
+	stroke-dasharray: 3 16;
+	opacity: 0.45;
+}
+
+/* Roads travelled. With pathLength="1", a dash of 1 is the whole road: moving the offset
+   from 1 to 0 draws it. stroke-dashoffset is the one exception to "transform and opacity
+   only" (CLAUDE.md) */
+.ink,
+.drawn,
+.travel {
+	stroke-width: 6;
+	stroke-dasharray: 1;
+}
+
+/* On the map, they write themselves one after the other at each opening */
+.ink {
+	stroke-dashoffset: 1;
+	animation: ink 1.4s ease-in-out forwards;
+	animation-delay: calc(var(--road) * 1.2s + 0.3s);
+}
+
+/* During a voyage, the roads already travelled are simply there */
+.drawn {
+	stroke-dashoffset: 0;
+}
+
+/* The voyage's route: each road in turn, at the pace the whole journey allows */
+.travel {
+	stroke-width: 7;
+	stroke-dashoffset: 1;
+	animation: ink var(--road-duration) linear forwards;
+	animation-delay: calc(var(--road) * var(--road-duration) + 0.3s);
+}
+
+/* Going back up the map: the same road, drawn from its end (offset from -1 to 0) */
+.travel[data-backward='true'] {
+	stroke-dashoffset: -1;
+}
+
+@keyframes ink {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* The lights on the places */
+.light {
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	margin: -8px 0 0 -8px;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.light[data-state='ahead'] {
+	display: none;
+}
+
+.light[data-state='visited'] {
+	background: var(--color-arcane);
+	box-shadow:
+		0 0 0 3px rgb(23 20 31 / 85%),
+		0 0 14px 6px rgb(92 200 181 / 75%);
+}
+
+/* The current chapter, or the voyage's arrival: a gold glow that pulses */
+.light[data-state='current'],
+.light[data-state='arrival'] {
+	width: 40px;
+	height: 40px;
+	margin: -20px 0 0 -20px;
+	background: radial-gradient(
+		circle,
+		rgb(224 176 74 / 95%) 0 22%,
+		rgb(224 176 74 / 45%) 45%,
+		rgb(224 176 74 / 0%) 70%
+	);
+	animation: glow 2.4s ease-in-out infinite;
+}
+
+/* On arrival, the glow waits for the last road to be written. Two animations on the same
+   properties would fight: the light appears, and its ::after pulses */
+.light[data-state='arrival'] {
+	background: none;
+	animation: appear 0.5s ease-out backwards;
+	animation-delay: calc(var(--road-count) * var(--road-duration) + 0.3s);
+}
+
+.light[data-state='arrival']::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgb(224 176 74 / 95%) 0 22%,
+		rgb(224 176 74 / 45%) 45%,
+		rgb(224 176 74 / 0%) 70%
+	);
+	animation: glow 2.4s ease-in-out infinite;
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+}
+
+@keyframes glow {
+	0%,
+	100% {
+		opacity: 0.55;
+		transform: scale(1);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1.25);
+	}
+}
+
+/* Reduced motion: every road is already drawn, the glow stays still */
+@media (prefers-reduced-motion: reduce) {
+	.ink,
+	.travel {
+		stroke-dashoffset: 0;
+		animation: none;
+	}
+
+	.light[data-state='current'],
+	.light[data-state='arrival'],
+	.light[data-state='arrival']::after {
+		animation: none;
+	}
+}

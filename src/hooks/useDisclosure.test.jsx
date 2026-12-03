@@ -7,6 +7,7 @@ function TestMenu() {
 	const menu = useDisclosure()
 	return (
 		<>
+			<p>Texte de la page</p>
 			<button
 				ref={menu.buttonRef}
 				type="button"
@@ -20,6 +21,27 @@ function TestMenu() {
 					Profil
 				</a>
 			)}
+		</>
+	)
+}
+
+/** Same disclosure, with the button and the panel inside the container the hook watches. */
+function TestMenuWithContainer() {
+	const menu = useDisclosure()
+	return (
+		<>
+			<p>Texte de la page</p>
+			<div ref={menu.containerRef}>
+				<button
+					ref={menu.buttonRef}
+					type="button"
+					aria-expanded={menu.isOpen}
+					onClick={menu.toggle}
+				>
+					Menu
+				</button>
+				{menu.isOpen && <span>Panneau</span>}
+			</div>
 		</>
 	)
 }
@@ -115,5 +137,56 @@ describe('useDisclosure', () => {
 		await user.keyboard('{Escape}')
 
 		expect(button).not.toHaveFocus()
+	})
+
+	// Red until the TODO(human) of useDisclosure is written
+	describe('click outside', () => {
+		it('closes when the visitor clicks outside the menu', async () => {
+			const user = userEvent.setup()
+			render(<TestMenuWithContainer />)
+			const button = screen.getByRole('button', { name: 'Menu' })
+
+			await user.click(button)
+			await user.click(screen.getByText('Texte de la page'))
+
+			expect(button).toHaveAttribute('aria-expanded', 'false')
+			// The visitor chose to look elsewhere: the focus is not pulled back to the menu
+			expect(button).not.toHaveFocus()
+		})
+
+		it('stays open when the visitor clicks inside the panel', async () => {
+			const user = userEvent.setup()
+			render(<TestMenuWithContainer />)
+			const button = screen.getByRole('button', { name: 'Menu' })
+
+			await user.click(button)
+			await user.click(screen.getByText('Panneau'))
+
+			expect(button).toHaveAttribute('aria-expanded', 'true')
+		})
+
+		it('closes on a second click on the button, without reopening', async () => {
+			// The outside listener and the button's own toggle must not fight
+			const user = userEvent.setup()
+			render(<TestMenuWithContainer />)
+			const button = screen.getByRole('button', { name: 'Menu' })
+
+			await user.click(button)
+			await user.click(button)
+
+			expect(button).toHaveAttribute('aria-expanded', 'false')
+		})
+
+		it('keeps working without a container', async () => {
+			// The header does not attach containerRef: a click elsewhere must not crash
+			const user = userEvent.setup()
+			render(<TestMenu />)
+			const button = screen.getByRole('button', { name: 'Menu' })
+
+			await user.click(button)
+			await user.click(screen.getByText('Texte de la page'))
+
+			expect(button).toHaveAttribute('aria-expanded', 'true')
+		})
 	})
 })

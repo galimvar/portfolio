@@ -1,0 +1,39 @@
+/**
+ * The three secret objects of the adventure (docs/design.md, "Objets secrets").
+ * Each one says something about Rémy, hides in one place, and is won by a mini-game
+ * (#58, #59, #60).
+ *
+ * - hiddenIn: the chapter (section id) whose decor hides it, or 'map' for the adventure map
+ * - label: the accessible name of its button, while hidden
+ * - spot: where it sits in its hiding place, in % (x, y) of the chapter; on the map, the
+ *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js)
+ * - image: its picture in public/secrets/ (the mushroom of the collection is the brown cep)
+ */
+export const SECRET_OBJECTS = [
+	{
+		id: 'luth',
+		name: 'Le luth',
+		label: 'Un luth, posé contre le mur',
+		hiddenIn: 'accueil',
+		spot: { x: 70, y: 72 },
+		image: 'luth',
+	},
+	{
+		id: 'champignon',
+		name: 'Le champignon',
+		label: 'Un champignon, au pied des sapins',
+		hiddenIn: 'map',
+		image: 'champignon-brun',
+	},
+	{
+		id: 'cube',
+		name: 'Le cube-casse-tête',
+		label: 'Un cube étrange, couvert de rouages',
+		hiddenIn: 'competences',
+		spot: { x: 88, y: 30 },
+		image: 'cube',
+	},
+]
+
+/** The object ids, in the order of the list: a stable reference */
+export const SECRET_OBJECT_IDS = SECRET_OBJECTS.map((object) => object.id)

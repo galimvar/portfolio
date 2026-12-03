@@ -1,0 +1,107 @@
+/* The mushroom's mini-game (maquette L2), on the parchment of the SecretGame window */
+.game {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding-top: var(--space-3);
+}
+
+/* The riddle, in verse: one line per verse */
+.riddle {
+	margin: 0;
+	font-style: italic;
+	white-space: pre-line;
+}
+
+.choices {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+@media (max-width: 40rem) {
+	.choices {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.question {
+	grid-column: 1 / -1;
+	margin-bottom: var(--space-2);
+	padding: 0;
+	font-weight: 700;
+}
+
+/* A mushroom: the radio button is hidden, the whole card is its label */
+.choice {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-2);
+	border: 2px solid #d9c9a3;
+	border-radius: 12px;
+	background: #eaddbf;
+	text-align: center;
+	cursor: pointer;
+}
+
+.choice:has(input:checked) {
+	border-color: var(--color-gold-dark);
+	background: rgb(224 176 74 / 25%);
+}
+
+.choice:has(input:focus-visible) {
+	outline: 3px solid var(--color-gold-dark);
+	outline-offset: 2px;
+}
+
+.choice img {
+	width: auto;
+	height: clamp(72px, 14vw, 104px);
+}
+
+.name {
+	font-size: 0.875rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.tried {
+	font-size: 0.75rem;
+	color: #4a4458;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-4);
+}
+
+.pick {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-6);
+	border: 0;
+	border-radius: var(--radius-md);
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+	font: 700 var(--text-base) var(--font-body);
+	cursor: pointer;
+}
+
+.status {
+	flex: 1;
+	min-width: 12rem;
+	margin: 0;
+	font-size: 0.9375rem;
+}
+
+.help {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: #4a4458;
+}

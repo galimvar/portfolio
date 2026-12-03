@@ -1,4 +1,6 @@
+import NextChapter from '../components/NextChapter'
 import ProjectList from '../components/ProjectList'
+import SecretObject from '../components/SecretObject'
 import { SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
 import styles from './Home.module.css'
@@ -23,6 +25,9 @@ export default function Home() {
 					Plus de 10 ans d'animation, de jeux et d'escape games : j'ai conçu des
 					expériences pour les autres. Aujourd'hui, je les code.
 				</p>
+				<NextChapter next={otherSections[0]} />
+				{/* A secret object hides in the inn's decor (docs/design.md, "Objets secrets") */}
+				<SecretObject id="luth" />
 			</section>
 
 			{otherSections.map((section, index) => (
@@ -45,6 +50,10 @@ export default function Home() {
 					) : (
 						<p className={styles.placeholder}>Contenu à venir.</p>
 					)}
+					{/* The mage's tower hides the puzzle cube */}
+					{section.id === 'competences' && <SecretObject id="cube" />}
+					{/* The last chapter is an open ending: no next one */}
+					{otherSections[index + 1] && <NextChapter next={otherSections[index + 1]} />}
 				</section>
 			))}
 		</>

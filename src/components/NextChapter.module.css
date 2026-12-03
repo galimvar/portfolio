@@ -1,0 +1,80 @@
+/* At the end of a chapter (maquette I3) */
+.quest,
+.direct {
+	display: inline-flex;
+	align-self: flex-start;
+	align-items: center;
+	gap: var(--space-4);
+	margin-top: var(--space-8);
+	color: var(--color-parchment);
+	text-decoration: none;
+}
+
+/* Adventure: a card with a gold light, toward the next place */
+.quest {
+	padding: var(--space-3) var(--space-6) var(--space-3) var(--space-3);
+	border: 1px solid var(--color-gold);
+	border-radius: 14px;
+	background: var(--color-surface);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+.quest:hover,
+.quest:focus-visible {
+	background: var(--color-border);
+}
+
+.light {
+	flex: none;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgb(224 176 74 / 95%) 0 22%,
+		rgb(224 176 74 / 40%) 50%,
+		rgb(224 176 74 / 0%) 72%
+	);
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.3;
+}
+
+.eyebrow {
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-arcane);
+}
+
+.place {
+	font-size: var(--text-lg);
+	font-weight: 700;
+}
+
+/* Direct access: a plain link to the next section */
+.direct {
+	min-height: 48px;
+	padding: 0 var(--space-6);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	font-weight: 700;
+}
+
+.direct:hover,
+.direct:focus-visible {
+	border-color: var(--color-gold);
+}
+
+.arrow {
+	flex: none;
+	fill: none;
+	stroke: var(--color-gold);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

@@ -1,0 +1,134 @@
+/* The map dialog (maquettes H1, H2) */
+.dialog {
+	width: min(72rem, 100% - 2 * var(--space-8));
+	max-height: calc(100% - 2 * var(--space-8));
+	padding: var(--space-4) var(--space-6) var(--space-6);
+	border: 1px solid var(--color-gold);
+	border-radius: 18px;
+	background: var(--color-surface);
+	color: var(--color-parchment);
+	box-shadow: 0 24px 64px rgb(0 0 0 / 60%);
+}
+
+/* The page behind, dimmed (::backdrop is the browser's own layer under a modal dialog) */
+.dialog::backdrop {
+	background: rgb(10 8 16 / 65%);
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-4);
+}
+
+.progress {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--color-arcane);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+}
+
+.close {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--tap-target);
+	height: var(--tap-target);
+	border: 1px solid var(--color-border);
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.close svg {
+	fill: none;
+	stroke: var(--color-parchment);
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+/* Galimvar and "Vous êtes ici", up and to the right of the current place */
+.here {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	transform: translate(18px, -64px);
+	padding: 2px 10px 2px 2px;
+	border-radius: var(--radius-pill);
+	background: var(--color-ink);
+	color: var(--color-gold);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.here img {
+	width: 40px;
+	height: 40px;
+	border: 2px solid var(--color-gold);
+	border-radius: 50%;
+	background: var(--color-surface);
+	object-fit: cover;
+}
+
+/* Invisible links over the drawings, outlined in gold when focused */
+.hotspot {
+	position: absolute;
+	border-radius: 12px;
+}
+
+.hotspot:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 4px;
+}
+
+.hotspot:hover {
+	background: rgb(224 176 74 / 12%);
+}
+
+/* Phone: the dialog takes the whole screen, and the tall map as much of it as fits */
+@media (max-width: 40rem) {
+	.dialog {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: var(--space-4);
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* The map's width follows the screen's height too: the tall drawing (2 / 3) stays whole
+	   under the header (about 6rem with its margins) */
+	.nav > * {
+		width: min(100%, (100dvh - 7rem) * 2 / 3);
+		margin-inline: auto;
+	}
+
+	/* Galimvar above his place, centred: on the right of the map, "Vous êtes ici" would
+	   overflow the edge */
+	.here {
+		transform: translate(-50%, -64px);
+	}
+
+	/* The tall map is narrow: a smaller mushroom hides as well, still a comfortable target */
+	.nav [data-object] {
+		width: var(--tap-target);
+		height: var(--tap-target);
+		margin: calc(var(--tap-target) / -2) 0 0 calc(var(--tap-target) / -2);
+	}
+}

@@ -1,0 +1,155 @@
+/* The spotlight: everything around the element is darkened by a huge shadow,
+   the element itself is outlined in gold (maquettes J2, J3) */
+.spotlight {
+	position: fixed;
+	z-index: 30;
+	border-radius: var(--radius-lg);
+	box-shadow: 0 0 0 9999px rgb(10 8 16 / 72%);
+	outline: 3px solid var(--color-gold);
+	pointer-events: none;
+}
+
+/* The gold outline glows; a pseudo-element so the pulse only animates opacity */
+.spotlight::after {
+	content: '';
+	position: absolute;
+	inset: -3px;
+	border-radius: inherit;
+	box-shadow: 0 0 22px 6px rgb(224 176 74 / 55%);
+	animation: spot 2.2s ease-in-out infinite;
+}
+
+@keyframes spot {
+	0%,
+	100% {
+		opacity: 0.5;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+/* Galimvar and his bubble, above his portrait at the bottom right */
+.guide {
+	position: fixed;
+	right: var(--space-6);
+	bottom: 0;
+	z-index: 31;
+	display: flex;
+	align-items: flex-end;
+	gap: var(--space-3);
+	/* Leaves the portrait (84 px + its margin) visible below the bubble */
+	padding-bottom: calc(84px + var(--space-8));
+	pointer-events: none;
+}
+
+.bubble {
+	width: min(24rem, calc(100vw - 2 * var(--space-4)));
+	box-sizing: border-box;
+	padding: var(--space-4);
+	border-radius: 16px 16px 4px 16px;
+	background: var(--color-parchment);
+	color: var(--color-ink);
+	box-shadow: 0 16px 40px rgb(0 0 0 / 55%);
+	pointer-events: auto;
+	animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) backwards;
+}
+
+.bubble:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 3px;
+}
+
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.92);
+	}
+}
+
+.eyebrow {
+	margin: 0 0 var(--space-2);
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+.text {
+	margin: 0 0 var(--space-3);
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.primary,
+.secondary,
+.quiet {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-4);
+	border-radius: var(--radius-md);
+	font: 700 0.95rem var(--font-body);
+	cursor: pointer;
+}
+
+.primary {
+	border: 0;
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+}
+
+.secondary {
+	border: 1px solid var(--color-gold-dark);
+	background: transparent;
+	color: var(--color-gold-dark);
+}
+
+.quiet {
+	border: 0;
+	background: transparent;
+	color: #4a4458;
+	text-decoration: underline;
+}
+
+/* Galimvar's bust stands on the bottom edge of the screen: his shoulders never look cut */
+.expression {
+	width: 220px;
+	height: auto;
+	margin-bottom: calc(-84px - var(--space-8));
+	animation: pop 0.35s ease-out backwards;
+}
+
+/* Phone: the bubble takes the width, Galimvar stays small beside his portrait */
+@media (max-width: 40rem) {
+	.guide {
+		right: var(--space-3);
+		left: var(--space-3);
+		flex-direction: column;
+		align-items: stretch;
+		padding-bottom: calc(64px + var(--space-6));
+	}
+
+	.bubble {
+		width: auto;
+	}
+
+	.expression {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spotlight::after,
+	.bubble,
+	.expression {
+		animation: none;
+	}
+}

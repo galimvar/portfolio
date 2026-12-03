@@ -1,0 +1,59 @@
+/* The pieces the three mini-games share: Galimvar's hint and the victory (maquettes L1 to L3) */
+.hint {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--space-3);
+	padding-top: 6px;
+	border-top: 1px solid #d9c9a3;
+}
+
+.hint img {
+	flex: none;
+	width: 72px;
+	height: auto;
+}
+
+.bubble {
+	flex: 1;
+	/* A line break in Galimvar's text ("\n" in src/content/lute.js) starts a new line */
+	white-space: pre-line;
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: #eaddbf;
+	font-size: 0.9375rem;
+}
+
+.hintLabel {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 0.6875rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+.victory {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+	padding-top: var(--space-4);
+	text-align: center;
+}
+
+.victory img {
+	width: 140px;
+	height: auto;
+}
+
+.take {
+	min-height: var(--tap-target);
+	padding: 0 var(--space-6);
+	border: 0;
+	border-radius: var(--radius-md);
+	background: var(--color-gold-dark);
+	color: var(--color-parchment);
+	font: 700 var(--text-base) var(--font-body);
+	cursor: pointer;
+}

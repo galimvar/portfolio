@@ -7,6 +7,26 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
+### Ajouté
+
+- **Galimvar** : en mode aventure, le portrait de Galimvar, le mage arpenteur, flotte en bas à droite, entouré de son armure de mage. Il ouvre un menu en arc de sorts sur ordinateur, et en panneau sur téléphone. Première entrée : passer en accès direct.
+- **Carte de l'aventure** : ouverte depuis le menu de Galimvar, une vieille carte à l'encre où les chemins parcourus s'écrivent sous les yeux, avec une lumière turquoise sur chaque chapitre lu et une lueur or sur le chapitre en cours. Les chapitres lus sont mémorisés d'une visite à l'autre.
+- **Voyage entre les chapitres** : en mode aventure, aller pour la première fois vers un chapitre (navigation, carte ou bouton « Chapitre suivant ») affiche la carte en plein écran, et le chemin s'écrit à l'encre jusqu'au lieu choisi. « Passer le voyage » est toujours là, et la page est déjà arrivée derrière.
+- **Chapitre suivant** : à la fin de chaque chapitre, un lien vers le suivant.
+- **Visite guidée** : à la première visite en mode aventure, Galimvar propose de faire visiter le portfolio, en cinq étapes avec un projecteur sur chaque commande. Il dit aussi une réplique à la première arrivée dans chaque chapitre, avec dix expressions.
+- **Objets secrets** : un luth, un champignon et un cube-casse-tête se cachent dans l'aventure. Chacun se gagne par un mini-jeu ; les trois trouvés, Galimvar célèbre et décerne l'insigne « Maître des secrets ».
+- **Mini-jeu du luth, la mélodie oubliée** : Galimvar joue trois mélodies de plus en plus longues sur quatre cordes qui s'illuminent, et le visiteur les rejoue au clic, au toucher ou au clavier (touches 1 à 4). Une fausse note fait réécouter la mélodie, et Galimvar donne un indice après 2 puis 4 échecs. Le son est facultatif et coupé par défaut.
+- **Mini-jeu du champignon, la devinette du cueilleur** : une énigme en vers et quatre champignons illustrés, un seul finit dans le panier de Rémy. Les choix sont des boutons radio, jouables au clavier ; un champignon raté reste au choix, Galimvar le commente, et ses indices arrivent après 2 puis 4 échecs.
+- **Mini-jeu du cube, la rune du casse-tête** : sept pièces d'une grille de 3 × 3 à tourner d'un quart de tour (clic, toucher ou Entrée) jusqu'à reformer la rune Raidho, à côté de son modèle. Une pièce bien placée s'illumine, les coups sont comptés, Galimvar donne un indice après 20 puis 40 coups, et la rune restaurée brille au cœur d'un cercle magique.
+- **Carte verticale sur téléphone** : sur un petit écran, la carte de l'aventure et le voyage passent sur une carte dessinée en hauteur, qui remplit l'écran. Ses lieux sont cliquables comme sur ordinateur, et remplacent la liste des chapitres.
+- **Recommencer l'aventure** : une entrée du menu de Galimvar oublie la progression et ramène à l'auberge.
+
+### Corrigé
+
+- **Dernière section** : en bas de la page, le contact devient la section en cours, même s'il est trop court pour atteindre le milieu de l'écran. Il est souligné dans la navigation et compte comme parcouru sur la carte.
+
 ## [0.4.0] - 2026-12-01
 
 ### Ajouté
@@ -65,7 +85,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/galimvar/portfolio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/galimvar/portfolio/compare/v0.1.1...v0.2.0

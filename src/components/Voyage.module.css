@@ -1,0 +1,185 @@
+/* The voyage covers the whole screen (maquettes I1, I2) */
+.voyage {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--color-ink);
+	color: var(--color-parchment);
+	overflow: hidden;
+	animation: fade-in 0.3s ease-out;
+}
+
+.voyage::backdrop {
+	background: var(--color-ink);
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* The map, as large as the screen allows, centred, with darkened edges. --map-ratio is the
+   drawing's width / height (wide on a computer, tall on a phone) */
+.stage {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+}
+
+.stage > * {
+	width: min(100%, (100vh - 2rem) * var(--map-ratio));
+}
+
+.stage::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(ellipse at center, transparent 55%, rgb(23 20 31 / 75%) 100%);
+	pointer-events: none;
+}
+
+.header {
+	position: absolute;
+	top: var(--space-6);
+	left: var(--space-8);
+	padding: var(--space-2) var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: rgb(23 20 31 / 85%);
+}
+
+.eyebrow {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--color-arcane);
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+}
+
+.skip {
+	position: absolute;
+	top: var(--space-6);
+	right: var(--space-8);
+	min-height: 48px;
+	padding: 0 var(--space-6);
+	border: 1px solid var(--color-gold);
+	border-radius: var(--radius-md);
+	background: rgb(23 20 31 / 85%);
+	color: var(--color-parchment);
+	font: 700 var(--text-base) var(--font-body);
+	cursor: pointer;
+}
+
+.skip:hover,
+.skip:focus-visible {
+	background: var(--color-gold);
+	color: var(--color-ink);
+}
+
+/* Galimvar and his line, bottom left */
+.galimvar {
+	position: absolute;
+	left: var(--space-8);
+	bottom: var(--space-8);
+	display: flex;
+	align-items: flex-end;
+	gap: var(--space-3);
+	margin: 0;
+}
+
+.galimvar img {
+	width: 96px;
+	height: 96px;
+	border: 3px solid var(--color-gold);
+	border-radius: 50%;
+	background: var(--color-surface);
+	box-shadow: 0 0 18px 6px rgb(92 200 181 / 35%);
+}
+
+.bubble {
+	max-width: 24rem;
+	margin-bottom: var(--space-8);
+	padding: var(--space-3) var(--space-4);
+	border-radius: 14px 14px 14px 2px;
+	background: var(--color-parchment);
+	color: var(--color-ink);
+	font-weight: 500;
+}
+
+.speaker {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 0.75rem;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: var(--color-gold-dark);
+}
+
+/* A thin gold line fills up while the voyage goes on */
+.timer {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 4px;
+	background: var(--color-gold);
+	transform-origin: left;
+	animation: timer var(--voyage-duration) linear forwards;
+}
+
+@keyframes timer {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+/* Phone: the title on top, the map in the middle, a wide button under the thumb */
+@media (max-width: 40rem) {
+	.header {
+		top: var(--space-4);
+		right: var(--space-4);
+		left: var(--space-4);
+	}
+
+	.skip {
+		top: auto;
+		right: var(--space-4);
+		bottom: var(--space-6);
+		left: var(--space-4);
+	}
+
+	.galimvar {
+		left: var(--space-4);
+		bottom: calc(48px + var(--space-12));
+	}
+
+	.galimvar img {
+		width: 72px;
+		height: 72px;
+	}
+
+	.bubble {
+		margin-bottom: var(--space-4);
+	}
+}
+
+/* Never shown with reduced motion (shouldTravel), but just in case: nothing moves */
+@media (prefers-reduced-motion: reduce) {
+	.voyage,
+	.timer {
+		animation: none;
+	}
+}

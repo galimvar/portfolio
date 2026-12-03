@@ -44,7 +44,21 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 ## Carte et voyage
 
 - La carte apparaît **entre deux chapitres** : le sentier se dessine jusqu'au lieu suivant (environ 2 secondes), puis la scène commence.
+- **Le voyage** (maquettes I1, I2, I3) :
+  - **Déclenché par un choix du visiteur** : un lien de la navigation, un lieu de la carte, ou le bouton « Chapitre suivant » en fin de chapitre. Jamais au défilement libre : on ne coupe pas la lecture.
+  - **Une seule fois par lieu** : vers un chapitre déjà parcouru, on y va directement. Pas de voyage en accès direct, ni avec le mouvement réduit.
+  - **En plein écran** : la carte à l'encre, le chemin qui s'écrit du chapitre en cours au chapitre choisi (2 s pour un tronçon), la lueur or qui s'allume à l'arrivée, Galimvar et sa réplique (écrites avec la visite guidée, #51), une fine barre or qui se remplit, et « Passer le voyage » toujours visible (Échap aussi).
+  - **Un saut de plusieurs chapitres** trace tout le trajet, en accélérant pour durer au plus 2,5 s. En remontant la carte, les chemins s'écrivent depuis leur fin.
+  - **Le lien fait son travail tout de suite** : la page part vers le chapitre derrière la carte, son décor est déjà en place quand la carte s'efface. Le voyage ne retarde jamais le contenu.
+- **« Chapitre suivant »** à la fin de chaque chapitre (sauf le dernier, une fin ouverte) : une carte « En route vers… » en aventure, un lien « Section suivante » en accès direct. Même contenu, même adresse.
 - Elle reste aussi **accessible en permanence**, par Galimvar (voir « Galimvar, point d'entrée de l'aventure »). Une fois ouverte, elle se comporte comme une boîte de dialogue : le focus est piégé dedans, Échap la ferme, et le focus revient au bouton qui l'a ouverte.
+- **Le style** (maquettes H1, H2) : une **vieille carte parcheminée, dessinée à l'encre** (`public/map/carte-encre.webp`, générée avec Canva d'après les références de Rémy), avec les six lieux et leurs noms. Les chemins ne sont pas dans l'image : ils sont tracés en SVG par-dessus.
+- **Les chemins parcourus s'écrivent à l'encre**, l'un après l'autre, à chaque ouverture (`stroke-dashoffset`). La suite du voyage reste en pointillés pâles.
+- **Un point de lumière turquoise** sur chaque chapitre parcouru, **une lueur or qui pulse** sur le chapitre en cours, avec Galimvar et « Vous êtes ici ». Un compteur : « n chapitres parcourus sur 6 ».
+- **Parcouru** = une section réellement lue (devenue la section active), mémorisée d'une visite à l'autre. Sauter directement aux projets ne compte pas le profil comme lu.
+- Chaque lieu est un lien invisible posé sur son dessin, avec un nom complet (« Chapitre 3 · La tour du mage · vous êtes ici »). Un clic ferme la carte et mène au chapitre.
+- **Sur téléphone** (moins de 40rem), une **carte verticale** du même pays la remplace (`public/map/carte-verticale.webp`, dessinée par Rémy, #66) : mêmes lieux, mêmes chemins à l'encre, mêmes liens invisibles, Galimvar « Vous êtes ici » au-dessus de son lieu. Sa teinte est harmonisée avec la carte horizontale (même moyenne et même contraste par couleur), pour qu'un téléphone tourné ne change pas d'ambiance. La liste des chapitres a disparu : la carte elle-même est cliquable. Le voyage utilise aussi la carte verticale. Le champignon y pousse dans les sapins à gauche de la tour, un peu plus petit (44 px).
+- **Une seule carte dans la page** : le hook `useMediaQuery` choisit le dessin (`useMapLayout`), plutôt que deux cartes dont une cachée en CSS. Une seule image téléchargée, et pas de liens en double pour le clavier.
 
 ## En-tête et navigation
 
@@ -85,13 +99,31 @@ Règles :
 
 ## Galimvar, point d'entrée de l'aventure
 
-En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite**. Au clic, il ouvre un petit menu :
+En mode aventure, un seul élément flotte à l'écran : **le portrait de Galimvar, en bas à droite** (84 px, 64 px sur téléphone), entouré d'un halo turquoise : son **armure de mage**, qui pulse lentement. Au clic, il ouvre un petit menu :
 
-- **Carte** : ouvre la carte de l'aventure ;
-- **Objets trouvés** : affiche les objets secrets découverts (n / 3) ;
-- **Mode** : bascule vers l'accès direct.
+- **Carte** : ouvre la carte de l'aventure (#49) ;
+- **Objets trouvés** : affiche les objets secrets découverts (n / 3) (#52) ;
+- **Revoir la visite guidée** (#51) ;
+- **Recommencer l'aventure** : oublie la progression (chapitres parcourus, et plus tard la visite et les objets trouvés) et ramène à l'auberge, pour revivre l'expérience de zéro ;
+- **Passer en accès direct**.
 
-Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom accessible (« Menu de Galimvar ») et indique s'il est ouvert (`aria-expanded`). L'interrupteur de mode reste aussi visible dans l'en-tête.
+Chaque entrée arrive avec l'issue de sa fonctionnalité : le menu n'affiche jamais un bouton qui ne mène nulle part.
+
+- **Sur ordinateur, un arc de sorts** (maquette F3) : des boutons ronds en éventail autour du portrait, avec un libellé court sous chacun. Les sorts jaillissent du portrait à l'ouverture.
+- **Sur téléphone, un panneau qui monte du bas** (maquette F5) : de grandes lignes avec le libellé complet, sous le pouce.
+- Un **bouton qui déplie une liste** (`aria-expanded`, `aria-controls`), pas un `role="menu"` : pour quatre actions, de vrais boutons suffisent, sans le comportement clavier complexe d'un menu d'application.
+- Échap ferme le menu et rend le focus au portrait ; un clic ailleurs le ferme aussi ; choisir une entrée le ferme.
+- Le bas de la page garde une marge, pour que le portrait ne cache jamais le dernier lien.
+
+**La visite guidée** (maquettes J1 à J4, #51) :
+
+- **Galimvar la propose** à la première visite en mode aventure (« Oui, guide-moi » / « Non merci »). Terminée, refusée ou passée, elle n'est plus proposée ; « Revoir la visite guidée » la relance, « Recommencer l'aventure » la proposera de nouveau.
+- **Cinq étapes sur l'interface** : l'interrupteur de mode, les chapitres (le bouton « Menu » sur téléphone), « Chapitre suivant », le menu de Galimvar, puis « À toi de jouer ». Un **projecteur** assombrit la page sauf l'élément commenté, entouré d'un halo or. Suivant, Précédent, Passer la visite, et Échap.
+- **Une réplique par chapitre**, dite une seule fois : dans la bulle du voyage s'il y en a un, sinon à la première arrivée dans le chapitre, dans une bulle qui ne bloque rien, disparaît seule et se ferme d'un clic.
+- **Les expressions** : dix bustes entiers (neutre, crâneur, parle, rire, colère, choqué, clin d'œil, sceptique, incantation, gêné), générés avec ChatGPT, détourés, dans `public/galimvar/expressions/`. Galimvar se tient sur le bord bas de l'écran, à gauche de sa bulle ; sur téléphone, seule la bulle s'affiche.
+- **Les textes** sont dans `src/content/galimvarLines.js`, écrits par Rémy.
+
+Les bulles de la visite guidée partent de ce même portrait. Le bouton a un nom accessible (« Menu de Galimvar »). L'interrupteur de mode reste aussi visible dans l'en-tête.
 
 - Un bouton « Passer le voyage » est toujours présent.
 - Avec `prefers-reduced-motion`, il n'y a pas d'animation.
@@ -166,15 +198,22 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 ## Objets secrets
 
-Trois objets cachés dans le mode aventure, compteur « Objets secrets trouvés : n / 3 ».
+Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     |
-| ------------------------------------------ | ---------------------------------------- |
-| Un champignon                              | l'amour de la nature et de la cueillette |
-| Un luth                                    | la guitare                               |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                 | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | ---------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                   | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3)             | la rune du casse-tête (#60)     |
 
-À décider : l'emplacement de chaque objet et la récompense quand les trois sont trouvés.
+- **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
+- **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
+- **Les trois trouvés** : une pluie de runes dorées, Galimvar qui éclate de rire avec une réplique inédite, et l'insigne « Maître des secrets » à la place du compteur. Une récompense de mise en scène : aucun contenu n'est réservé au mode aventure.
+- **Le luth, la mélodie oubliée** (maquette L1) : trois mélodies fixes de 3, 4 puis 5 notes sur quatre cordes (Mi, La, Ré, Sol, la plus grave à gauche et la plus épaisse). Chaque note est vérifiée dès qu'elle est jouée, comme au jeu « Simon » : à la première fausse note, Galimvar rejoue la même mélodie. Son synthétisé (Web Audio, sans fichier), coupé par défaut. Gagné, Galimvar parle et le visiteur emporte le luth.
+- **Le champignon, la devinette du cueilleur** (maquette L2) : une énigme en vers et quatre champignons illustrés, en boutons radio natifs (flèches pour choisir, Entrée ou « Cueillir » pour valider). Un champignon raté reste au choix, marqué « déjà essayé » : chaque essai compte, pour que les indices à 2 puis 4 échecs gardent leur sens. Galimvar commente chaque champignon raté par une réplique qui lui est propre.
+- **Le cube, la rune du casse-tête** (maquette L3) : neuf pièces en 3 × 3 (sept à tourner, deux pierres fixes) qui reforment la rune **Raidho ᚱ**, la rune du voyage et le R de Rémy. Une pièce est jugée sur son dessin, pas sur son angle (un trait droit est juste dans deux positions). Le mélange laisse toujours au moins 4 pièces à tourner. Les indices arrivent au nombre de coups, après 20 puis 40. Les pièces disent « bien placée » ou « à tourner » aux lecteurs d'écran. Gagné, le cercle magique de Raidho (illustration de Rémy, `public/secrets/cercle-raidho.webp`) apparaît.
+- Les objets trouvés sont mémorisés ; « Recommencer l'aventure » les remet en place.
+- **Illustrations** : générées avec ChatGPT dans le style de Galimvar, détourées, dans `public/secrets/` (avec les quatre champignons du mini-jeu).
 
 ## Palette
 
@@ -198,7 +237,13 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 
 ## Avatar
 
-Galimvar, mage de bataille, en style cartoon, animé et avec de l'humour. L'illustration est à créer : pour l'instant, les maquettes contiennent des emplacements réservés.
+**Galimvar Moeris, mage arpenteur** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
+
+- **Style** : cartoon aux traits nets, peu détaillé, humoristique. Tenue de mage (manteau bleu nuit à col haut, liserés dorés, broche turquoise), **sans armure de métal** : son armure est un sort, rendue en code par le halo turquoise.
+- **Arme et magie** : une rapière enchantée et la foudre, en **turquoise** (la couleur arcane de la palette).
+- **Images** : générées avec Canva à partir de son historique, de ses illustrations et d'une photo de Rémy, détourées en local (rembg), en WebP dans `public/galimvar/`. Un portrait officiel, un recadrage pour le bouton, et sept expressions pour la visite guidée : crâneur, incantation (cri), sceptique, rire, incantation, choqué, clin d'œil (maquette G4).
+- **Marques d'animé**, en SVG par-dessus les images : veine de colère, éclats de surprise, goutte de gêne, étincelle. Elles apparaissent avec un petit rebond, immobiles avec le mouvement réduit.
+- **Animation** : jamais à l'intérieur de l'image. Le halo pulse, les éclairs et les marques s'animent par-dessus, et une expression remplace l'autre en fondu.
 
 ## Contenus
 

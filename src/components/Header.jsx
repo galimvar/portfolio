@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useVoyage } from '../adventure/VoyageContext'
 import { SECTIONS } from '../content/sections'
 import { useDisclosure } from '../hooks/useDisclosure'
 import { useMode } from '../mode/ModeContext'
@@ -11,6 +12,7 @@ const NAV_ID = 'main-navigation'
 export default function Header({ activeSectionId }) {
 	const { isAdventure } = useMode()
 	const menu = useDisclosure()
+	const { travelTo } = useVoyage()
 
 	return (
 		// data-menu-open drives the narrow-screen layout in Header.module.css
@@ -24,6 +26,8 @@ export default function Header({ activeSectionId }) {
 				ref={menu.buttonRef}
 				type="button"
 				className={styles.menuButton}
+				// On a phone the navigation is folded: the tour points at its button instead
+				data-tour="chapters"
 				aria-expanded={menu.isOpen}
 				aria-controls={NAV_ID}
 				onClick={menu.toggle}
@@ -47,7 +51,12 @@ export default function Header({ activeSectionId }) {
 				{menu.isOpen ? 'Fermer' : 'Menu'}
 			</button>
 
-			<nav id={NAV_ID} aria-label="Navigation principale" className={styles.nav}>
+			<nav
+				id={NAV_ID}
+				aria-label="Navigation principale"
+				className={styles.nav}
+				data-tour="chapters"
+			>
 				<ul className={styles.links}>
 					{SECTIONS.map((section) => (
 						<li key={section.id}>
@@ -59,7 +68,11 @@ export default function Header({ activeSectionId }) {
 								aria-current={
 									activeSectionId === section.id ? 'location' : undefined
 								}
-								onClick={menu.close}
+								onClick={() => {
+									menu.close()
+									// In adventure mode, a first trip to this chapter plays the voyage
+									travelTo(section.id)
+								}}
 							>
 								{isAdventure ? section.scene : section.label}
 							</Link>
@@ -68,7 +81,7 @@ export default function Header({ activeSectionId }) {
 				</ul>
 			</nav>
 
-			<div className={styles.switch}>
+			<div className={styles.switch} data-tour="mode-switch">
 				<ModeSwitch />
 			</div>
 		</header>
