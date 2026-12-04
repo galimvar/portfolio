@@ -145,6 +145,14 @@
 	color: var(--color-text-muted);
 }
 
+/* While the first scene of the adventure loads: the color of its parchment */
+.loading {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	background: #e9d3a2;
+}
+
 /* Phone: the two choices one above the other, compact enough to fit without scrolling */
 @media (max-width: 40rem) {
 	.opening[open] {

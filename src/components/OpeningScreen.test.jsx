@@ -1,8 +1,13 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { vi } from 'vitest'
+import { TOUR_OFFER, TOUR_OFFER_AFTER_FIRE } from '../content/galimvarLines'
+import { BURN_DURATION } from '../opening/useOpeningSequence'
 import { renderApp } from '../test/renderApp'
 
 const opening = () => screen.queryByRole('dialog', { name: 'Comment voulez-vous visiter ?' })
+const intro = () => screen.queryByRole('dialog', { name: 'Galimvar' })
+const findIntro = () => screen.findByRole('dialog', { name: 'Galimvar' })
 const profileTitle = () =>
 	within(document.getElementById('profil')).getByRole('heading', { level: 2 })
 
@@ -12,6 +17,7 @@ describe('OpeningScreen', () => {
 		// The guided tour's offer would join the page once the adventure is chosen
 		localStorage.setItem('visite-guidee', 'done')
 	})
+	afterEach(() => vi.useRealTimers())
 
 	// Red until the TODO(human) of ModeProvider is written
 	it('asks a first visitor how to visit, in front of the page in direct access', () => {
@@ -42,6 +48,103 @@ describe('OpeningScreen', () => {
 		expect(opening()).toBeNull()
 		expect(profileTitle()).toHaveTextContent('Les origines')
 		expect(localStorage.getItem('mode')).toBe('aventure')
+	})
+
+	it('lets Galimvar welcome the adventurer, and waits until they are ready', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
+
+		expect(await findIntro()).toHaveAccessibleDescription(/Bienvenue, voyageur/)
+		expect(
+			screen.getByRole('button', { name: 'Que l’aventure commence !' }),
+		).toBeInTheDocument()
+	})
+
+	it('does not offer the guided tour before the end of the welcome', async () => {
+		localStorage.removeItem('visite-guidee')
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
+		await findIntro()
+		expect(screen.queryByRole('button', { name: 'Oui, guide-moi' })).toBeNull()
+
+		// Red until the TODO(human) of useOpeningSequence is written
+		await user.click(screen.getByRole('button', { name: 'Passer' }))
+
+		expect(intro()).toBeNull()
+		expect(screen.getByRole('button', { name: 'Oui, guide-moi' })).toBeInTheDocument()
+		// No fire seen: Galimvar offers the tour as usual
+		expect(screen.getByText(TOUR_OFFER.text)).toBeInTheDocument()
+	})
+
+	it('lets Galimvar apologise for the fire, before offering the tour', async () => {
+		localStorage.removeItem('visite-guidee')
+		vi.useFakeTimers({ shouldAdvanceTime: true })
+		const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+		renderApp('/')
+		const expression = (name) =>
+			document.querySelector(`img[src="/galimvar/expressions/${name}.webp"]`)
+
+		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
+		await findIntro()
+		await user.click(screen.getByRole('button', { name: 'Que l’aventure commence !' }))
+		act(() => vi.advanceTimersByTime(BURN_DURATION))
+		const [apology, offer] = TOUR_OFFER_AFTER_FIRE
+
+		// Shocked first: one bubble, read at the visitor's pace
+		expect(screen.getByText(apology.text)).toBeInTheDocument()
+		expect(expression('choque')).toBeInTheDocument()
+		expect(screen.queryByRole('button', { name: 'Oui, guide-moi' })).toBeNull()
+
+		await user.click(screen.getByRole('button', { name: apology.reply }))
+
+		// Then he speaks again, and offers the tour
+		expect(screen.getByText(offer.text)).toBeInTheDocument()
+		expect(expression('choque')).toBeNull()
+		expect(expression('parle')).toBeInTheDocument()
+		expect(screen.getByRole('button', { name: 'Oui, guide-moi' })).toBeInTheDocument()
+	})
+
+	it('skips the welcome with Escape, and leaves the visitor on the content', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
+		await findIntro()
+		await user.keyboard('{Escape}')
+
+		expect(intro()).toBeNull()
+		expect(document.getElementById('contenu')).toHaveFocus()
+		expect(localStorage.getItem('mode')).toBe('aventure')
+	})
+
+	it('burns the parchment, then lets the first chapter in', async () => {
+		vi.useFakeTimers({ shouldAdvanceTime: true })
+		const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
+		await findIntro()
+		await user.click(screen.getByRole('button', { name: 'Que l’aventure commence !' }))
+		expect(intro()).toHaveAttribute('data-phase', 'burning')
+
+		act(() => vi.advanceTimersByTime(BURN_DURATION))
+
+		expect(intro()).toBeNull()
+		expect(document.getElementById('contenu')).toHaveFocus()
+	})
+
+	it('leaves the visitor on the content after choosing the direct access', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await user.click(screen.getByRole('button', { name: 'Voir le portfolio' }))
+
+		expect(intro()).toBeNull()
+		expect(document.getElementById('contenu')).toHaveFocus()
 	})
 
 	it('chooses the direct access with Escape', async () => {

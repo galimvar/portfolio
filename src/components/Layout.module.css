@@ -17,6 +17,11 @@
 	padding-top: var(--space-12);
 }
 
+/* Focused by the code (after the opening, or the skip link): not a control, no ring */
+.main:focus {
+	outline: none;
+}
+
 /* Visible only when focused with the keyboard */
 .skipLink {
 	position: absolute;
