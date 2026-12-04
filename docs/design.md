@@ -112,7 +112,7 @@ Tableau `public/ambiances/inn/tavern.webp` (1672 × 941, 127 Ko), piste « barde
 - **Ce qui vit** : les sept flammes peintes (lanterne, étagère, rebord de la fenêtre, table) vacillent chacune à son rythme ; une lueur chaude respire sur les murs ; la lune luit, les étoiles et les fenêtres du village scintillent ; de la poussière dorée monte dans la lumière. La bougie de la table vacille plus fort quand la souris approche.
 - **Le luth est dans le tableau** : découpé dans le tableau d'origine avec son ombre (`lute.webp`), posé sur un tableau d'où il a été retiré. Gagné, il quitte vraiment l'auberge. La chaise reste devant lui.
 - **Voile** : un dégradé d'encre de gauche à droite sur ordinateur (92 % → transparent à 72 % de la largeur), sur toute la largeur sur téléphone. Mesuré : au moins 4,6:1 pour le texte le plus fragile, au pire pixel.
-- **En-tête** : en aventure, un voile d'encre à 60 % flouté (`backdrop-filter`), opaque à 92 % là où le flou n'existe pas : le tableau passe dessous.
+- **En-tête** : en aventure, un voile d'encre à 88 % flouté (`backdrop-filter`), à 92 % là où le flou n'existe pas : le décor se devine dessous, et les liens restent lisibles (6,4:1) quand le contenu défile sous l'en-tête.
 - Mouvement réduit : un tableau immobile, ses lumières allumées mais fixes, sans poussière.
 
 ## Écran d'ouverture

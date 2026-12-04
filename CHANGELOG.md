@@ -9,7 +9,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Modifié
 
-- **L'auberge** : en mode aventure, le premier chapitre se lit dans une vraie auberge, un tableau peint du coin du barde et de la fenêtre ouverte sur la route du village natal. Les bougies et la lanterne vacillent, les étoiles et les fenêtres du village scintillent, de la poussière dorée monte dans la lumière, et la bougie de la table frémit quand la souris approche. L'en-tête laisse voir le décor à travers un voile flouté.
+- **L'auberge** : en mode aventure, le premier chapitre se lit dans une vraie auberge, un tableau peint du coin du barde et de la fenêtre ouverte sur la route du village natal. Les bougies et la lanterne vacillent, les étoiles et les fenêtres du village scintillent, de la poussière dorée monte dans la lumière, et la bougie de la table frémit quand la souris approche. L'en-tête laisse deviner le décor à travers un voile flouté, assez sombre pour que les liens restent lisibles quand le contenu défile dessous.
 - **Le luth secret** est maintenant dans le tableau, contre le mur du coin du barde. Une fois gagné, il quitte vraiment l'auberge.
 
 ## [0.7.0] - 2026-12-04
