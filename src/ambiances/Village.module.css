@@ -1,0 +1,306 @@
+/* The home village (#16): a painting of the bocage, with living light, clouds, birds and
+   two oak branches. Animations in transform and opacity only */
+
+/* On a phone, the painting shows its right part: the church and the village */
+@media (max-width: 40rem) {
+	.box {
+		--focus-x: 0.78;
+	}
+}
+
+.painting {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* The low sun behind the trees: its light breathes */
+.sun {
+	position: absolute;
+	width: 46%;
+	aspect-ratio: 1.6;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: radial-gradient(ellipse, rgb(255 190 110 / 0.3), transparent 65%);
+	mix-blend-mode: screen;
+	animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+/* Soft clouds drifting slowly to the right, then fading */
+.cloud {
+	position: absolute;
+	aspect-ratio: 3.2;
+	border-radius: 50%;
+	background: radial-gradient(ellipse, rgb(255 214 190 / 0.32), transparent 68%);
+	opacity: 0;
+	animation: drift var(--duration) linear infinite var(--delay);
+}
+
+@keyframes drift {
+	0% {
+		opacity: 0;
+		transform: translateX(0);
+	}
+
+	15%,
+	80% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translateX(60vw);
+	}
+}
+
+/* Pollen in the golden light */
+.pollen {
+	position: absolute;
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: rgb(255 226 150 / 0.9);
+	box-shadow: 0 0 5px rgb(255 200 100 / 0.8);
+	opacity: 0;
+	animation: float var(--duration) ease-in-out infinite var(--delay);
+}
+
+@keyframes float {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0);
+	}
+
+	30% {
+		opacity: 0.9;
+	}
+
+	70% {
+		opacity: 0.6;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(var(--drift), -60px);
+	}
+}
+
+/*
+ * The shade where the text lives: the page's column (--container-max), feathered on its
+ * edges. On a wide screen, the village shines in the margins, around the text; on a smaller
+ * one, it shows through the shade. Contrast measured on the painting (docs/design.md)
+ */
+.veil {
+	position: absolute;
+	inset: 0 auto;
+	left: 50%;
+	width: min(100%, calc(var(--container-max) + 12rem));
+	translate: -50% 0;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgb(23 20 31 / 0.8) 6rem,
+		rgb(23 20 31 / 0.8) calc(100% - 6rem),
+		transparent
+	);
+}
+
+@media (max-width: 40rem) {
+	.veil {
+		background: rgb(23 20 31 / 0.72);
+	}
+}
+
+/* Birds crossing the sky, now and then */
+.flock {
+	position: absolute;
+	left: 0;
+	width: clamp(80px, 9vw, 140px);
+	opacity: 0;
+	animation: fly 34s linear infinite;
+}
+
+.flockHigh {
+	top: 14%;
+}
+
+.flockLow {
+	top: 26%;
+	width: clamp(60px, 6vw, 100px);
+	animation-duration: 46s;
+	animation-delay: -20s;
+}
+
+@keyframes fly {
+	0% {
+		opacity: 0;
+		transform: translate(-20vw, 0);
+	}
+
+	3%,
+	40% {
+		opacity: 0.8;
+	}
+
+	45%,
+	100% {
+		opacity: 0;
+		transform: translate(110vw, -8vh);
+	}
+}
+
+.bird {
+	fill: none;
+	stroke: #2a2033;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	animation: beat 0.5s ease-in-out infinite alternate;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@keyframes beat {
+	to {
+		transform: scaleY(-0.6);
+	}
+}
+
+/* The oak branches, hanging from the top corners. They sway around the corner they hang
+   from; --agitation (0 to 1, set by Village.jsx) widens the movement */
+.branch {
+	--agitation: 0;
+	position: absolute;
+	top: 0;
+	/* As wide as the margin beside the page's column, and a little more: the branch frames
+	   the text without hanging over it */
+	width: clamp(160px, calc((100vw - var(--container-max)) / 2 + 3rem), 520px);
+	aspect-ratio: 864 / 672;
+}
+
+.branch[data-side='left'] {
+	left: 0;
+}
+
+/* The right one is the same branch, turned over */
+.branch[data-side='right'] {
+	right: 0;
+	scale: -1 1;
+}
+
+/* The drawing is cut flat along its top and left edges, where the branch leaves the tree.
+   Pushed past the screen's corner, so the cut stays out of sight when the branch sways:
+   turned 6.5° down, the top edge sinks by sin(6.5°) × 67 % of the width, about 10 % of the
+   height (12 % kept); turned 5° up, the left edge comes in by sin(5°) × 35 % of the
+   height, about 2.4 % of the width (5 % kept) */
+.branchImage {
+	position: absolute;
+	top: -12%;
+	left: -5%;
+	width: 100%;
+	height: 100%;
+	transform-origin: 0 3%;
+	animation: sway 5s ease-in-out infinite alternate;
+}
+
+.branch[data-side='right'] .branchImage {
+	animation-duration: 6.2s;
+	animation-delay: -2s;
+}
+
+@keyframes sway {
+	from {
+		transform: rotate(calc(-1deg - var(--agitation) * 4deg));
+	}
+
+	to {
+		transform: rotate(calc(1.5deg + var(--agitation) * 5deg));
+	}
+}
+
+/* A leaf falling from the branch: it drifts, turns and fades on its way down */
+.idleLeaf,
+.fallingLeaf {
+	position: absolute;
+	width: 9%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.idleLeaf {
+	--drift: 60px;
+	--spin: 220deg;
+	left: 45%;
+	top: 40%;
+	animation: fall-now-and-then 18s ease-in infinite 6s;
+}
+
+.idleLeaf + .idleLeaf {
+	--drift: -50px;
+	--spin: -180deg;
+	left: 62%;
+	top: 55%;
+	animation-duration: 23s;
+	animation-delay: 13s;
+}
+
+/* Fallen with the pointer: once, for 4 s (LEAF_FALL_DURATION, leafFall.js) */
+.fallingLeaf {
+	animation: fall 4s ease-in forwards;
+}
+
+@keyframes fall {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) rotate(0);
+	}
+
+	5% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate(var(--drift), 75vh) rotate(var(--spin));
+	}
+}
+
+/* An idle leaf falls during the first fifth of its loop, then waits, out of sight */
+@keyframes fall-now-and-then {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) rotate(0);
+	}
+
+	1% {
+		opacity: 1;
+	}
+
+	20%,
+	100% {
+		opacity: 0;
+		transform: translate(var(--drift), 75vh) rotate(var(--spin));
+	}
+}
+
+/* Reduced motion: a still painting, the branches at rest, no leaf falling */
+@media (prefers-reduced-motion: reduce) {
+	.sun,
+	.branchImage {
+		animation: none;
+	}
+
+	.cloud,
+	.pollen,
+	.flock,
+	.idleLeaf,
+	.fallingLeaf {
+		display: none;
+	}
+}
