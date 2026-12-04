@@ -15,14 +15,19 @@ import styles from './PaintedHidingPlace.module.css'
  *   size: { width: number, height: number },
  *   objectId: string,
  *   area: { left: number, top: number, width: number, height: number },
+ *   phoneFocusX?: number,
  * }} props - size: the painting's, in px · objectId: from SECRET_OBJECTS · area: the
- *   object as painted, in % of the painting
+ *   object as painted, in % of the painting · phoneFocusX: the decor's framing on a phone,
+ *   when it has its own (painting.module.css)
  */
-export default function PaintedHidingPlace({ size, objectId, area }) {
+export default function PaintedHidingPlace({ size, objectId, area, phoneFocusX }) {
 	return (
 		<div className={styles.layer} data-hiding-place>
 			<div className={painting.frame}>
-				<div className={painting.box} style={{ '--ratio': size.width / size.height }}>
+				<div
+					className={painting.box}
+					style={{ '--ratio': size.width / size.height, '--phone-focus-x': phoneFocusX }}
+				>
 					<SecretObject id={objectId} area={area} />
 				</div>
 			</div>

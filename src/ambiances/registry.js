@@ -7,7 +7,7 @@ import { lazy } from 'react'
 export const AMBIANCE_BY_SECTION = {
 	accueil: 'inn', // L'auberge
 	profil: 'village', // Le village natal
-	competences: 'runes', // La tour du mage
+	competences: 'tower', // La tour du mage
 	projets: 'torches', // Le panneau de la guilde
 	faq: 'starryNight', // Le temple de l'oracle
 	contact: 'sunrise', // La porte du village
@@ -24,6 +24,7 @@ export const AMBIANCE_COMPONENTS = {
 	inn: lazy(() => import('./Inn')),
 	starryNight: lazy(() => import('./StarryNight')),
 	village: lazy(() => import('./Village')),
+	tower: lazy(() => import('./Tower')),
 }
 
 /** Name of the ambiance to display for a section, falling back when it is not built yet. */

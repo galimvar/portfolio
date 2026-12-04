@@ -26,6 +26,11 @@ function readTheInn() {
 }
 const CUBE = 'Un cube étrange, couvert de rouages'
 
+/** The visitor reads the skills: the tower's painting is the decor on screen */
+function readTheTower() {
+	triggerIntersection([{ id: 'competences', isIntersecting: true }])
+}
+
 // Red until the TODO(human) of findSecretObject is written
 describe('Secret objects', () => {
 	beforeEach(() => {
@@ -41,8 +46,9 @@ describe('Secret objects', () => {
 	it('hides the lute at the inn and the cube in the tower, in adventure mode', () => {
 		renderApp('/')
 		readTheInn()
-
 		expect(screen.getByRole('button', { name: LUTH })).toBeInTheDocument()
+
+		readTheTower()
 		expect(screen.getByRole('button', { name: CUBE })).toBeInTheDocument()
 	})
 
@@ -96,6 +102,7 @@ describe('Secret objects', () => {
 		localStorage.setItem('objets-trouves', JSON.stringify(['luth', 'champignon']))
 		const user = userEvent.setup()
 		renderApp('/')
+		readTheTower()
 
 		await win(user, CUBE)
 
@@ -152,6 +159,36 @@ describe('Secret objects', () => {
 			await win(user, LUTH)
 
 			expect(stage.querySelector('[data-piece="lute"]')).toBeNull()
+		})
+	})
+
+	describe("the cube, in the tower's painting (#14)", () => {
+		it('can be found while the tower is the decor on screen, outside the hidden decor', () => {
+			renderApp('/')
+			readTheTower()
+
+			const cube = screen.getByRole('button', { name: CUBE })
+			// The decor is hidden from screen readers: the button must not be inside it
+			expect(screen.getByTestId('ambiance')).not.toContainElement(cube)
+		})
+
+		it("cannot be found while another chapter's decor is on screen", () => {
+			renderApp('/')
+			readTheInn()
+
+			expect(screen.queryByRole('button', { name: CUBE })).not.toBeInTheDocument()
+		})
+
+		it('is painted in the tower until it is won, then leaves the tower', async () => {
+			const user = userEvent.setup()
+			renderApp('/')
+			readTheTower()
+			const stage = screen.getByTestId('ambiance')
+
+			await waitFor(() => expect(stage.querySelector('[data-piece="cube"]')).not.toBeNull())
+			await win(user, CUBE)
+
+			expect(stage.querySelector('[data-piece="cube"]')).toBeNull()
 		})
 	})
 })

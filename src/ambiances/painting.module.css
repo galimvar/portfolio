@@ -27,10 +27,13 @@
 	translate: 0 -50%;
 }
 
-/* On a phone, the text covers the whole width: the painting shows its middle right, the lute */
+/* On a phone, the text covers the whole width: the painting shows its middle right (the
+   inn's lute), or the part its decor asks for with --phone-focus-x. A variable set on the
+   box, not a rule of the decor's own stylesheet: the hiding place of a secret object
+   (PaintedHidingPlace) must frame the painting exactly like its decor */
 @media (max-width: 40rem) {
 	.box {
-		--focus-x: 0.62;
+		--focus-x: var(--phone-focus-x, 0.62);
 	}
 }
 

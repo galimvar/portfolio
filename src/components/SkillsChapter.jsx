@@ -5,7 +5,6 @@ import { SKILL_GROUPS, SKILLS_LEGEND } from '../content/skills'
 import { countProjectsByTechnology } from '../data/countProjectsByTechnology'
 import { useMode } from '../mode/ModeContext'
 import { getProjects } from '../services/projectsService'
-import SecretObject from './SecretObject'
 import styles from './SkillsChapter.module.css'
 
 /**
@@ -42,10 +41,6 @@ export default function SkillsChapter() {
 							<span className={styles.rune} aria-hidden="true">
 								{group.rune}
 							</span>
-						)}
-						{/* A secret object hides in the card (adventure mode only, see SecretObject) */}
-						{group.secret && (
-							<SecretObject id={group.secret.id} spot={group.secret.spot} />
 						)}
 						<h3 className={styles.title}>{group.title}</h3>
 						<p className={styles.phrase}>{group.phrase}</p>

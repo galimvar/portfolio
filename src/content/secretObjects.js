@@ -7,7 +7,7 @@
  * - label: the accessible name of its button, while hidden
  * - spot: where it sits in its hiding place, in % (x, y) of the chapter; on the map, the
  *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js); the
- *   cube's, on its skills card (SKILL_GROUPS in src/content/skills.js)
+ *   lute and the cube are painted in their decor (innPainting.js, towerPainting.js)
  * - image: its picture in public/secrets/ (the mushroom of the collection is the brown cep)
  */
 export const SECRET_OBJECTS = [
