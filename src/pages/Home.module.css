@@ -1,11 +1,17 @@
 .hero {
-	/* Holds a secret object, placed in % of the section */
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-4);
 	min-height: 60vh;
 	justify-content: center;
+}
+
+/* Above the lute's hiding place (PaintedHidingPlace, z-index 0): the text and the links
+   always win over the painting's button */
+.hero > :not([data-hiding-place]) {
+	position: relative;
+	z-index: 1;
 }
 
 .eyebrow {
