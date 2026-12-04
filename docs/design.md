@@ -263,6 +263,15 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 - **Titres : Cinzel**, en capitales uniquement. Réservée aux titres, labels et navigation, jamais aux paragraphes.
 - **Texte : Alegreya Sans.**
 
+## Favicon
+
+Piste A, validée (#84) : **la rune Raidho** (ᚱ, le voyage, et R pour Rémy), la même que celle du cube-casse-tête, en or des runes (`#E0B04A`) sur une pierre d'encre (`#17141F`), un carré aux coins arrondis. Contraste d'environ 8,6:1, lisible sur un onglet clair comme sombre : sur un onglet sombre, la pierre se fond dans l'onglet, mais la rune reste nette.
+
+- `public/favicon.svg` : la rune en tracé, sans police (un favicon SVG ne charge pas de police web).
+- `public/favicon.ico` : 32 px, pour les navigateurs qui ne lisent pas le SVG.
+- `public/apple-touch-icon.png` : 180 px, carré plein sans coins arrondis, car l'écran d'accueil du téléphone arrondit lui-même.
+- Écartées : la rune dans un cercle de sceau (trop petite en 16 px), les initiales « R L » (une tache en 16 px), la rune seule sans fond (fragile sur onglet clair).
+
 ## Avatar
 
 **Galimvar Moeris, mage de bataille** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
