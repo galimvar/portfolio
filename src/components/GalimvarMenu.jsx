@@ -45,7 +45,7 @@ const ICONS = {
  * }} props - the map needs the chapters; onRestart forgets the progress
  */
 export default function GalimvarMenu({ activeSectionId, visited, onRestart, onReplayTour }) {
-	const { setMode } = useMode()
+	const { chooseMode } = useMode()
 	const menu = useDisclosure()
 	const [isMapOpen, setIsMapOpen] = useState(false)
 
@@ -78,7 +78,7 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart, onRe
 			id: 'direct',
 			label: 'Passer en accès direct',
 			shortLabel: 'Accès direct',
-			onSelect: () => setMode(MODES.DIRECT),
+			onSelect: () => chooseMode(MODES.DIRECT),
 		},
 	]
 

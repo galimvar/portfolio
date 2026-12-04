@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Écran d'ouverture** : à la première visite, le choix entre l'accès direct et l'aventure, mémorisé et modifiable à tout moment. Tant qu'il n'est pas fait, la page s'affiche en accès direct ; un lien direct (vers un chapitre ou un projet) ouvre ce qu'il vise, sans écran.
+
 ## [0.6.0] - 2026-12-03
 
 ### Ajouté

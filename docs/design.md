@@ -14,17 +14,17 @@ Pistes explorées puis écartées : la BD (B) et l'escape game en vert sous-bois
 
 ## Deux modes, un seul contenu
 
-|            | Mode aventure                                           | Accès direct                      |
-| ---------- | ------------------------------------------------------- | --------------------------------- |
-| Pour qui   | le visiteur qui veut vivre l'expérience                 | le recruteur pressé               |
-| Par défaut | **oui**, à la première visite                           | sur choix du visiteur             |
-| Navigation | six chapitres (scène + lieu), carte entre les chapitres | noms de section classiques        |
-| Galimvar   | au premier plan, il guide la partie                     | en retrait, il propose l'aventure |
+|            | Mode aventure                                           | Accès direct                       |
+| ---------- | ------------------------------------------------------- | ---------------------------------- |
+| Pour qui   | le visiteur qui veut vivre l'expérience                 | le recruteur pressé                |
+| Par défaut | sur choix du visiteur, à l'écran d'ouverture            | **oui**, tant qu'il n'a pas choisi |
+| Navigation | six chapitres (scène + lieu), carte entre les chapitres | noms de section classiques         |
+| Galimvar   | au premier plan, il guide la partie                     | en retrait, il propose l'aventure  |
 
 Règles :
 
 - **Même contenu, mêmes URL** dans les deux modes. L'aventure est une couche de mise en scène, pas un second site.
-- Un interrupteur « Accès direct / Mode aventure » reste visible en permanence. Le choix du visiteur est mémorisé pour sa prochaine visite.
+- Un interrupteur « Accès direct / Mode aventure » reste visible en permanence. Le choix du visiteur, fait à l'écran d'ouverture ou avec l'interrupteur, est mémorisé pour sa prochaine visite.
 - Dès le premier écran du mode aventure, le nom, le métier et un bouton « Je préfère l'accès direct » sont visibles.
 - Aucun contenu n'est jamais bloqué. Les cadenas indiquent seulement la progression, et chaque chapitre reste accessible d'un clic.
 
@@ -90,7 +90,15 @@ Règles :
 
 ## Écran d'ouverture
 
-À l'arrivée en mode aventure, un **cercle runique** apparaît, tourne, puis disparaît. Un **parchemin brûle** ensuite pour révéler le premier chapitre.
+**Le choix du mode** (#18, maquette validée par Rémy le 4 décembre 2026, textes dans `src/content/opening.js`) :
+
+- À la **première visite sur la page d'accueil**, une boîte de dialogue demande « Comment voulez-vous visiter ? », au vouvoiement : personne n'est encore entré dans le jeu de rôle. Deux cartes de même taille : **Accès direct** à gauche (turquoise, « Voir le portfolio »), pour que le recruteur pressé trouve sa porte en premier, et **L'aventure** à droite (or, portrait de Galimvar et son halo, « Commencer l'aventure »). Sur téléphone, l'une sous l'autre, compactes.
+- **Derrière, la page complète en accès direct**, assombrie et floutée. Tant que le visiteur n'a pas choisi, le mode affiché est l'accès direct : c'est aussi ce que voient les robots des moteurs de recherche, qui ne cliquent jamais.
+- **Échap choisit l'accès direct**, le chemin le plus court vers le contenu.
+- **Jamais sur un lien direct** (`/#contact`, `/projets/:slug`) : il ouvre ce qu'il vise, en accès direct. Jamais non plus pour un visiteur qui a déjà choisi.
+- Le choix est **mémorisé**, et rien ne l'est tant qu'il n'est pas fait. L'interrupteur de l'en-tête et « Passer en accès direct » de Galimvar comptent aussi comme un choix.
+
+**L'animation**, après le choix de l'aventure : un **cercle runique** apparaît, tourne, puis disparaît. Un **parchemin brûle** ensuite pour révéler le premier chapitre.
 
 - Court (2 à 3 secondes) et passable d'un clic ou d'une touche.
 - Joué **à la première visite seulement**, et **en mode aventure seulement**.
