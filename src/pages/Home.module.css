@@ -7,9 +7,10 @@
 	justify-content: center;
 }
 
-/* Above the lute's hiding place (PaintedHidingPlace, z-index 0): the text and the links
-   always win over the painting's button */
-.hero > :not([data-hiding-place]) {
+/* Above the hiding places of the lute and the cube (PaintedHidingPlace, z-index 0): the
+   text and the links always win over the painting's button */
+.hero > :not([data-hiding-place]),
+.section > :not([data-hiding-place]) {
 	position: relative;
 	z-index: 1;
 }

@@ -7,6 +7,7 @@ import ProjectList from '../components/ProjectList'
 import PaintedHidingPlace from '../components/PaintedHidingPlace'
 import { useOutletContext } from 'react-router-dom'
 import { INN_PAINTING } from '../ambiances/innPainting'
+import { TOWER_PAINTING } from '../ambiances/towerPainting'
 import { getAmbianceName } from '../ambiances/registry'
 import { SECTION_IDS, SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
@@ -33,6 +34,8 @@ export default function Home() {
 	// the decor follows the chapter being read (AmbianceStage, getAmbianceName).
 	// Tests: src/components/SecretObjects.test.jsx, "the lute, in the inn's painting"
 	const isLuteFindable = getAmbianceName(activeSectionId) === 'inn'
+	// The same for the cube, in the tower's painting
+	const isCubeFindable = getAmbianceName(activeSectionId) === 'tower'
 	const [welcome, ...otherSections] = SECTIONS
 	// The road goes on beyond the last chapter discovered, until the last one is
 	const lastDiscovered = discovered.at(-1)
@@ -83,6 +86,15 @@ export default function Home() {
 						{isAdventure ? section.scene : section.label}
 					</h2>
 					{CHAPTERS[section.id] ?? <p className={styles.placeholder}>Contenu à venir.</p>}
+					{/* The cube hides in the tower's painting (docs/design.md, "Objets secrets") */}
+					{section.id === 'competences' && isCubeFindable && (
+						<PaintedHidingPlace
+							size={TOWER_PAINTING.size}
+							objectId="cube"
+							area={TOWER_PAINTING.cube.hotspot}
+							phoneFocusX={TOWER_PAINTING.phoneFocusX}
+						/>
+					)}
 					{/* The last chapter is an open ending: no next one */}
 					{otherSections[index + 1] && <NextChapter next={otherSections[index + 1]} />}
 				</section>

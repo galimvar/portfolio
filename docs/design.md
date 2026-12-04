@@ -86,14 +86,14 @@ Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le 
 
 **Un décor est immersif** (décision du 4 décembre 2026, #92) : on doit se sentir dans le lieu, pas devant un fond. Chaque décor est un **tableau peint** (généré avec ChatGPT dans le style de Galimvar, puis retouché), animé par des **couches de lumière** en CSS. Le texte reste lisible grâce à un voile, et non à un décor discret.
 
-| Chapitre                     | Lieu                    | Ambiance                                                                               | Interaction                                                             |
-| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                   | La bougie de la table vacille quand la souris s'approche                |
-| 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords | Les branches bougent avec le vent et la souris, et perdent des feuilles |
-| 3 · Les pouvoirs             | La tour du mage         | Motifs runiques magiques                                                               | —                                                                       |
-| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                            | —                                                                       |
-| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                       | Une étoile filante au clic                                              |
-| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                       | —                                                                       |
+| Chapitre                     | Lieu                    | Ambiance                                                                                           | Interaction                                                             |
+| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                               | La bougie de la table vacille quand la souris s'approche                |
+| 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords             | Les branches bougent avec le vent et la souris, et perdent des feuilles |
+| 3 · Les pouvoirs             | La tour du mage         | Le cabinet du mage à l'heure bleue, grimoires mi-magiques mi-dev, un sceau de runes sur la fenêtre | Les runes du sceau s'allument au passage de la souris                   |
+| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                                        | —                                                                       |
+| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                                   | Une étoile filante au clic                                              |
+| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                                   | —                                                                       |
 
 Règles :
 
@@ -123,6 +123,17 @@ Tableau `public/ambiances/village/village.webp` (1672 × 941, 171 Ko) : un villa
 - **Les branches de chêne** (`branch.webp`, un calque détouré, retourné pour le coin droit) pendent des coins hauts de l'écran, aussi larges que la marge à côté de la colonne de texte, un peu plus : elles encadrent le texte sans le couvrir. Elles se balancent autour de leur point d'attache, plus fort quand la souris (ou le doigt) approche, et perdent des feuilles quand on les secoue (`leafFall.js` : au plus une feuille toutes les 400 ms, six à la fois par branche). Deux feuilles tombent aussi d'elles-mêmes, de temps en temps.
 - **Voile** : la colonne du contenu (`--container-max`), à 80 %, fondue sur ses bords. Sur grand écran, le village brille dans les marges, autour du texte ; sur un écran plus petit, il transparaît sous le voile. Sur téléphone, un voile à 72 % sur toute la largeur, cadré sur l'église. Mesuré, texte masqué, ligne par ligne : au moins 4,5:1 au pire pixel.
 - Mouvement réduit : un tableau immobile, branches au repos, sans nuages, oiseaux, pollen ni feuilles.
+
+### La tour du mage
+
+Tableau `public/ambiances/tower/tower.webp` (1672 × 941, 139 Ko) : le **cabinet du mage** au sommet de la tour, à **l'heure bleue** (#14). Le voyage suit le jour : nuit à l'auberge, fin d'après-midi au village, crépuscule à la tour. Les **références dev** passent par des symboles, jamais par du texte (un générateur d'images écrit mal) : grimoires marqués `{ }`, `</>` et d'un arbre de nœuds, canard en plastique, console portable, lanterne à l'envahisseur pixelisé, bannière à l'icône de branche, parchemin en organigramme, tasse `</>`.
+
+- **Ce qui vit** : les bougies et la lanterne vacillent ; les pages du grimoire ouvert respirent d'une lueur bleue ; le café fume ; les symboles `{ }`, `</>` et l'arbre brillent tour à tour ; une poussière dorée et turquoise flotte dans la lumière.
+- **Le sceau de runes** : douze runes du Futhark, dessinées en SVG (`runeGlyphs.js` : pas de police runique sur beaucoup de téléphones), sur la vitre de droite, dans la marge à côté des cartes. L'anneau tourne en 2 minutes, l'étoile turquoise en sens inverse. Une rune **s'allume** quand la souris (ou le doigt) passe à moins de 90 px (`runeGlow.js`, lueur linéaire), en 0,2 s, puis **s'éteint doucement** en 2,5 s une fois le pointeur parti (transition CSS, sans état React).
+- **Le cercle gravé au sol** reste un détail peint : en bas à droite, il est caché par le portrait de Galimvar.
+- **Le cube-casse-tête** est peint sur le rebord de la fenêtre, à côté d'une bougie, et découpé comme le luth (une version du tableau sans cube, retouchée par zone).
+- **Voile** : la colonne du contenu à 80 %, fondue sur ses bords ; 78 % sur téléphone, cadré sur le bord droit du tableau (la fenêtre et son sceau). Mesuré, texte masqué, ligne par ligne : au moins 4,7:1 au pire pixel.
+- Mouvement réduit : un tableau immobile, ses lumières fixes, le sceau au repos, sans fumée, poussière ni runes qui s'allument.
 
 ## Écran d'ouverture
 
@@ -250,11 +261,11 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                                | Mini-jeu (issue)                |
-| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------- |
-| Un luth                                    | la guitare                               | l'auberge (chapitre 1), contre le mur du coin du barde, dans le tableau | la mélodie oubliée (#58)        |
-| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                                | la devinette du cueilleur (#59) |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), au coin de la carte « Base de données »   | la rune du casse-tête (#60)     |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                                   | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1), contre le mur du coin du barde, dans le tableau    | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                                   | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), sur le rebord de la fenêtre, dans le tableau | la rune du casse-tête (#60)     |
 
 - **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
 - **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
@@ -323,7 +334,7 @@ Chapitre 3 (#72), maquette validée par Rémy le 3 décembre 2026. Contenu dans 
 - **Quatre groupes**, repris du CV : Frontend, Backend, Base de données, Outils et méthodes. Chacun a une carte, avec une phrase sur ce que Rémy sait **faire**, puis ses technologies en pastilles. Deux par deux sur ordinateur, une colonne sur téléphone.
 - **Pas de jauges** : une technologie utilisée par des projets du site est un **lien** (bordure turquoise, « React 2 projets → ») vers la liste filtrée (`/?tag=react#projets`). Le nombre est **calculé** à partir des projets (`countProjectsByTechnology`), jamais écrit à la main. Les autres compétences (Git et GitHub, API REST, Linear…) sont des pastilles simples, sans lien. Une légende rappelle la règle.
 - **Tailwind CSS et DaisyUI** rejoignent le catalogue des technologies (et donc les filtres), utilisés par Vi'Assist. **MySQL** n'apparaît pas : sans jauges, une mention « notions » attirerait l'œil sur ce qui est le moins maîtrisé.
-- **En aventure** : « Les pouvoirs », des cartes cerclées d'or scellées d'une rune (décorative), et les liens en or. Le cube-casse-tête se cache au coin de la carte « Base de données », la plus aérée.
+- **En aventure** : « Les pouvoirs », des cartes cerclées d'or scellées d'une rune (décorative), et les liens en or. Le cube-casse-tête se cache dans le tableau de la tour, sur le rebord de la fenêtre.
 
 ## FAQ
 
