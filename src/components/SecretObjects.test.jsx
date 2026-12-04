@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { CELEBRATION_LINE, OBJECT_LINES } from '../content/galimvarLines'
+import { discoverEveryChapter } from '../test/adventure'
 import { renderApp } from '../test/renderApp'
 
 // These tests follow the journey (find, win, celebrate), not the games: each game has its
@@ -24,6 +25,8 @@ describe('Secret objects', () => {
 		localStorage.clear()
 		// A visitor who chose the adventure: without a choice, the page is in direct access
 		localStorage.setItem('mode', 'aventure')
+		// Every chapter discovered: the objects hide in the inn and in the tower
+		discoverEveryChapter()
 		// The guided tour's offer would cover the page: these tests start after it
 		localStorage.setItem('visite-guidee', 'done')
 	})

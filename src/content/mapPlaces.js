@@ -8,7 +8,8 @@
  * - hotspot: the clickable area over the drawing, in % of the map
  * - pathFromPrevious: the road from the previous chapter, an SVG path in image pixels
  *
- * secretSpots: where the secrets hidden on the map sit, in % (x, y) of the map.
+ * secretSpots: where the secrets hidden on the map sit, in % (x, y) of the map, and the
+ * chapter whose region hides them: under the fog until that chapter is discovered (#80).
  */
 export const MAP_LAYOUTS = {
 	wide: {
@@ -16,7 +17,7 @@ export const MAP_LAYOUTS = {
 		size: { width: 1680, height: 944 },
 		secretSpots: {
 			// At the foot of the great forest's firs, left of the tower
-			champignon: { x: 68.5, y: 18.5 },
+			champignon: { x: 68.5, y: 18.5, chapterId: 'competences' },
 		},
 		places: {
 			accueil: {
@@ -66,7 +67,7 @@ export const MAP_LAYOUTS = {
 		size: { width: 1024, height: 1536 },
 		secretSpots: {
 			// In the forest's firs, left of the tower, as on the wide map
-			champignon: { x: 68, y: 19 },
+			champignon: { x: 68, y: 19, chapterId: 'competences' },
 		},
 		places: {
 			accueil: {

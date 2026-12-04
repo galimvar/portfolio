@@ -26,7 +26,8 @@ Règles :
 - **Même contenu, mêmes URL** dans les deux modes. L'aventure est une couche de mise en scène, pas un second site.
 - Un interrupteur « Accès direct / Mode aventure » reste visible en permanence. Le choix du visiteur, fait à l'écran d'ouverture ou avec l'interrupteur, est mémorisé pour sa prochaine visite.
 - Dès le premier écran du mode aventure, le nom, le métier et un bouton « Je préfère l'accès direct » sont visibles.
-- Aucun contenu n'est jamais bloqué. Les cadenas indiquent seulement la progression, et chaque chapitre reste accessible d'un clic.
+- Aucun contenu n'est jamais bloqué : rien n'est verrouillé, et chaque chapitre reste accessible d'un clic.
+- **Même contenu, découvert pas à pas en aventure** (#80, maquette validée par Rémy le 4 décembre 2026) : en accès direct, les six chapitres sont dans la page. En aventure, la page se lit comme un livre-jeu, voir « Chapitres à découvrir ».
 
 ## Chapitres
 
@@ -40,6 +41,17 @@ Règles :
 | 6   | La suite de l'aventure ? | La porte du village     | Contact                |
 
 Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la personne qui prend contact.
+
+### Chapitres à découvrir
+
+En aventure, seuls les chapitres **découverts** sont dans la page. Rien n'est verrouillé : tout est seulement inexploré.
+
+- **Découvert** = l'auberge, les chapitres déjà parcourus, et le chapitre vers lequel le visiteur se rend (le `#chapitre` de l'adresse). Il n'y a pas de seconde liste mémorisée : « Recommencer l'aventure », qui oublie les chapitres parcourus, referme la page sur l'auberge.
+- Un chapitre se découvre par « Chapitre suivant », la navigation ou la carte, avec le voyage. Un lien direct (`/#contact`, le retour d'une page projet) ouvre le chapitre visé.
+- Un chapitre non découvert porte l'attribut `hidden` : ni visible, ni lu par les lecteurs d'écran. Le défilement s'arrête au dernier chapitre découvert, et c'est lui qui devient la section active en bas de page.
+- **La fin de la page** (variante B) : sous le « Chapitre suivant » du dernier chapitre découvert, un sentier en pointillés dorés s'efface peu à peu, avec « La route continue, au-delà de la brume… ». Pas de brume dessinée sur la page : une bande de brume en travers faisait bizarre, elle reste réservée à la carte. Rien n'y est cliquable.
+- **L'apparition** : le chapitre arrive en fondu, en montant de 24 px. Le plus souvent, elle se joue derrière la carte du voyage. Avec le mouvement réduit, il est là d'un coup.
+- Un visiteur qui n'a pas encore choisi de mode, et donc le robot de Google, voit la page complète en accès direct.
 
 ## Carte et voyage
 
@@ -58,12 +70,14 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 - **Parcouru** = une section réellement lue (devenue la section active), mémorisée d'une visite à l'autre. Sauter directement aux projets ne compte pas le profil comme lu.
 - Chaque lieu est un lien invisible posé sur son dessin, avec un nom complet (« Chapitre 3 · La tour du mage · vous êtes ici »). Un clic ferme la carte et mène au chapitre.
 - **Sur téléphone** (moins de 40rem), une **carte verticale** du même pays la remplace (`public/map/carte-verticale.webp`, dessinée par Rémy, #66) : mêmes lieux, mêmes chemins à l'encre, mêmes liens invisibles, Galimvar « Vous êtes ici » au-dessus de son lieu. Sa teinte est harmonisée avec la carte horizontale (même moyenne et même contraste par couleur), pour qu'un téléphone tourné ne change pas d'ambiance. La liste des chapitres a disparu : la carte elle-même est cliquable. Le voyage utilise aussi la carte verticale. Le champignon y pousse dans les sapins à gauche de la tour, un peu plus petit (44 px).
+- **Le brouillard** (variante C, #80) : en aventure, toute la carte est sous une brume faite de bouffées. Chaque bouffée appartient au lieu le plus proche, ce qui découpe la carte en six régions. Une région découverte est dégagée, avec toujours une zone claire autour de son lieu. Quand le voyage mène à un nouveau lieu, sa région se dissipe (`opacity` et `scale`), et la brume dérive très lentement, par régions, sauf avec le mouvement réduit. Même calcul sur la carte verticale. Le champignon secret est caché dans la région de la tour : il n'apparaît qu'une fois la tour découverte.
 - **Une seule carte dans la page** : le hook `useMediaQuery` choisit le dessin (`useMapLayout`), plutôt que deux cartes dont une cachée en CSS. Une seule image téléchargée, et pas de liens en double pour le clavier.
 
 ## En-tête et navigation
 
 - L'en-tête est **collant** sur tous les écrans : il reste en haut pendant le défilement.
 - Le lien de la section en cours de lecture est souligné en or et annoncé aux lecteurs d'écran (`aria-current="location"`).
+- **En aventure, les chapitres inexplorés restent dans le sommaire, en retrait** (variante B, #80) : leur nom est plus pâle, précédé d'un petit ◌, et un lecteur d'écran entend « inexploré ». Un clic les découvre, avec le voyage.
 - Sous 60rem, la navigation devient **compacte** : un bouton « Menu » affiche les liens et l'interrupteur de mode, qui ne tient plus sur la première ligne. Échap ferme le menu et rend le focus au bouton, et choisir un lien le ferme.
 
 ## Ambiances

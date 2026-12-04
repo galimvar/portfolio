@@ -111,8 +111,14 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 									</span>
 								))}
 
-							{/* The mushroom grows at the foot of the great forest's firs */}
-							<SecretObject id="champignon" spot={layout.secretSpots.champignon} />
+							{/* The mushroom grows at the foot of the great forest's firs, hidden
+							    by the fog until the tower's region is discovered */}
+							{visited.includes(layout.secretSpots.champignon.chapterId) && (
+								<SecretObject
+									id="champignon"
+									spot={layout.secretSpots.champignon}
+								/>
+							)}
 
 							{/* Invisible links over each drawing, on both maps */}
 							{chapters.map((chapter) => (

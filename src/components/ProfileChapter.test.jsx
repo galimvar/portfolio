@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { PROFILE } from '../content/profile'
+import { discoverEveryChapter } from '../test/adventure'
 import { renderApp } from '../test/renderApp'
 
 const chapter = () => within(document.getElementById('profil'))
@@ -7,6 +8,8 @@ const chapter = () => within(document.getElementById('profil'))
 function renderIn(mode) {
 	localStorage.clear()
 	localStorage.setItem('mode', mode)
+	// In the adventure, every chapter discovered: these tests are about the content
+	discoverEveryChapter()
 	// The guided tour's offer would cover the page
 	localStorage.setItem('visite-guidee', 'done')
 	renderApp('/')

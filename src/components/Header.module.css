@@ -109,6 +109,17 @@
 	color: var(--color-gold);
 }
 
+/* In the adventure, a chapter not discovered yet: set back, behind a small circle of mist */
+.link[data-unexplored='true'] {
+	color: var(--color-text-muted);
+}
+
+.link[data-unexplored='true']::before {
+	content: '◌';
+	margin-right: var(--space-2);
+	letter-spacing: 0;
+}
+
 /* Active section: styled from the accessibility attribute, so visuals and semantics stay in sync */
 .link[aria-current='location'] {
 	color: var(--color-gold);
