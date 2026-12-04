@@ -7,6 +7,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
 ### Ajouté
 
 - **Écran d'ouverture** : à la première visite, le choix entre l'accès direct et l'aventure, mémorisé et modifiable à tout moment. Tant qu'il n'est pas fait, la page s'affiche en accès direct ; un lien direct (vers un chapitre ou un projet) ouvre ce qu'il vise, sans écran.
@@ -110,7 +112,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0
