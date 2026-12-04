@@ -23,6 +23,7 @@ export const FALLBACK_AMBIANCE = 'starryNight'
 export const AMBIANCE_COMPONENTS = {
 	inn: lazy(() => import('./Inn')),
 	starryNight: lazy(() => import('./StarryNight')),
+	village: lazy(() => import('./Village')),
 }
 
 /** Name of the ambiance to display for a section, falling back when it is not built yet. */

@@ -86,14 +86,14 @@ Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le 
 
 **Un décor est immersif** (décision du 4 décembre 2026, #92) : on doit se sentir dans le lieu, pas devant un fond. Chaque décor est un **tableau peint** (généré avec ChatGPT dans le style de Galimvar, puis retouché), animé par des **couches de lumière** en CSS. Le texte reste lisible grâce à un voile, et non à un décor discret.
 
-| Chapitre                     | Lieu                    | Ambiance                                                                            | Interaction                                                             |
-| ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                | La bougie de la table vacille quand la souris s'approche                |
-| 2 · Les origines             | Le village natal        | Ciel bleu, nuages, oiseaux qui passent, branches qui dépassent des bords de l'écran | Les branches bougent avec le vent et la souris, et perdent des feuilles |
-| 3 · Les pouvoirs             | La tour du mage         | Motifs runiques magiques                                                            | —                                                                       |
-| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                         | —                                                                       |
-| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                    | Une étoile filante au clic                                              |
-| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                    | —                                                                       |
+| Chapitre                     | Lieu                    | Ambiance                                                                               | Interaction                                                             |
+| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                   | La bougie de la table vacille quand la souris s'approche                |
+| 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords | Les branches bougent avec le vent et la souris, et perdent des feuilles |
+| 3 · Les pouvoirs             | La tour du mage         | Motifs runiques magiques                                                               | —                                                                       |
+| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                            | —                                                                       |
+| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                       | Une étoile filante au clic                                              |
+| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                       | —                                                                       |
 
 Règles :
 
@@ -114,6 +114,15 @@ Tableau `public/ambiances/inn/tavern.webp` (1672 × 941, 127 Ko), piste « barde
 - **Voile** : un dégradé d'encre de gauche à droite sur ordinateur (92 % → transparent à 72 % de la largeur), sur toute la largeur sur téléphone. Mesuré : au moins 4,6:1 pour le texte le plus fragile, au pire pixel.
 - **En-tête** : en aventure, un voile d'encre à 88 % flouté (`backdrop-filter`), à 92 % là où le flou n'existe pas : le décor se devine dessous, et les liens restent lisibles (6,4:1) quand le contenu défile sous l'en-tête.
 - Mouvement réduit : un tableau immobile, ses lumières allumées mais fixes, sans poussière.
+
+### Le village natal
+
+Tableau `public/ambiances/village/village.webp` (1672 × 941, 171 Ko) : un village **inspiré du bocage du nord Loire-Atlantique** (haies, chênes, maisons de pierre aux toits d'ardoise, clocher), en **fin d'après-midi** (#16). Un ciel bleu clair aurait mis le texte autour de 2:1 ; la lumière dorée rasante garde un ciel bleu profond en haut, et la suite du voyage reste cohérente : nuit à l'auberge, journée au village, aube à la porte.
+
+- **Ce qui vit** : la lumière du soleil couchant respire ; de doux nuages dérivent ; deux vols d'oiseaux (silhouettes SVG) traversent le ciel de temps en temps ; du pollen doré flotte au-dessus du pré.
+- **Les branches de chêne** (`branch.webp`, un calque détouré, retourné pour le coin droit) pendent des coins hauts de l'écran, aussi larges que la marge à côté de la colonne de texte, un peu plus : elles encadrent le texte sans le couvrir. Elles se balancent autour de leur point d'attache, plus fort quand la souris (ou le doigt) approche, et perdent des feuilles quand on les secoue (`leafFall.js` : au plus une feuille toutes les 400 ms, six à la fois par branche). Deux feuilles tombent aussi d'elles-mêmes, de temps en temps.
+- **Voile** : la colonne du contenu (`--container-max`), à 80 %, fondue sur ses bords. Sur grand écran, le village brille dans les marges, autour du texte ; sur un écran plus petit, il transparaît sous le voile. Sur téléphone, un voile à 72 % sur toute la largeur, cadré sur l'église. Mesuré, texte masqué, ligne par ligne : au moins 4,5:1 au pire pixel.
+- Mouvement réduit : un tableau immobile, branches au repos, sans nuages, oiseaux, pollen ni feuilles.
 
 ## Écran d'ouverture
 
