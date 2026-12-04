@@ -7,16 +7,25 @@ import styles from './TourGuide.module.css'
  * Galimvar's guided tour (maquettes J1, J2, J3): his offer, then each step with the
  * element it talks about in a spotlight. The bubble sits next to his portrait.
  *
- * @param {{ tour: ReturnType<import('../adventure/useTour').useTour> }} props
+ * @param {{
+ *   tour: ReturnType<import('../adventure/useTour').useTour>,
+ *   offer?: { text: string, expression: string } | { text: string, expression: string, reply?: string }[],
+ * }} props - offer: what Galimvar says to offer the tour (galimvarLines.js), in one bubble
+ *   or several: each bubble but the last has a `reply` button that leads to the next one
  */
-export default function TourGuide({ tour }) {
+export default function TourGuide({ tour, offer = TOUR_OFFER }) {
 	const { state } = tour
 	const bubbleRef = useRef(null)
 
 	const isOffered = state.status === 'offered'
 	const isRunning = state.status === 'running'
 	const step = isRunning ? TOUR_STEPS[state.step] : null
-	const line = isOffered ? TOUR_OFFER : step
+	// The offer, bubble after bubble: the visitor reads one, then clicks to see the next
+	const offerLines = [offer].flat()
+	const [offerIndex, setOfferIndex] = useState(0)
+	const offerLine = offerLines[Math.min(offerIndex, offerLines.length - 1)]
+	const isLastOfferLine = offerLine === offerLines.at(-1)
+	const line = isOffered ? offerLine : step
 
 	// Each new step takes the keyboard focus, so it is read and its buttons are close at hand
 	useEffect(() => {
@@ -56,7 +65,7 @@ export default function TourGuide({ tour }) {
 					tabIndex={-1}
 					className={styles.bubble}
 					// A new key per line: the bubble pops up again at each step
-					key={isOffered ? 'offer' : state.step}
+					key={isOffered ? `offer-${offerIndex}` : state.step}
 				>
 					<p id="tour-eyebrow" className={styles.eyebrow}>
 						{isOffered
@@ -67,7 +76,15 @@ export default function TourGuide({ tour }) {
 						{line.text}
 					</p>
 					<div className={styles.buttons}>
-						{isOffered ? (
+						{isOffered && !isLastOfferLine ? (
+							<button
+								type="button"
+								className={styles.primary}
+								onClick={() => setOfferIndex((index) => index + 1)}
+							>
+								{offerLine.reply}
+							</button>
+						) : isOffered ? (
 							<>
 								<button
 									type="button"

@@ -1,37 +1,35 @@
 import { MODES } from './modes'
-import { getInitialMode, saveMode } from './modeStorage'
+import { loadSavedMode, saveMode } from './modeStorage'
 
 describe('modeStorage', () => {
 	beforeEach(() => localStorage.clear())
 	afterEach(() => vi.restoreAllMocks())
 
-	it('returns the adventure mode on a first visit', () => {
-		const mode = getInitialMode()
-		expect(mode).toBe(MODES.ADVENTURE)
+	it('finds no choice on a first visit', () => {
+		expect(loadSavedMode()).toBeNull()
 	})
 
 	it('returns the mode saved during a previous visit', () => {
 		saveMode('direct')
-		const mode = getInitialMode()
-		expect(mode).toBe(MODES.DIRECT)
+		expect(loadSavedMode()).toBe(MODES.DIRECT)
 	})
 
-	it('returns "aventure" if mode is not valid', () => {
+	it('takes a saved value that is not a mode for no choice', () => {
 		localStorage.setItem('mode', 'banana')
-		const mode = getInitialMode()
-		expect(mode).toBe(MODES.ADVENTURE)
+		expect(loadSavedMode()).toBeNull()
 	})
 
-	it('falls back to the default mode when storage is unavailable', () => {
+	it('finds no choice when storage is unavailable', () => {
 		vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
 			throw new Error('blocked')
 		})
-		const mode = getInitialMode()
-		expect(mode).toBe(MODES.ADVENTURE)
+		expect(loadSavedMode()).toBeNull()
 	})
 
 	it('never throws, whatever the environment', () => {
-		expect(() => getInitialMode()).not.toThrow()
+		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+			throw new Error('blocked')
+		})
 		expect(() => saveMode('direct')).not.toThrow()
 	})
 })

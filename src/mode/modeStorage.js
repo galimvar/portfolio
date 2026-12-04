@@ -1,18 +1,21 @@
-import { DEFAULT_MODE, isValidMode } from './modes'
+import { isValidMode } from './modes'
+
+const STORAGE_KEY = 'mode'
 
 /**
- * Returns the visit mode to display when the app starts.
+ * The mode the visitor chose during a previous visit.
  *
- * @returns {'aventure' | 'direct'}
+ * @returns {'aventure' | 'direct' | null} null when they have never chosen (or the saved
+ *   value is not a mode, or storage is unavailable)
  */
-export function getInitialMode() {
+export function loadSavedMode() {
 	try {
-		const savedChoice = localStorage.getItem('mode')
+		const savedChoice = localStorage.getItem(STORAGE_KEY)
 		if (isValidMode(savedChoice)) {
 			return savedChoice
 		}
 	} catch {}
-	return DEFAULT_MODE
+	return null
 }
 
 /**
@@ -23,7 +26,7 @@ export function getInitialMode() {
 export function saveMode(mode) {
 	try {
 		if (isValidMode(mode)) {
-			localStorage.setItem('mode', mode)
+			localStorage.setItem(STORAGE_KEY, mode)
 		}
 	} catch {}
 }

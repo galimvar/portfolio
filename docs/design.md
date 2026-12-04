@@ -14,19 +14,20 @@ Pistes explorées puis écartées : la BD (B) et l'escape game en vert sous-bois
 
 ## Deux modes, un seul contenu
 
-|            | Mode aventure                                           | Accès direct                      |
-| ---------- | ------------------------------------------------------- | --------------------------------- |
-| Pour qui   | le visiteur qui veut vivre l'expérience                 | le recruteur pressé               |
-| Par défaut | **oui**, à la première visite                           | sur choix du visiteur             |
-| Navigation | six chapitres (scène + lieu), carte entre les chapitres | noms de section classiques        |
-| Galimvar   | au premier plan, il guide la partie                     | en retrait, il propose l'aventure |
+|            | Mode aventure                                           | Accès direct                       |
+| ---------- | ------------------------------------------------------- | ---------------------------------- |
+| Pour qui   | le visiteur qui veut vivre l'expérience                 | le recruteur pressé                |
+| Par défaut | sur choix du visiteur, à l'écran d'ouverture            | **oui**, tant qu'il n'a pas choisi |
+| Navigation | six chapitres (scène + lieu), carte entre les chapitres | noms de section classiques         |
+| Galimvar   | au premier plan, il guide la partie                     | en retrait, il propose l'aventure  |
 
 Règles :
 
 - **Même contenu, mêmes URL** dans les deux modes. L'aventure est une couche de mise en scène, pas un second site.
-- Un interrupteur « Accès direct / Mode aventure » reste visible en permanence. Le choix du visiteur est mémorisé pour sa prochaine visite.
+- Un interrupteur « Accès direct / Mode aventure » reste visible en permanence. Le choix du visiteur, fait à l'écran d'ouverture ou avec l'interrupteur, est mémorisé pour sa prochaine visite.
 - Dès le premier écran du mode aventure, le nom, le métier et un bouton « Je préfère l'accès direct » sont visibles.
-- Aucun contenu n'est jamais bloqué. Les cadenas indiquent seulement la progression, et chaque chapitre reste accessible d'un clic.
+- Aucun contenu n'est jamais bloqué : rien n'est verrouillé, et chaque chapitre reste accessible d'un clic.
+- **Même contenu, découvert pas à pas en aventure** (#80, maquette validée par Rémy le 4 décembre 2026) : en accès direct, les six chapitres sont dans la page. En aventure, la page se lit comme un livre-jeu, voir « Chapitres à découvrir ».
 
 ## Chapitres
 
@@ -40,6 +41,17 @@ Règles :
 | 6   | La suite de l'aventure ? | La porte du village     | Contact                |
 
 Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la personne qui prend contact.
+
+### Chapitres à découvrir
+
+En aventure, seuls les chapitres **découverts** sont dans la page. Rien n'est verrouillé : tout est seulement inexploré.
+
+- **Découvert** = l'auberge, les chapitres déjà parcourus, et le chapitre vers lequel le visiteur se rend (le `#chapitre` de l'adresse). Il n'y a pas de seconde liste mémorisée : « Recommencer l'aventure », qui oublie les chapitres parcourus, referme la page sur l'auberge.
+- Un chapitre se découvre par « Chapitre suivant », la navigation ou la carte, avec le voyage. Un lien direct (`/#contact`, le retour d'une page projet) ouvre le chapitre visé.
+- Un chapitre non découvert porte l'attribut `hidden` : ni visible, ni lu par les lecteurs d'écran. Le défilement s'arrête au dernier chapitre découvert, et c'est lui qui devient la section active en bas de page.
+- **La fin de la page** (variante B) : sous le « Chapitre suivant » du dernier chapitre découvert, un sentier en pointillés dorés s'efface peu à peu, avec « La route continue, au-delà de la brume… ». Pas de brume dessinée sur la page : une bande de brume en travers faisait bizarre, elle reste réservée à la carte. Rien n'y est cliquable.
+- **L'apparition** : le chapitre arrive en fondu, en montant de 24 px. Le plus souvent, elle se joue derrière la carte du voyage. Avec le mouvement réduit, il est là d'un coup.
+- Un visiteur qui n'a pas encore choisi de mode, et donc le robot de Google, voit la page complète en accès direct.
 
 ## Carte et voyage
 
@@ -58,12 +70,14 @@ Le chapitre 6 est une fin ouverte : le prochain chapitre s'écrit avec la person
 - **Parcouru** = une section réellement lue (devenue la section active), mémorisée d'une visite à l'autre. Sauter directement aux projets ne compte pas le profil comme lu.
 - Chaque lieu est un lien invisible posé sur son dessin, avec un nom complet (« Chapitre 3 · La tour du mage · vous êtes ici »). Un clic ferme la carte et mène au chapitre.
 - **Sur téléphone** (moins de 40rem), une **carte verticale** du même pays la remplace (`public/map/carte-verticale.webp`, dessinée par Rémy, #66) : mêmes lieux, mêmes chemins à l'encre, mêmes liens invisibles, Galimvar « Vous êtes ici » au-dessus de son lieu. Sa teinte est harmonisée avec la carte horizontale (même moyenne et même contraste par couleur), pour qu'un téléphone tourné ne change pas d'ambiance. La liste des chapitres a disparu : la carte elle-même est cliquable. Le voyage utilise aussi la carte verticale. Le champignon y pousse dans les sapins à gauche de la tour, un peu plus petit (44 px).
+- **Le brouillard** (variante C, #80) : en aventure, toute la carte est sous une brume faite de bouffées. Chaque bouffée appartient au lieu le plus proche, ce qui découpe la carte en six régions. Une région découverte est dégagée, avec toujours une zone claire autour de son lieu. Quand le voyage mène à un nouveau lieu, sa région se dissipe (`opacity` et `scale`), et la brume dérive très lentement, par régions, sauf avec le mouvement réduit. Même calcul sur la carte verticale. Le champignon secret est caché dans la région de la tour : il n'apparaît qu'une fois la tour découverte.
 - **Une seule carte dans la page** : le hook `useMediaQuery` choisit le dessin (`useMapLayout`), plutôt que deux cartes dont une cachée en CSS. Une seule image téléchargée, et pas de liens en double pour le clavier.
 
 ## En-tête et navigation
 
 - L'en-tête est **collant** sur tous les écrans : il reste en haut pendant le défilement.
 - Le lien de la section en cours de lecture est souligné en or et annoncé aux lecteurs d'écran (`aria-current="location"`).
+- **En aventure, les chapitres inexplorés restent dans le sommaire, en retrait** (variante B, #80) : leur nom est plus pâle, précédé d'un petit ◌, et un lecteur d'écran entend « inexploré ». Un clic les découvre, avec le voyage.
 - Sous 60rem, la navigation devient **compacte** : un bouton « Menu » affiche les liens et l'interrupteur de mode, qui ne tient plus sur la première ligne. Échap ferme le menu et rend le focus au bouton, et choisir un lien le ferme.
 
 ## Ambiances
@@ -90,12 +104,26 @@ Règles :
 
 ## Écran d'ouverture
 
-À l'arrivée en mode aventure, un **cercle runique** apparaît, tourne, puis disparaît. Un **parchemin brûle** ensuite pour révéler le premier chapitre.
+**Le choix du mode** (#18, maquette validée par Rémy le 4 décembre 2026, textes dans `src/content/opening.js`) :
 
-- Court (2 à 3 secondes) et passable d'un clic ou d'une touche.
-- Joué **à la première visite seulement**, et **en mode aventure seulement**.
-- Supprimé avec `prefers-reduced-motion`.
-- Il ne doit jamais retarder l'accès au contenu.
+- À la **première visite sur la page d'accueil**, une boîte de dialogue demande « Comment voulez-vous visiter ? », au vouvoiement : personne n'est encore entré dans le jeu de rôle. Deux cartes de même taille : **Accès direct** à gauche (turquoise, « Voir le portfolio »), pour que le recruteur pressé trouve sa porte en premier, et **L'aventure** à droite (or, portrait de Galimvar et son halo, « Commencer l'aventure »). Sur téléphone, l'une sous l'autre, compactes.
+- **Derrière, la page complète en accès direct**, assombrie et floutée. Tant que le visiteur n'a pas choisi, le mode affiché est l'accès direct : c'est aussi ce que voient les robots des moteurs de recherche, qui ne cliquent jamais.
+- **Échap choisit l'accès direct**, le chemin le plus court vers le contenu.
+- **Jamais sur un lien direct** (`/#contact`, `/projets/:slug`) : il ouvre ce qu'il vise, en accès direct. Jamais non plus pour un visiteur qui a déjà choisi.
+- Le choix est **mémorisé**, et rien ne l'est tant qu'il n'est pas fait. L'interrupteur de l'en-tête et « Passer en accès direct » de Galimvar comptent aussi comme un choix.
+
+**La première scène de l'aventure** (#18, prototype validé par Rémy le 4 décembre 2026, textes dans `src/content/opening.js`) :
+
+- Juste après le choix de l'aventure, un **parchemin couvre tout l'écran**, un **cercle runique** tracé à l'encre en son centre. Images : `public/opening/parchment.webp` et `public/opening/seal.webp`, générées par Rémy avec ChatGPT, le sceau détouré (le blanc devient transparent).
+- **Galimvar parle**, au tutoiement : on vient d'entrer dans le jeu de rôle. « Bienvenue, voyageur. Je suis Galimvar, grand mage de bataille en Pangée… Prêt ? » Pendant ce temps, l'or des runes respire doucement. Sur téléphone, sa bulle seule.
+- **« Que l'aventure commence ! »** : Galimvar passe en incantation, le cercle s'embrase en or, puis **le parchemin brûle depuis le cercle jusqu'aux bords** et dévoile le premier chapitre. Des flammes dressées vers le haut longent le bord, des papiers incandescents s'en détachent, avec des braises, de la fumée et un halo de chaleur. Environ 2,8 secondes du clic au chapitre.
+- **« Passer » et Échap** terminent la scène à tout moment. À la fin, le focus va au contenu (`<main>`).
+- **Mouvement réduit** : Galimvar parle quand même, puis le parchemin s'efface en fondu, sans feu.
+- **Une seule fois** : au premier choix de l'aventure sur l'écran d'ouverture. L'interrupteur de l'en-tête ne la rejoue pas.
+- **Une chose à la fois** : le portrait de Galimvar, la visite guidée et les répliques des chapitres attendent la fin de la scène.
+- **Après le feu, Galimvar s'excuse** au lieu de se présenter une deuxième fois, en deux bulles lues à son rythme : choqué, « WOW ! Désolé, j'ai failli te brûler les sourcils ! » (bouton « Plus de peur que de mal »), puis il reprend la parole : « Bon… attaquons les choses sérieuses : je te fais visiter ? ». Si le visiteur a passé la scène avant le feu, ou en mouvement réduit, la proposition habituelle revient.
+- **Seulement `transform` et `opacity`** : le parchemin est un immense anneau dont le trou, au bord déchiré, est sous le cercle. Le feu agrandit l'anneau (`scale`), si bien que le trou s'élargit jusqu'à dépasser les coins de l'écran. Le sceau existe en trois exemplaires aux filtres fixes (encre, or qui respire, or embrasé) dont seule l'opacité change. La géométrie est dans `src/opening/fireGeometry.js`.
+- **Chargée à la demande** : un visiteur en accès direct ne télécharge ni le code de la scène ni ses images. Le code est préchargé pendant que l'écran de choix s'affiche.
 
 ## Galimvar, point d'entrée de l'aventure
 
@@ -235,9 +263,18 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 - **Titres : Cinzel**, en capitales uniquement. Réservée aux titres, labels et navigation, jamais aux paragraphes.
 - **Texte : Alegreya Sans.**
 
+## Favicon
+
+Piste A, validée (#84) : **la rune Raidho** (ᚱ, le voyage, et R pour Rémy), la même que celle du cube-casse-tête, en or des runes (`#E0B04A`) sur une pierre d'encre (`#17141F`), un carré aux coins arrondis. Contraste d'environ 8,6:1, lisible sur un onglet clair comme sombre : sur un onglet sombre, la pierre se fond dans l'onglet, mais la rune reste nette.
+
+- `public/favicon.svg` : la rune en tracé, sans police (un favicon SVG ne charge pas de police web).
+- `public/favicon.ico` : 32 px, pour les navigateurs qui ne lisent pas le SVG.
+- `public/apple-touch-icon.png` : 180 px, carré plein sans coins arrondis, car l'écran d'accueil du téléphone arrondit lui-même.
+- Écartées : la rune dans un cercle de sceau (trop petite en 16 px), les initiales « R L » (une tache en 16 px), la rune seule sans fond (fragile sur onglet clair).
+
 ## Avatar
 
-**Galimvar Moeris, mage arpenteur** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
+**Galimvar Moeris, mage de bataille** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
 
 - **Style** : cartoon aux traits nets, peu détaillé, humoristique. Tenue de mage (manteau bleu nuit à col haut, liserés dorés, broche turquoise), **sans armure de métal** : son armure est un sort, rendue en code par le halo turquoise.
 - **Arme et magie** : une rapière enchantée et la foudre, en **turquoise** (la couleur arcane de la palette).

@@ -11,6 +11,8 @@ async function openMap(user) {
 describe('AdventureMap', () => {
 	beforeEach(() => {
 		localStorage.clear()
+		// A visitor who chose the adventure: without a choice, the page is in direct access
+		localStorage.setItem('mode', 'aventure')
 		// The guided tour's offer would cover the page: these tests start after it
 		localStorage.setItem('visite-guidee', 'done')
 	})
@@ -43,6 +45,45 @@ describe('AdventureMap', () => {
 				name: 'Chapitre 4 · Le panneau de la guilde · pas encore visité',
 			}),
 		).toBeInTheDocument()
+	})
+
+	it('leaves the places not discovered yet under the fog', async () => {
+		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
+		const user = userEvent.setup()
+		renderApp('/')
+
+		await openMap(user)
+		const regions = [...screen.getByRole('dialog').querySelectorAll('[data-region]')]
+
+		expect(regions.map((region) => region.dataset.region)).toEqual([
+			'competences',
+			'projets',
+			'faq',
+			'contact',
+		])
+		// The fog never hides the links: every place can still be chosen
+		expect(
+			screen.getByRole('link', { name: /Chapitre 6 · La porte du village/ }),
+		).toBeInTheDocument()
+	})
+
+	it("hides the mushroom under the fog, until the tower's region is discovered", async () => {
+		const mushroom = { name: 'Un champignon, au pied des sapins' }
+		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
+		const user = userEvent.setup()
+		const { unmount } = renderApp('/')
+
+		await openMap(user)
+		expect(screen.queryByRole('button', mushroom)).not.toBeInTheDocument()
+		unmount()
+
+		localStorage.setItem(
+			'chapitres-parcourus',
+			JSON.stringify(['accueil', 'profil', 'competences']),
+		)
+		renderApp('/')
+		await openMap(user)
+		expect(screen.getByRole('button', mushroom)).toBeInTheDocument()
 	})
 
 	it("starts again from zero with « Recommencer l'aventure »", async () => {

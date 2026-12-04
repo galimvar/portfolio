@@ -3,8 +3,12 @@ export const MODES = Object.freeze({
 	DIRECT: 'direct',
 })
 
-/** Mode shown on a first visit (docs/design.md: adventure is the default). */
-export const DEFAULT_MODE = MODES.ADVENTURE
+/**
+ * Mode shown until the visitor chooses one (docs/design.md, "Écran d'ouverture"): the
+ * whole page in direct access, behind the opening screen. It is also what search engine
+ * robots see, since they never click.
+ */
+export const DEFAULT_MODE = MODES.DIRECT
 
 export function isValidMode(value) {
 	return Object.values(MODES).includes(value)

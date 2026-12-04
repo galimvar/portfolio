@@ -7,6 +7,24 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+### Ajouté
+
+- **Écran d'ouverture** : à la première visite, le choix entre l'accès direct et l'aventure, mémorisé et modifiable à tout moment. Tant qu'il n'est pas fait, la page s'affiche en accès direct ; un lien direct (vers un chapitre ou un projet) ouvre ce qu'il vise, sans écran.
+- **Première scène de l'aventure** : après le choix de l'aventure, Galimvar accueille le voyageur sur un parchemin marqué d'un cercle runique. Au signal, le cercle s'embrase et le parchemin brûle jusqu'aux bords pour dévoiler le premier chapitre. « Passer » et Échap sont toujours là ; avec le mouvement réduit, le parchemin s'efface sans feu.
+- **Chapitres à découvrir** : en mode aventure, le portfolio se lit comme un livre-jeu. La page s'ouvre sur l'auberge, et chaque chapitre apparaît quand on décide d'y aller, par « Chapitre suivant », la navigation ou la carte : rien n'est verrouillé, tout est seulement inexploré. Sous le dernier chapitre découvert, un sentier en pointillés s'efface vers l'inconnu. Dans la navigation, les chapitres inexplorés sont en retrait. En accès direct, tout est affiché, comme avant.
+- **Brouillard sur la carte** : en mode aventure, la carte est couverte de brume, sauf autour des lieux découverts. Quand le voyage mène à un nouveau lieu, sa région se dégage. Le champignon secret reste caché sous la brume tant que sa région est inexplorée.
+- **Favicon** : la rune Raidho, le voyage et le R de Rémy, en or sur une pierre d'encre, à la place du logo de Vite. Avec une icône pour l'écran d'accueil des téléphones.
+
+### Modifié
+
+- **Galimvar** se présente désormais comme mage de bataille. Juste après le feu de la première scène, il ne se présente pas une deuxième fois : il s'excuse d'avoir failli brûler les sourcils du voyageur, puis propose la visite.
+
+### Corrigé
+
+- **Galimvar choqué** : le blanc de ses yeux, retiré avec le fond de l'image, laissait voir le décor à travers.
+
 ## [0.6.0] - 2026-12-03
 
 ### Ajouté
@@ -94,7 +112,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/galimvar/portfolio/compare/v0.3.0...v0.4.0

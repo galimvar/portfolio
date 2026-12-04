@@ -8,7 +8,7 @@ const OPTIONS = [
 ]
 
 export default function ModeSwitch() {
-	const { mode, setMode } = useMode()
+	const { mode, chooseMode } = useMode()
 
 	return (
 		<div role="group" aria-label="Mode de visite" className={styles.switch}>
@@ -19,7 +19,7 @@ export default function ModeSwitch() {
 					aria-pressed={mode === option.value}
 					className={styles.option}
 					data-value={option.value}
-					onClick={() => setMode(option.value)}
+					onClick={() => chooseMode(option.value)}
 				>
 					{option.label}
 				</button>

@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+import { getFogRegions, makeMapFog } from '../adventure/mapFog'
 import { getChapterState } from '../adventure/visitedChapters'
 import { placeStyle } from '../content/mapPlaces'
 import { SECTIONS } from '../content/sections'
@@ -9,7 +11,8 @@ import styles from './InkMap.module.css'
  * - Without `route` (the map): the roads already travelled write themselves one after
  *   the other, a gold glow marks the current chapter.
  * - With `route` (the voyage): the roads already travelled are drawn at once, then the
- *   route writes itself, and the gold glow lights up on arrival.
+ *   route writes itself, its region's fog clears, and the gold glow lights up on arrival.
+ * - In both: the places not discovered yet stay under the fog (src/adventure/mapFog.js).
  *
  * @param {{
  *   visited: string[],
@@ -47,6 +50,16 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, la
 	)
 	const comingRoads = roads.filter(
 		(chapter) => !routeIds.includes(chapter.id) && !inkedRoads.includes(chapter),
+	)
+
+	// The same fog at every opening, computed once per drawing
+	const fog = useMemo(() => makeMapFog(layout), [layout])
+	const fogRegions = getFogRegions(
+		fog,
+		places,
+		chapters
+			.filter((chapter) => ['ahead', 'arrival'].includes(chapter.state))
+			.map((chapter) => chapter.id),
 	)
 
 	return (
@@ -116,6 +129,29 @@ export default function InkMap({ visited, currentId, route, roadDuration = 0, la
 						))}
 				</g>
 			</svg>
+
+			<div aria-hidden="true" className={styles.fog}>
+				{Object.entries(fogRegions).map(([id, puffs]) => (
+					<div
+						key={id}
+						className={styles.region}
+						data-region={id}
+						// The voyage's destination: its fog clears when the quill arrives
+						data-clearing={id === destinationId}
+					>
+						{puffs.map((puff) => (
+							<span
+								key={`${puff.x} ${puff.y}`}
+								className={styles.puff}
+								style={{
+									...placeStyle(puff, size),
+									width: `${(puff.size / size.width) * 100}%`,
+								}}
+							/>
+						))}
+					</div>
+				))}
+			</div>
 
 			{chapters.map((chapter) => (
 				<span
