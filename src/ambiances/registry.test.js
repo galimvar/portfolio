@@ -9,6 +9,7 @@ describe('ambiance registry', () => {
 	})
 
 	it("returns the chapter's ambiance when it is built", () => {
+		expect(getAmbianceName('accueil')).toBe('inn')
 		expect(getAmbianceName('faq')).toBe('starryNight')
 	})
 

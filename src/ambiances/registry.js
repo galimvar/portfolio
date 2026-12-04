@@ -5,7 +5,7 @@ import { lazy } from 'react'
  * Adding an ambiance = one line here + one line in AMBIANCE_COMPONENTS.
  */
 export const AMBIANCE_BY_SECTION = {
-	accueil: 'candle', // L'auberge
+	accueil: 'inn', // L'auberge
 	profil: 'village', // Le village natal
 	competences: 'runes', // La tour du mage
 	projets: 'torches', // Le panneau de la guilde
@@ -21,7 +21,7 @@ export const FALLBACK_AMBIANCE = 'starryNight'
  * a visitor only downloads the decor they actually reach.
  */
 export const AMBIANCE_COMPONENTS = {
-	candle: lazy(() => import('./Candle')),
+	inn: lazy(() => import('./Inn')),
 	starryNight: lazy(() => import('./StarryNight')),
 }
 

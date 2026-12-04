@@ -1,0 +1,11 @@
+/*
+ * Fixed like the decor, so the button stays on the painted object. Under the content
+ * (z-index 0, the content's text is at 1, Home.module.css): it never covers a word or a
+ * link, and only its button catches the pointer.
+ */
+.layer {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}

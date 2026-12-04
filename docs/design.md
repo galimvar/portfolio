@@ -84,9 +84,11 @@ En aventure, seuls les chapitres **découverts** sont dans la page. Rien n'est v
 
 Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le contenu. Les décors n'existent qu'en **mode aventure** : l'accès direct reste épuré.
 
+**Un décor est immersif** (décision du 4 décembre 2026, #92) : on doit se sentir dans le lieu, pas devant un fond. Chaque décor est un **tableau peint** (généré avec ChatGPT dans le style de Galimvar, puis retouché), animé par des **couches de lumière** en CSS. Le texte reste lisible grâce à un voile, et non à un décor discret.
+
 | Chapitre                     | Lieu                    | Ambiance                                                                            | Interaction                                                             |
 | ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1 · La rencontre             | L'auberge               | Une bougie de cire, lumière chaude                                                  | La flamme vacille quand la souris s'approche                            |
+| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                | La bougie de la table vacille quand la souris s'approche                |
 | 2 · Les origines             | Le village natal        | Ciel bleu, nuages, oiseaux qui passent, branches qui dépassent des bords de l'écran | Les branches bougent avec le vent et la souris, et perdent des feuilles |
 | 3 · Les pouvoirs             | La tour du mage         | Motifs runiques magiques                                                            | —                                                                       |
 | 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                         | —                                                                       |
@@ -98,9 +100,20 @@ Règles :
 - **Le décor change pendant le voyage** sur la carte, entre deux chapitres. En attendant que le voyage existe (v0.5), il change avec la section en cours de lecture, par un fondu.
 - **Sur mobile, le toucher remplace la souris** : la flamme vacille là où l'on touche, une étoile filante part du doigt.
 - **Performance** : CSS en priorité, en animant uniquement `transform` et `opacity`. Chaque décor n'est téléchargé que lorsqu'il est affiché.
-- **Lisibilité** : un décor reste discret, et le texte devant doit rester facile à lire.
+- **Lisibilité** : le tableau est composé avec une zone calme là où vit le texte (à gauche sur ordinateur), et un voile d'encre la renforce. Contraste AA (4,5:1) mesuré sur le décor, texte masqué, pour chaque texte de la section, sur ordinateur, grand écran et téléphone.
+- **Un tableau couvre l'écran** comme `background-size: cover`, dans une boîte aux proportions de l'image (`painting.module.css`, unités de conteneur `cqw`/`cqh`). Tout ce qui s'y pose (lueurs, objets secrets) est placé en % du tableau et reste sur son point peint, quel que soit l'écran. Sur téléphone, le cadrage montre le milieu droit du tableau (`--focus-x: 0.62`).
 - **`prefers-reduced-motion`** : les décors restent immobiles, et les interactions sont désactivées.
 - Tant qu'un décor n'est pas construit, la nuit étoilée le remplace.
+
+### L'auberge
+
+Tableau `public/ambiances/inn/tavern.webp` (1672 × 941, 127 Ko), piste « barde + fenêtre » choisie parmi quatre (#92).
+
+- **Ce qui vit** : les sept flammes peintes (lanterne, étagère, rebord de la fenêtre, table) vacillent chacune à son rythme ; une lueur chaude respire sur les murs ; la lune luit, les étoiles et les fenêtres du village scintillent ; de la poussière dorée monte dans la lumière. La bougie de la table vacille plus fort quand la souris approche.
+- **Le luth est dans le tableau** : découpé dans le tableau d'origine avec son ombre (`lute.webp`), posé sur un tableau d'où il a été retiré. Gagné, il quitte vraiment l'auberge. La chaise reste devant lui.
+- **Voile** : un dégradé d'encre de gauche à droite sur ordinateur (92 % → transparent à 72 % de la largeur), sur toute la largeur sur téléphone. Mesuré : au moins 4,6:1 pour le texte le plus fragile, au pire pixel.
+- **En-tête** : en aventure, un voile d'encre à 60 % flouté (`backdrop-filter`), opaque à 92 % là où le flou n'existe pas : le tableau passe dessous.
+- Mouvement réduit : un tableau immobile, ses lumières allumées mais fixes, sans poussière.
 
 ## Écran d'ouverture
 
@@ -228,11 +241,11 @@ Le carrousel des maquettes fil de fer est abandonné : avec une sélection de pr
 
 Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 
-| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                              | Mini-jeu (issue)                |
-| ------------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------- | ------------------------------- |
-| Un luth                                    | la guitare                               | l'auberge (chapitre 1)                                                | la mélodie oubliée (#58)        |
-| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                              | la devinette du cueilleur (#59) |
-| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), au coin de la carte « Base de données » | la rune du casse-tête (#60)     |
+| Objet                                      | Ce qu'il dit de Rémy                     | Cachette                                                                | Mini-jeu (issue)                |
+| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| Un luth                                    | la guitare                               | l'auberge (chapitre 1), contre le mur du coin du barde, dans le tableau | la mélodie oubliée (#58)        |
+| Un champignon (un cèpe)                    | l'amour de la nature et de la cueillette | la carte, au pied des sapins de la forêt                                | la devinette du cueilleur (#59) |
+| Un cube-casse-tête ancien (bois et laiton) | le casse-tête pour s'occuper les mains   | la tour du mage (chapitre 3), au coin de la carte « Base de données »   | la rune du casse-tête (#60)     |
 
 - **Caché sans crier** : petit, un peu dans l'ombre, trahi par un scintillement de temps en temps (immobile avec le mouvement réduit). Un vrai bouton, avec un nom.
 - **Un objet se mérite** : le clic ouvre son mini-jeu (court, essais illimités, indices de Galimvar après 2 puis 4 échecs, abandon possible). Gagné, l'objet quitte le décor, Galimvar le commente, le compteur « Objets trouvés · n / 3 » avance à côté de son portrait.
@@ -240,6 +253,7 @@ Trois objets cachés dans le mode aventure (maquettes K1 à K4, L1 à L3).
 - **Le luth, la mélodie oubliée** (maquette L1) : trois mélodies fixes de 3, 4 puis 5 notes sur quatre cordes (Mi, La, Ré, Sol, la plus grave à gauche et la plus épaisse). Chaque note est vérifiée dès qu'elle est jouée, comme au jeu « Simon » : à la première fausse note, Galimvar rejoue la même mélodie. Son synthétisé (Web Audio, sans fichier), coupé par défaut. Gagné, Galimvar parle et le visiteur emporte le luth.
 - **Le champignon, la devinette du cueilleur** (maquette L2) : une énigme en vers et quatre champignons illustrés, en boutons radio natifs (flèches pour choisir, Entrée ou « Cueillir » pour valider). Un champignon raté reste au choix, marqué « déjà essayé » : chaque essai compte, pour que les indices à 2 puis 4 échecs gardent leur sens. Galimvar commente chaque champignon raté par une réplique qui lui est propre.
 - **Le cube, la rune du casse-tête** (maquette L3) : neuf pièces en 3 × 3 (sept à tourner, deux pierres fixes) qui reforment la rune **Raidho ᚱ**, la rune du voyage et le R de Rémy. Une pièce est jugée sur son dessin, pas sur son angle (un trait droit est juste dans deux positions). Le mélange laisse toujours au moins 4 pièces à tourner. Les indices arrivent au nombre de coups, après 20 puis 40. Les pièces disent « bien placée » ou « à tourner » aux lecteurs d'écran. Gagné, le cercle magique de Raidho (illustration de Rémy, `public/secrets/cercle-raidho.webp`) apparaît.
+- **Dans un décor peint** (le luth, #92) : c'est le décor qui dessine l'objet, sous sa lumière et son ombre ; le bouton est une zone invisible posée dessus, trahie par le scintillement. Il ne vit pas dans le décor, caché aux lecteurs d'écran, mais dans la page, après le contenu du chapitre. Il passe sous le texte et les liens, qui gardent toujours la main. On ne peut le trouver que pendant que son décor est à l'écran.
 - Les objets trouvés sont mémorisés ; « Recommencer l'aventure » les remet en place.
 - **Illustrations** : générées avec ChatGPT dans le style de Galimvar, détourées, dans `public/secrets/` (avec les quatre champignons du mini-jeu).
 

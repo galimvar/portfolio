@@ -4,8 +4,10 @@ import SkillsChapter from '../components/SkillsChapter'
 import ContactChapter from '../components/ContactChapter'
 import FaqChapter from '../components/FaqChapter'
 import ProjectList from '../components/ProjectList'
-import SecretObject from '../components/SecretObject'
+import PaintedHidingPlace from '../components/PaintedHidingPlace'
 import { useOutletContext } from 'react-router-dom'
+import { INN_PAINTING } from '../ambiances/innPainting'
+import { getAmbianceName } from '../ambiances/registry'
 import { SECTION_IDS, SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
 import styles from './Home.module.css'
@@ -22,7 +24,15 @@ const CHAPTERS = {
 export default function Home() {
 	const { isAdventure } = useMode()
 	// The chapters discovered so far (Layout). All of them in direct access, or without Layout
-	const discovered = useOutletContext()?.discovered ?? SECTION_IDS
+	const outlet = useOutletContext()
+	const discovered = outlet?.discovered ?? SECTION_IDS
+	// The chapter being read (Layout), whose decor is on screen in the adventure
+	const activeSectionId = outlet?.activeSectionId ?? null
+
+	// The lute's button only makes sense while the inn's painting is the decor on screen:
+	// the decor follows the chapter being read (AmbianceStage, getAmbianceName).
+	// Tests: src/components/SecretObjects.test.jsx, "the lute, in the inn's painting"
+	const isLuteFindable = getAmbianceName(activeSectionId) === 'inn'
 	const [welcome, ...otherSections] = SECTIONS
 	// The road goes on beyond the last chapter discovered, until the last one is
 	const lastDiscovered = discovered.at(-1)
@@ -45,8 +55,14 @@ export default function Home() {
 					expériences pour les autres. Aujourd'hui, je les code.
 				</p>
 				<NextChapter next={otherSections[0]} />
-				{/* A secret object hides in the inn's decor (docs/design.md, "Objets secrets") */}
-				<SecretObject id="luth" />
+				{/* The lute hides in the inn's painting (docs/design.md, "Objets secrets") */}
+				{isLuteFindable && (
+					<PaintedHidingPlace
+						size={INN_PAINTING.size}
+						objectId="luth"
+						area={INN_PAINTING.lute.hotspot}
+					/>
+				)}
 			</section>
 
 			{otherSections.map((section, index) => (
