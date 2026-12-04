@@ -54,7 +54,7 @@ Issues et milestones GitHub. Chaque PR référence son issue (`Closes #n`, ou `R
 | v0.4    | Page Projet                                                                                                                                            |
 | v0.5    | Aventure : carte et voyage entre les chapitres, Galimvar (menu, visite guidée `useTour`), objets secrets, dernière section active en bas de page (#11) |
 | v0.6    | Contenus : Profil, Compétences, FAQ, Contact (Netlify Forms)                                                                                           |
-| v0.7    | L'aventure se découvre : choix du mode à l'arrivée (#18), chapitres à découvrir en aventure (#80)                                                      |
+| v0.7    | L'aventure se découvre : choix du mode à l'arrivée (#18), chapitres à découvrir en aventure (#80), favicon (#84)                                       |
 | v0.8    | Les ambiances : un décor animé par chapitre (#12, #14 à #17), puis les cachettes des objets secrets (#77)                                              |
 | v0.9    | Qualité : performance (aventure chargée à la demande), accessibilité, référencement et partage, navigateurs, Lighthouse ≥ 90                           |
 | v1.0    | Mise en ligne : relecture finale des contenus, README avec capture, annonce                                                                            |
