@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { getDiscoveredChapters } from '../adventure/discoveredChapters'
 import { SecretsProvider } from '../adventure/SecretsContext'
 import { useSecretObjects } from '../adventure/useSecretObjects'
 import { useTour } from '../adventure/useTour'
@@ -35,6 +36,16 @@ export default function Layout() {
 	const activeSectionId = useActiveSection(SECTION_IDS)
 	// Remembered in both modes: a visitor who switches to the adventure keeps their progress
 	const [visitedChapters, resetVisitedChapters] = useVisitedChapters(activeSectionId)
+	// In the adventure, the page holds the chapters discovered so far (docs/design.md,
+	// "Chapitres à découvrir"): those read, and the one the visitor is heading to
+	const discovered = getDiscoveredChapters({
+		isAdventure,
+		visited: visitedChapters,
+		destinationId:
+			location.pathname === '/' && location.hash
+				? decodeURIComponent(location.hash.slice(1))
+				: null,
+	})
 	const navigate = useNavigate()
 	const tour = useTour(isAdventure)
 	const secrets = useSecretObjects()
@@ -69,9 +80,9 @@ export default function Layout() {
 					<a href="#contenu" className={styles.skipLink}>
 						Aller au contenu
 					</a>
-					<Header activeSectionId={activeSectionId} />
+					<Header activeSectionId={activeSectionId} discovered={discovered} />
 					<main id="contenu" ref={mainRef} tabIndex={-1} className={styles.main}>
-						<Outlet />
+						<Outlet context={{ discovered }} />
 					</main>
 					{isOpeningShown && (
 						<OpeningScreen

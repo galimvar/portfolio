@@ -22,14 +22,14 @@ import { useActiveSection } from './useActiveSection'
 const IDS = ['profil', 'projets', 'contact']
 
 /** Minimal page: the observed sections, plus a paragraph showing the active id. */
-function TestPage({ ids = IDS }) {
+function TestPage({ ids = IDS, hiddenIds = [] }) {
 	const activeId = useActiveSection(ids)
 	return (
 		<>
 			<p data-testid="active">{activeId ?? 'none'}</p>
 			{/* Only the sections of IDS exist in the page, whatever `ids` contains */}
 			{IDS.map((id) => (
-				<section key={id} id={id} />
+				<section key={id} id={id} hidden={hiddenIds.includes(id)} />
 			))}
 		</>
 	)
@@ -108,6 +108,16 @@ describe('useActiveSection', () => {
 			scrollPage({ scrollTop: 2200, viewportHeight: 800, pageHeight: 3000 })
 
 			expect(activeText()).toBe('contact')
+		})
+
+		it('activates the last section shown, when the next ones are hidden (#80)', () => {
+			// In the adventure, the chapters not discovered yet are in the page, hidden
+			render(<TestPage hiddenIds={['contact']} />)
+			triggerIntersection([{ id: 'profil', isIntersecting: true }])
+
+			scrollPage({ scrollTop: 2200, viewportHeight: 800, pageHeight: 3000 })
+
+			expect(activeText()).toBe('projets')
 		})
 
 		it('keeps the observed section while the bottom is not reached', () => {

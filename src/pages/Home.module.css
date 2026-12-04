@@ -43,6 +43,66 @@
 	scroll-margin-top: var(--header-offset);
 }
 
+/* The display above would win over the browser's [hidden]: hidden means hidden */
+.section[hidden] {
+	display: none;
+}
+
+/* In the adventure, a chapter just discovered settles in: it fades in, rising a little.
+   A section going from hidden to shown starts its animation again */
+:global([data-mode='aventure']) .section {
+	animation: discover 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes discover {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+/* Below the last chapter discovered: a road of gold dots, fading away */
+.road {
+	position: relative;
+	height: 11rem;
+	margin-top: calc(-1 * var(--space-12));
+}
+
+.roadPath {
+	position: absolute;
+	left: var(--space-6);
+	top: 0;
+	width: min(60%, 24rem);
+	height: 100%;
+	overflow: visible;
+	color: var(--color-gold);
+}
+
+.roadPath path {
+	fill: none;
+	stroke-width: 2;
+	stroke-dasharray: 2 9;
+	stroke-linecap: round;
+	opacity: 0.7;
+}
+
+.roadText {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 1.2rem;
+	margin: 0;
+	text-align: center;
+	font-style: italic;
+	color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:global([data-mode='aventure']) .section {
+		animation: none;
+	}
+}
+
 .sectionTitle {
 	font-size: var(--text-xl);
 }

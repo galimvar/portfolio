@@ -8,8 +8,9 @@ import { renderApp } from '../test/renderApp'
 const opening = () => screen.queryByRole('dialog', { name: 'Comment voulez-vous visiter ?' })
 const intro = () => screen.queryByRole('dialog', { name: 'Galimvar' })
 const findIntro = () => screen.findByRole('dialog', { name: 'Galimvar' })
+// The profile's title, read even when the chapter is not discovered yet (hidden in the adventure)
 const profileTitle = () =>
-	within(document.getElementById('profil')).getByRole('heading', { level: 2 })
+	within(document.getElementById('profil')).getByRole('heading', { level: 2, hidden: true })
 
 describe('OpeningScreen', () => {
 	beforeEach(() => {

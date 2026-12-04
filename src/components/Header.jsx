@@ -7,9 +7,13 @@ import ModeSwitch from './ModeSwitch'
 import styles from './Header.module.css'
 
 const NAV_ID = 'main-navigation'
+const UNEXPLORED_ID = 'nav-unexplored'
 
-/** @param {{ activeSectionId: string | null }} props - section being read (from Layout) */
-export default function Header({ activeSectionId }) {
+/**
+ * @param {{ activeSectionId: string | null, discovered: string[] }} props - from Layout:
+ *   the section being read, and the chapters discovered so far (all of them in direct access)
+ */
+export default function Header({ activeSectionId, discovered }) {
 	const { isAdventure } = useMode()
 	const menu = useDisclosure()
 	const { travelTo } = useVoyage()
@@ -58,27 +62,38 @@ export default function Header({ activeSectionId }) {
 				data-tour="chapters"
 			>
 				<ul className={styles.links}>
-					{SECTIONS.map((section) => (
-						<li key={section.id}>
-							{/* Absolute path so the links also work from /projets/:slug */}
-							<Link
-								to={`/#${section.id}`}
-								className={styles.link}
-								// Tells screen readers which section is being read
-								aria-current={
-									activeSectionId === section.id ? 'location' : undefined
-								}
-								onClick={() => {
-									menu.close()
-									// In adventure mode, a first trip to this chapter plays the voyage
-									travelTo(section.id)
-								}}
-							>
-								{isAdventure ? section.scene : section.label}
-							</Link>
-						</li>
-					))}
+					{SECTIONS.map((section) => {
+						// Still in the table of contents: a click discovers it, with the voyage
+						const isUnexplored = isAdventure && !discovered.includes(section.id)
+						return (
+							<li key={section.id}>
+								{/* Absolute path so the links also work from /projets/:slug */}
+								<Link
+									to={`/#${section.id}`}
+									className={styles.link}
+									data-unexplored={isUnexplored}
+									// Its name stays the chapter's; screen readers add "inexploré"
+									aria-describedby={isUnexplored ? UNEXPLORED_ID : undefined}
+									// Tells screen readers which section is being read
+									aria-current={
+										activeSectionId === section.id ? 'location' : undefined
+									}
+									onClick={() => {
+										menu.close()
+										// In adventure mode, a first trip to this chapter plays the voyage
+										travelTo(section.id)
+									}}
+								>
+									{isAdventure ? section.scene : section.label}
+								</Link>
+							</li>
+						)
+					})}
 				</ul>
+				{/* The description of every chapter not discovered yet */}
+				<span id={UNEXPLORED_ID} className="visually-hidden">
+					inexploré
+				</span>
 			</nav>
 
 			<div className={styles.switch} data-tour="mode-switch">

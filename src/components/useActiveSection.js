@@ -34,9 +34,10 @@ export function useActiveSection(sectionIds) {
 		})
 
 		// The last section may be too short to ever reach the band (issue #11):
-		// at the very bottom of the page, it becomes the active one
-		const lastSection = elements.at(-1)
+		// at the very bottom of the page, it becomes the active one. The last one shown:
+		// in the adventure, the chapters not discovered yet are hidden (#80)
 		const handleScroll = () => {
+			const lastSection = elements.filter((element) => !element.hidden).at(-1)
 			const atBottom = isAtPageBottom(
 				window.scrollY,
 				window.innerHeight,

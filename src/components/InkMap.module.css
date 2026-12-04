@@ -153,6 +153,62 @@
 	}
 }
 
+/* The fog over the places not discovered yet (src/adventure/mapFog.js): puffs, gathered in
+   one region per place. Never in the way of a click: the places stay links */
+.fog {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+/* Each region drifts slowly, as a whole */
+.region {
+	position: absolute;
+	inset: 0;
+	animation: drift 11s ease-in-out infinite alternate;
+}
+
+.region:nth-child(even) {
+	animation-duration: 14s;
+	animation-direction: alternate-reverse;
+}
+
+/* The voyage's destination: its fog clears when the quill arrives */
+.region[data-clearing='true'] {
+	animation: clear 1.2s ease-out forwards;
+	animation-delay: calc(var(--road-count) * var(--road-duration) + 0.2s);
+}
+
+.puff {
+	position: absolute;
+	aspect-ratio: 1.5;
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		rgb(232 228 224 / 96%) 35%,
+		rgb(232 228 224 / 70%) 62%,
+		rgb(232 228 224 / 0%)
+	);
+	transform: translate(-50%, -50%);
+}
+
+@keyframes drift {
+	from {
+		transform: translate(-0.6%, 0.3%) scale(1);
+	}
+
+	to {
+		transform: translate(0.8%, -0.4%) scale(1.03);
+	}
+}
+
+@keyframes clear {
+	to {
+		opacity: 0;
+		transform: scale(1.4);
+	}
+}
+
 /* Reduced motion: every road is already drawn, the glow stays still */
 @media (prefers-reduced-motion: reduce) {
 	.ink,
@@ -163,7 +219,13 @@
 
 	.light[data-state='current'],
 	.light[data-state='arrival'],
-	.light[data-state='arrival']::after {
+	.light[data-state='arrival']::after,
+	.region {
 		animation: none;
+	}
+
+	/* No voyage with reduced motion, but just in case: the destination is simply clear */
+	.region[data-clearing='true'] {
+		display: none;
 	}
 }

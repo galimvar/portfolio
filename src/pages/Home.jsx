@@ -5,7 +5,8 @@ import ContactChapter from '../components/ContactChapter'
 import FaqChapter from '../components/FaqChapter'
 import ProjectList from '../components/ProjectList'
 import SecretObject from '../components/SecretObject'
-import { SECTIONS } from '../content/sections'
+import { useOutletContext } from 'react-router-dom'
+import { SECTION_IDS, SECTIONS } from '../content/sections'
 import { useMode } from '../mode/ModeContext'
 import styles from './Home.module.css'
 
@@ -20,7 +21,12 @@ const CHAPTERS = {
 
 export default function Home() {
 	const { isAdventure } = useMode()
+	// The chapters discovered so far (Layout). All of them in direct access, or without Layout
+	const discovered = useOutletContext()?.discovered ?? SECTION_IDS
 	const [welcome, ...otherSections] = SECTIONS
+	// The road goes on beyond the last chapter discovered, until the last one is
+	const lastDiscovered = discovered.at(-1)
+	const isRoadOpen = isAdventure && lastDiscovered !== SECTION_IDS.at(-1)
 
 	return (
 		<>
@@ -49,6 +55,8 @@ export default function Home() {
 					id={section.id}
 					aria-labelledby={`${section.id}-title`}
 					className={styles.section}
+					// Not discovered yet: neither seen nor read, until the visitor goes there
+					hidden={!discovered.includes(section.id)}
 				>
 					{isAdventure && (
 						<p className={styles.eyebrow}>
@@ -63,6 +71,33 @@ export default function Home() {
 					{otherSections[index + 1] && <NextChapter next={otherSections[index + 1]} />}
 				</section>
 			))}
+
+			{isRoadOpen && <MistyRoad />}
 		</>
+	)
+}
+
+/**
+ * Below the last chapter discovered, in the adventure: a road of gold dots that fades away
+ * into the unknown. Nothing to click: the way on is the "Chapitre suivant" just above.
+ */
+function MistyRoad() {
+	return (
+		<div className={styles.road}>
+			<svg aria-hidden="true" className={styles.roadPath} viewBox="0 0 300 160">
+				{/* The dots fade out along the way: the road gets lost, with no mist drawn */}
+				<defs>
+					<linearGradient id="road-fade" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0" stopColor="currentColor" />
+						<stop offset="1" stopColor="currentColor" stopOpacity="0" />
+					</linearGradient>
+				</defs>
+				<path
+					d="M10 0 C 30 50, 120 40, 150 80 S 230 120, 260 160"
+					stroke="url(#road-fade)"
+				/>
+			</svg>
+			<p className={styles.roadText}>La route continue, au-delà de la brume…</p>
+		</div>
 	)
 }
