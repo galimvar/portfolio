@@ -10,6 +10,15 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 ### Ajouté
 
 - **Écran d'ouverture** : à la première visite, le choix entre l'accès direct et l'aventure, mémorisé et modifiable à tout moment. Tant qu'il n'est pas fait, la page s'affiche en accès direct ; un lien direct (vers un chapitre ou un projet) ouvre ce qu'il vise, sans écran.
+- **Première scène de l'aventure** : après le choix de l'aventure, Galimvar accueille le voyageur sur un parchemin marqué d'un cercle runique. Au signal, le cercle s'embrase et le parchemin brûle jusqu'aux bords pour dévoiler le premier chapitre. « Passer » et Échap sont toujours là ; avec le mouvement réduit, le parchemin s'efface sans feu.
+
+### Modifié
+
+- **Galimvar** se présente désormais comme mage de bataille. Juste après le feu de la première scène, il ne se présente pas une deuxième fois : il s'excuse d'avoir failli brûler les sourcils du voyageur, puis propose la visite.
+
+### Corrigé
+
+- **Galimvar choqué** : le blanc de ses yeux, retiré avec le fond de l'image, laissait voir le décor à travers.
 
 ## [0.6.0] - 2026-12-03
 

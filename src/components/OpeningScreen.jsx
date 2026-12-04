@@ -1,16 +1,52 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { OPENING } from '../content/opening'
 import { useMode } from '../mode/ModeContext'
 import { MODES } from '../mode/modes'
 import styles from './OpeningScreen.module.css'
 
+// The adventure's first scene, only downloaded by a visitor who may play it
+const loadIntro = () => import('./OpeningIntro')
+const OpeningIntro = lazy(loadIntro)
+
 /**
- * The opening screen (#18, docs/design.md "Écran d'ouverture"): a modal dialog in front
- * of the whole page in direct access. Each choice goes through chooseMode, and the
- * screen leaves the page as soon as the visitor has chosen (Layout decides when it shows).
- * Escape chooses the direct access: the quickest way to the content.
+ * The opening screen (#18, docs/design.md "Écran d'ouverture"), in two steps:
+ * 1. the choice, a modal dialog in front of the whole page in direct access. Each choice
+ *    goes through chooseMode. Escape chooses the direct access: the quickest way in.
+ * 2. after the adventure, its first scene (OpeningIntro): Galimvar, then the fire.
+ *
+ * Layout shows it once, on arrival, and removes it when it calls onDone.
+ *
+ * @param {{ onDone: (end?: { hasBurnt: boolean }) => void }} props
  */
-export default function OpeningScreen() {
+export default function OpeningScreen({ onDone }) {
+	const [step, setStep] = useState('choice')
+
+	useEffect(() => {
+		// Fetched while the visitor reads: the scene starts without waiting for the network
+		loadIntro()
+	}, [])
+
+	if (step === 'intro') {
+		return (
+			// While the scene loads, the parchment's color hides the page
+			<Suspense fallback={<div className={styles.loading} />}>
+				<OpeningIntro onDone={onDone} />
+			</Suspense>
+		)
+	}
+
+	return (
+		<OpeningChoice
+			onChoose={(mode) => {
+				if (mode === MODES.ADVENTURE) setStep('intro')
+				else onDone()
+			}}
+		/>
+	)
+}
+
+/** Step 1: how to visit. onChoose is called once the mode is chosen (and remembered) */
+function OpeningChoice({ onChoose }) {
 	const { chooseMode } = useMode()
 	const dialogRef = useRef(null)
 
@@ -19,10 +55,15 @@ export default function OpeningScreen() {
 		if (!dialog.open) dialog.showModal()
 	}, [])
 
+	function choose(mode) {
+		chooseMode(mode)
+		onChoose(mode)
+	}
+
 	function handleCancel(event) {
 		// Escape would close the dialog without a choice: it chooses the direct access instead
 		event.preventDefault()
-		chooseMode(MODES.DIRECT)
+		choose(MODES.DIRECT)
 	}
 
 	return (
@@ -47,7 +88,7 @@ export default function OpeningScreen() {
 							// Named by its action, described by its text
 							aria-labelledby={`opening-${choice.mode}-action`}
 							aria-describedby={`opening-${choice.mode}-text`}
-							onClick={() => chooseMode(choice.mode)}
+							onClick={() => choose(choice.mode)}
 						>
 							<span className={styles.icon} aria-hidden="true">
 								{isAdventure ? (

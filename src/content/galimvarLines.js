@@ -13,6 +13,23 @@ export const TOUR_OFFER = {
 }
 
 /**
+ * The offer right after the fire of the opening scene (src/components/OpeningIntro.jsx):
+ * Galimvar has already introduced himself. Two bubbles, to read each one and see his face
+ * change: `reply` is the button that leads to the next one
+ */
+export const TOUR_OFFER_AFTER_FIRE = [
+	{
+		text: 'WOW ! Désolé, j’ai failli te brûler les sourcils !',
+		expression: 'choque',
+		reply: 'Plus de peur que de mal',
+	},
+	{
+		text: 'Bon… attaquons les choses sérieuses : je te fais visiter ?',
+		expression: 'parle',
+	},
+]
+
+/**
  * The guided tour of the interface. `target` names the element shown in the spotlight
  * (its data-tour attribute), or null for a step without one.
  */

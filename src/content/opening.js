@@ -15,9 +15,21 @@ export const OPENING = {
 		{
 			mode: 'aventure',
 			title: 'L’aventure',
-			text: 'Suivez Galimvar, le mage arpenteur, de chapitre en chapitre. Trois objets secrets vous attendent.',
+			text: 'Suivez Galimvar, le mage de bataille, de chapitre en chapitre. Trois objets secrets vous attendent.',
 			action: 'Commencer l’aventure',
 		},
 	],
 	note: 'Vous pourrez changer à tout moment, avec l’interrupteur en haut de la page.',
+}
+
+/**
+ * The adventure's first scene (docs/design.md "Écran d'ouverture", "L'animation"): Galimvar
+ * welcomes the visitor on a parchment, then the rune circle sets it on fire. "tu", since
+ * the visitor has just entered the role-playing game.
+ */
+export const OPENING_INTRO = {
+	speaker: 'Galimvar',
+	line: 'Bienvenue, voyageur. Je suis Galimvar, grand mage de bataille en Pangée. Je vais te guider à travers l’histoire de Rémy, six chapitres de l’auberge à la porte du village. Prêt ?',
+	ignite: 'Que l’aventure commence !',
+	skip: 'Passer',
 }

@@ -33,7 +33,7 @@ npm run build         # build de production
 
 ## Conventions techniques
 
-- **Architecture** : `src/content/` (données statiques : sections), `src/mode/` (mode de visite), `src/ambiances/` (un décor par chapitre, déclaré dans `registry.js` et chargé à la demande), `src/hooks/` (hooks réutilisables), `src/components/`, `src/pages/`, `src/test/` (setup et outils de test).
+- **Architecture** : `src/content/` (données statiques : sections), `src/mode/` (mode de visite), `src/opening/` (première scène de l'aventure : géométrie du feu, séquence), `src/ambiances/` (un décor par chapitre, déclaré dans `registry.js` et chargé à la demande), `src/hooks/` (hooks réutilisables), `src/components/`, `src/pages/`, `src/test/` (setup et outils de test).
 - **Deux modes, un seul contenu** : tout ce qui relève de la mise en scène (décors, Galimvar, écran d'ouverture) n'existe qu'en mode aventure. Jamais de contenu réservé à un seul mode.
 - **Animations** : uniquement `transform` et `opacity` (plus `stroke-dashoffset` pour les tracés SVG, comme les chemins de la carte), toujours un repli `prefers-reduced-motion`. Pas de fonctionnalité CSS ou JS qui ne soit pas Baseline sans `@supports` ou repli (vérifier sur MDN ou caniuse).
 - **Suivi du pointeur** : passer par `usePointer` (une lecture par image) et écrire des variables CSS plutôt que de l'état React.

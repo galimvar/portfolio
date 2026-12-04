@@ -98,12 +98,18 @@ Règles :
 - **Jamais sur un lien direct** (`/#contact`, `/projets/:slug`) : il ouvre ce qu'il vise, en accès direct. Jamais non plus pour un visiteur qui a déjà choisi.
 - Le choix est **mémorisé**, et rien ne l'est tant qu'il n'est pas fait. L'interrupteur de l'en-tête et « Passer en accès direct » de Galimvar comptent aussi comme un choix.
 
-**L'animation**, après le choix de l'aventure : un **cercle runique** apparaît, tourne, puis disparaît. Un **parchemin brûle** ensuite pour révéler le premier chapitre.
+**La première scène de l'aventure** (#18, prototype validé par Rémy le 4 décembre 2026, textes dans `src/content/opening.js`) :
 
-- Court (2 à 3 secondes) et passable d'un clic ou d'une touche.
-- Joué **à la première visite seulement**, et **en mode aventure seulement**.
-- Supprimé avec `prefers-reduced-motion`.
-- Il ne doit jamais retarder l'accès au contenu.
+- Juste après le choix de l'aventure, un **parchemin couvre tout l'écran**, un **cercle runique** tracé à l'encre en son centre. Images : `public/opening/parchment.webp` et `public/opening/seal.webp`, générées par Rémy avec ChatGPT, le sceau détouré (le blanc devient transparent).
+- **Galimvar parle**, au tutoiement : on vient d'entrer dans le jeu de rôle. « Bienvenue, voyageur. Je suis Galimvar, grand mage de bataille en Pangée… Prêt ? » Pendant ce temps, l'or des runes respire doucement. Sur téléphone, sa bulle seule.
+- **« Que l'aventure commence ! »** : Galimvar passe en incantation, le cercle s'embrase en or, puis **le parchemin brûle depuis le cercle jusqu'aux bords** et dévoile le premier chapitre. Des flammes dressées vers le haut longent le bord, des papiers incandescents s'en détachent, avec des braises, de la fumée et un halo de chaleur. Environ 2,8 secondes du clic au chapitre.
+- **« Passer » et Échap** terminent la scène à tout moment. À la fin, le focus va au contenu (`<main>`).
+- **Mouvement réduit** : Galimvar parle quand même, puis le parchemin s'efface en fondu, sans feu.
+- **Une seule fois** : au premier choix de l'aventure sur l'écran d'ouverture. L'interrupteur de l'en-tête ne la rejoue pas.
+- **Une chose à la fois** : le portrait de Galimvar, la visite guidée et les répliques des chapitres attendent la fin de la scène.
+- **Après le feu, Galimvar s'excuse** au lieu de se présenter une deuxième fois, en deux bulles lues à son rythme : choqué, « WOW ! Désolé, j'ai failli te brûler les sourcils ! » (bouton « Plus de peur que de mal »), puis il reprend la parole : « Bon… attaquons les choses sérieuses : je te fais visiter ? ». Si le visiteur a passé la scène avant le feu, ou en mouvement réduit, la proposition habituelle revient.
+- **Seulement `transform` et `opacity`** : le parchemin est un immense anneau dont le trou, au bord déchiré, est sous le cercle. Le feu agrandit l'anneau (`scale`), si bien que le trou s'élargit jusqu'à dépasser les coins de l'écran. Le sceau existe en trois exemplaires aux filtres fixes (encre, or qui respire, or embrasé) dont seule l'opacité change. La géométrie est dans `src/opening/fireGeometry.js`.
+- **Chargée à la demande** : un visiteur en accès direct ne télécharge ni le code de la scène ni ses images. Le code est préchargé pendant que l'écran de choix s'affiche.
 
 ## Galimvar, point d'entrée de l'aventure
 
@@ -245,7 +251,7 @@ Le vert sous-bois de la piste C est abandonné. La nature reviendra par les obje
 
 ## Avatar
 
-**Galimvar Moeris, mage arpenteur** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
+**Galimvar Moeris, mage de bataille** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.
 
 - **Style** : cartoon aux traits nets, peu détaillé, humoristique. Tenue de mage (manteau bleu nuit à col haut, liserés dorés, broche turquoise), **sans armure de métal** : son armure est un sort, rendue en code par le halo turquoise.
 - **Arme et magie** : une rapière enchantée et la foudre, en **turquoise** (la couleur arcane de la palette).
