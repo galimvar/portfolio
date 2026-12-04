@@ -7,6 +7,8 @@ import { renderApp } from '../test/renderApp'
 describe('ChapterArrival', () => {
 	beforeEach(() => {
 		localStorage.clear()
+		// A visitor who chose the adventure: without a choice, the page is in direct access
+		localStorage.setItem('mode', 'aventure')
 		// The visitor already met the inn, and the tour is behind them
 		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil']))
 		localStorage.setItem('visite-guidee', 'done')

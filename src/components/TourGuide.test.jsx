@@ -5,7 +5,11 @@ import { renderApp } from '../test/renderApp'
 
 // Red until the TODO(human) of tourReducer is written
 describe('TourGuide', () => {
-	beforeEach(() => localStorage.clear())
+	beforeEach(() => {
+		localStorage.clear()
+		// A visitor who chose the adventure: without a choice, the page is in direct access
+		localStorage.setItem('mode', 'aventure')
+	})
 
 	it('offers the tour at the first visit in adventure mode', () => {
 		renderApp('/')

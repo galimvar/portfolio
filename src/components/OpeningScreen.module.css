@@ -1,0 +1,206 @@
+/* The opening screen (maquette validated on 2026-12-04, docs/design.md "Écran d'ouverture") */
+.opening {
+	width: min(100% - 2 * var(--gutter), 52rem);
+	max-width: none;
+	max-height: calc(100dvh - 2 * var(--space-6));
+	margin: auto;
+	/* overflow clips at the padding edge: the side padding leaves room for the focus ring
+	   (3px wide, 3px away from the card) of the card focused on opening */
+	padding: var(--space-6) var(--space-3);
+	overflow-y: auto;
+	border: 0;
+	background: transparent;
+	color: var(--color-parchment);
+	text-align: center;
+}
+
+.opening[open] {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-6);
+}
+
+/* The page in direct access stays behind, darkened (and blurred where supported) */
+.opening::backdrop {
+	background: rgb(23 20 31 / 82%);
+}
+
+@supports (backdrop-filter: blur(6px)) {
+	.opening::backdrop {
+		backdrop-filter: blur(6px);
+	}
+}
+
+.eyebrow {
+	margin: 0;
+	font: 700 var(--text-sm) var(--font-display);
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.title {
+	font-size: var(--text-xl);
+	line-height: 1.15;
+}
+
+.choices {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-6);
+	width: 100%;
+}
+
+.direct,
+.adventure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-8) var(--space-6);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	transition: transform 0.2s;
+}
+
+.direct:hover,
+.adventure:hover {
+	transform: translateY(-3px);
+}
+
+.direct:focus-visible,
+.adventure:focus-visible {
+	outline: 3px solid var(--color-gold);
+	outline-offset: 3px;
+}
+
+.adventure {
+	border-color: rgb(224 176 74 / 60%);
+	background:
+		linear-gradient(180deg, rgb(224 176 74 / 9%), transparent 70%), var(--color-surface);
+}
+
+.icon {
+	display: grid;
+	place-items: center;
+	width: 88px;
+	height: 88px;
+	border-radius: 50%;
+	font-size: 2.4rem;
+}
+
+.direct .icon {
+	border: 1px solid rgb(92 200 181 / 55%);
+	color: var(--color-arcane);
+}
+
+/* Galimvar's portrait, with the halo of his mage armour */
+.adventure .icon {
+	overflow: hidden;
+	border: 2px solid var(--color-gold);
+	box-shadow:
+		0 0 0 4px rgb(92 200 181 / 35%),
+		0 0 24px rgb(92 200 181 / 35%);
+}
+
+.adventure .icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.choiceTitle {
+	font: 700 var(--text-lg) var(--font-display);
+}
+
+.text {
+	color: var(--color-text-muted);
+}
+
+.action {
+	margin-top: var(--space-2);
+	padding: var(--space-2) var(--space-6);
+	border-radius: var(--radius-pill);
+	font-weight: 700;
+}
+
+.direct .action {
+	border: 1px solid var(--color-arcane);
+	color: var(--color-arcane);
+}
+
+.adventure .action {
+	background: var(--color-gold);
+	color: var(--color-ink);
+}
+
+.note {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+/* Phone: the two choices one above the other, compact enough to fit without scrolling */
+@media (max-width: 40rem) {
+	.opening[open] {
+		gap: var(--space-4);
+	}
+
+	.title {
+		font-size: 1.8rem;
+	}
+
+	.choices {
+		grid-template-columns: 1fr;
+		gap: var(--space-4);
+	}
+
+	.direct,
+	.adventure {
+		display: grid;
+		grid-template-columns: 56px 1fr;
+		column-gap: var(--space-4);
+		row-gap: var(--space-1);
+		align-items: center;
+		padding: var(--space-4);
+		text-align: left;
+	}
+
+	.icon {
+		grid-row: 1;
+		width: 56px;
+		height: 56px;
+		font-size: 1.6rem;
+	}
+
+	.choiceTitle {
+		font-size: 1.2rem;
+	}
+
+	.text,
+	.action {
+		grid-column: 1 / -1;
+		font-size: 1rem;
+	}
+
+	.action {
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.direct,
+	.adventure {
+		transition: none;
+	}
+
+	.direct:hover,
+	.adventure:hover {
+		transform: none;
+	}
+}

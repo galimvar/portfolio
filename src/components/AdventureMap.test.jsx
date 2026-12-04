@@ -11,6 +11,8 @@ async function openMap(user) {
 describe('AdventureMap', () => {
 	beforeEach(() => {
 		localStorage.clear()
+		// A visitor who chose the adventure: without a choice, the page is in direct access
+		localStorage.setItem('mode', 'aventure')
 		// The guided tour's offer would cover the page: these tests start after it
 		localStorage.setItem('visite-guidee', 'done')
 	})
