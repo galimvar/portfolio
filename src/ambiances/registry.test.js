@@ -12,12 +12,13 @@ describe('ambiance registry', () => {
 		expect(getAmbianceName('accueil')).toBe('inn')
 		expect(getAmbianceName('profil')).toBe('village')
 		expect(getAmbianceName('competences')).toBe('tower')
+		expect(getAmbianceName('projets')).toBe('guild')
 		expect(getAmbianceName('faq')).toBe('starryNight')
 	})
 
 	it('falls back when the ambiance is not built yet', () => {
-		// 'torches' is planned for the guild's board, but not built yet
-		expect(getAmbianceName('projets')).toBe(FALLBACK_AMBIANCE)
+		// 'sunrise' is planned for the village gate, but not built yet
+		expect(getAmbianceName('contact')).toBe(FALLBACK_AMBIANCE)
 	})
 
 	it('falls back when no chapter is active', () => {

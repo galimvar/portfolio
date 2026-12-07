@@ -255,13 +255,15 @@
 
 /*
  * The shade where the text lives: the page's column (--container-max), feathered on its
- * edges, like the village. Contrast measured on the painting (docs/design.md)
+ * edges, like the village: never narrower than the column and its feathers, so the text
+ * keeps the full shade on a smaller screen. Contrast measured on the painting
+ * (docs/design.md)
  */
 .veil {
 	position: absolute;
 	inset: 0 auto;
 	left: 50%;
-	width: min(100%, calc(var(--container-max) + 12rem));
+	width: calc(var(--container-max) + 12rem);
 	translate: -50% 0;
 	background: linear-gradient(
 		90deg,

@@ -95,13 +95,15 @@
 /*
  * The shade where the text lives: the page's column (--container-max), feathered on its
  * edges. On a wide screen, the village shines in the margins, around the text; on a smaller
- * one, it shows through the shade. Contrast measured on the painting (docs/design.md)
+ * one, it shows through the shade. Never narrower than the column and its feathers: the
+ * feathers go off the screen, and the text near its edge keeps the full shade. Contrast
+ * measured on the painting (docs/design.md)
  */
 .veil {
 	position: absolute;
 	inset: 0 auto;
 	left: 50%;
-	width: min(100%, calc(var(--container-max) + 12rem));
+	width: calc(var(--container-max) + 12rem);
 	translate: -50% 0;
 	background: linear-gradient(
 		90deg,

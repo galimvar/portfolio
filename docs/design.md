@@ -91,7 +91,7 @@ Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le 
 | 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                               | La bougie de la table vacille quand la souris s'approche                |
 | 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords             | Les branches bougent avec le vent et la souris, et perdent des feuilles |
 | 3 · Les pouvoirs             | La tour du mage         | Le cabinet du mage à l'heure bleue, grimoires mi-magiques mi-dev, un sceau de runes sur la fenêtre | Les runes du sceau s'allument au passage de la souris                   |
-| 4 · Les exploits             | Le panneau de la guilde | Torches murales dont les braises s'envolent                                                        | —                                                                       |
+| 4 · Les exploits             | Le panneau de la guilde | Le mur des quêtes la nuit, entre deux torches, avec un tableau Kanban et un bug bounty             | Les torches s'embrasent quand la souris approche                        |
 | 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                                   | Une étoile filante au clic                                              |
 | 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                                   | —                                                                       |
 
@@ -134,6 +134,16 @@ Tableau `public/ambiances/tower/tower.webp` (1672 × 941, 139 Ko) : le **cabinet
 - **Le cube-casse-tête** est peint sur le rebord de la fenêtre, à côté d'une bougie, et découpé comme le luth (une version du tableau sans cube, retouchée par zone).
 - **Voile** : la colonne du contenu à 80 %, fondue sur ses bords ; 78 % sur téléphone, cadré sur le bord droit du tableau (la fenêtre et son sceau). Mesuré, texte masqué, ligne par ligne : au moins 4,7:1 au pire pixel.
 - Mouvement réduit : un tableau immobile, ses lumières fixes, le sceau au repos, sans fumée, poussière ni runes qui s'allument.
+
+### La guilde
+
+Tableau `public/ambiances/guild/guild.webp` (1672 × 941, 163 Ko) : le **mur des quêtes** de la guilde des aventuriers, **la nuit** (#15). Au centre, un grand panneau de bois vide : les cartes projets, des parchemins, ont l'air d'y être épinglées. Les clins d'œil dev sont sur les bords, sans texte : à gauche, un **tableau à trois colonnes** (plus de notes dans la première que dans la dernière : à faire, en cours, fait) ; à droite, un **bug bounty** (l'avis de recherche d'un insecte, sa bourse de pièces) et un insecte cloué sur un bouclier, comme un monstre vaincu.
+
+- **Ce qui vit** : les deux torches, sur les bords, à côté des cartes. Leur flamme ondule, leurs braises montent en ondulant et s'éteignent, sans passer sous les cartes.
+- **Les torches s'embrasent** quand la souris (ou le doigt) approche, à moins de 280 px : la lueur grandit, un cœur de flamme clair apparaît, dix braises de plus s'envolent. Leur chaleur (`torchHeat.js`) monte en 150 ms et retombe en 1,5 s : elle suit sa cible par une approche exponentielle, la même quelle que soit la cadence des images.
+- **Voile** : la colonne du contenu à 85 %, fondue sur ses bords ; 75 % sur téléphone, cadré sur le bord droit du tableau (une torche, le bug bounty). Mesuré, texte masqué, ligne par ligne : au moins 5,4:1 au pire pixel.
+- **Le voile n'est jamais plus étroit que la colonne et ses fondus** (guilde, tour, village) : sur un écran plus petit, les fondus sortent de l'écran, et le texte près d'une torche ou d'un symbole lumineux garde tout le voile.
+- Mouvement réduit : un tableau immobile, les torches allumées mais fixes, sans braises, et elles ne s'embrasent pas.
 
 ## Écran d'ouverture
 

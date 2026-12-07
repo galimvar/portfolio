@@ -11,6 +11,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 - **Le village natal** : en mode aventure, le chapitre « Les origines » se lit dans un village du bocage en fin d'après-midi. Le soleil couchant respire, des nuages dérivent, des oiseaux passent et du pollen flotte au-dessus du pré. Deux branches de chêne pendent des coins de l'écran : elles se balancent au vent, plus fort quand la souris ou le doigt approche, et perdent des feuilles quand on les secoue.
 - **La tour du mage** : en mode aventure, le chapitre « Les pouvoirs » se lit dans le cabinet du mage, à l'heure bleue, entre grimoires magiques et clins d'œil de développeur. Les bougies vacillent, le grimoire ouvert luit, le café fume, et sur la fenêtre, un sceau de runes tourne lentement : ses runes s'allument au passage de la souris ou du doigt.
+- **La guilde** : en mode aventure, le chapitre « Les exploits » se lit devant le mur des quêtes de la guilde, la nuit, où les projets ont l'air épinglés comme des avis de quête. Deux torches l'encadrent, leurs braises s'envolent, et elles s'embrasent quand la souris ou le doigt approche. Un tableau Kanban et un bug bounty attendent les développeurs attentifs.
 
 ### Modifié
 
