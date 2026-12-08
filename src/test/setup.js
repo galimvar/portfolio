@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, vi } from 'vitest'
 import { installDialog } from './dialog'
 import { MockIntersectionObserver, resetObservers } from './intersectionObserver'
 import { installMatchMedia, resetMatchMedia } from './matchMedia'
+import { MockResizeObserver, resetResizeObservers } from './resizeObserver'
 import { resetPageMetrics } from './scroll'
 
 // Register jest-dom matchers (toBeInTheDocument, toHaveTextContent...) explicitly
@@ -22,6 +23,10 @@ beforeEach(() => resetPageMetrics())
 // jsdom has no layout engine, hence no IntersectionObserver: use a controllable fake
 window.IntersectionObserver = MockIntersectionObserver
 afterEach(() => resetObservers())
+
+// Same for ResizeObserver: a fake whose notifications a test triggers by hand
+window.ResizeObserver = MockResizeObserver
+afterEach(() => resetResizeObservers())
 
 // jsdom has no matchMedia: a fake that behaves like the browser's (./matchMedia.js).
 // By default, a wide screen and no reduced motion. A test can change it with
