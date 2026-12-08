@@ -9,6 +9,8 @@
  *   spot depends on the drawing (MAP_LAYOUTS[…].secretSpots in src/content/mapPlaces.js); the
  *   lute and the cube are painted in their decor (innPainting.js, towerPainting.js)
  * - image: its picture in public/secrets/ (the mushroom of the collection is the brown cep)
+ * - drawing: when its hiding place draws it in another style, its picture there (the
+ *   mushroom on the map is drawn in the map's ink, #77)
  */
 export const SECRET_OBJECTS = [
 	{
@@ -25,6 +27,7 @@ export const SECRET_OBJECTS = [
 		label: 'Un champignon, au pied des sapins',
 		hiddenIn: 'map',
 		image: 'champignon-brun',
+		drawing: 'champignon-encre',
 	},
 	{
 		id: 'cube',
