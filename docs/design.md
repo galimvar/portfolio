@@ -86,14 +86,14 @@ Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le 
 
 **Un décor est immersif** (décision du 4 décembre 2026, #92) : on doit se sentir dans le lieu, pas devant un fond. Chaque décor est un **tableau peint** (généré avec ChatGPT dans le style de Galimvar, puis retouché), animé par des **couches de lumière** en CSS. Le texte reste lisible grâce à un voile, et non à un décor discret.
 
-| Chapitre                     | Lieu                    | Ambiance                                                                                           | Interaction                                                             |
-| ---------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                               | La bougie de la table vacille quand la souris s'approche                |
-| 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords             | Les branches bougent avec le vent et la souris, et perdent des feuilles |
-| 3 · Les pouvoirs             | La tour du mage         | Le cabinet du mage à l'heure bleue, grimoires mi-magiques mi-dev, un sceau de runes sur la fenêtre | Les runes du sceau s'allument au passage de la souris                   |
-| 4 · Les exploits             | Le panneau de la guilde | Le mur des quêtes la nuit, entre deux torches, avec un tableau Kanban et un bug bounty             | Les torches s'embrasent quand la souris approche                        |
-| 5 · Les questions            | Le temple de l'oracle   | Un temple à ciel ouvert au bord d'une falaise, la nuit, une constellation en accolades             | Une étoile filante quand une question s'ouvre, ou au clic dans le vide  |
-| 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                                   | —                                                                       |
+| Chapitre                     | Lieu                    | Ambiance                                                                                            | Interaction                                                             |
+| ---------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1 · La rencontre             | L'auberge               | Le coin du barde et la fenêtre sur la route, la nuit, aux chandelles                                | La bougie de la table vacille quand la souris s'approche                |
+| 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords              | Les branches bougent avec le vent et la souris, et perdent des feuilles |
+| 3 · Les pouvoirs             | La tour du mage         | Le cabinet du mage à l'heure bleue, grimoires mi-magiques mi-dev, un sceau de runes sur la fenêtre  | Les runes du sceau s'allument au passage de la souris                   |
+| 4 · Les exploits             | Le panneau de la guilde | Le mur des quêtes la nuit, entre deux torches, avec un tableau Kanban et un bug bounty              | Les torches s'embrasent quand la souris approche                        |
+| 5 · Les questions            | Le temple de l'oracle   | Un temple à ciel ouvert au bord d'une falaise, la nuit, une constellation en accolades              | Une étoile filante quand une question s'ouvre, ou au clic dans le vide  |
+| 6 · La suite de l'aventure ? | La porte du village     | Depuis la porte ouverte, un chemin dans le bocage jusqu'à l'horizon : la nuit laisse place à l'aube | Le soleil se lève à l'arrivée dans le chapitre                          |
 
 Règles :
 
@@ -153,6 +153,16 @@ Tableau `public/ambiances/oracle/oracle.webp` (1672 × 941, 160 Ko) : un **templ
 - **L'oracle répond par une étoile filante** : quand une question s'ouvre, une étoile traverse le ciel, en haut à droite ; et au clic (ou au toucher) **dans le vide**, elle part de l'endroit même du clic. Dans le vide : sur aucun contenu, ni à utiliser (lien, bouton, champ…) ni à lire (titre, paragraphe, image…) ; seulement l'espace autour (`voidClick.js`). Trois étoiles au plus en même temps : une rafale de clics ne remplit pas le ciel.
 - **Voile** : la colonne des questions à 80 %, fondue sur 6rem ; sur téléphone, plus large que l'écran, il couvre tout, cadré sur la droite du tableau (le temple et son feu). Mesuré, texte masqué, ligne par ligne : au moins 5,3:1 au pire pixel.
 - Mouvement réduit : un tableau immobile, ses lumières fixes, sans brume qui dérive, sans fumée, et sans étoile filante.
+
+### La porte du village
+
+Deux tableaux de la même scène, `public/ambiances/sunrise/night.webp` (160 Ko) et `dawn.webp` (184 Ko), 1672 × 941 (#17). On est juste derrière la **porte du village** grande ouverte : une arche de pierre, deux battants de bois, deux lanternes. Par l'ouverture, un chemin de terre serpente dans le bocage jusqu'à l'horizon, où le soleil se lève. C'est le village natal du chapitre 2 : l'aventure repart de chez soi, et la suite reste à écrire.
+
+- **Deux tableaux au pixel près** : l'aube, générée d'abord, puis la même image redemandée de nuit. Décalage mesuré entre leurs contours : 0 à 1 px. Seuls quelques nuages changent de forme, ce qui passe pour des nuages qui bougent.
+- **Le soleil se lève à l'arrivée** (décision du 8 décembre 2026) : la nuit reste 1,5 s, puis s'efface sur l'aube en 10 s, une fois, à chaque arrivée dans le chapitre. Le défilement n'était pas possible : le chapitre Contact est le dernier et il est court, la page ne défile presque plus une fois qu'on y est (environ 110 px en 1280 × 800, 0 en 1920 × 1080).
+- **Ce qui vit** : la nuit, les étoiles scintillent et les lanternes vacillent ; elles s'effacent avec elle (les lanternes sont éteintes sur le tableau de l'aube). À l'aube, la lueur du soleil monte un peu puis respire, et une brume rose dérive sur les prés.
+- **Voile** : seulement sous la colonne du texte, à 70 %, fondu sur 4rem. Le formulaire est un parchemin opaque : pas de voile derrière lui, le ciel reste clair autour. 75 % sur tout l'écran sur téléphone. Mesuré, texte masqué, ligne par ligne, à l'aube : au moins 5,1:1 au pire pixel.
+- Mouvement réduit : directement l'aube, un tableau immobile.
 
 ## Écran d'ouverture
 
