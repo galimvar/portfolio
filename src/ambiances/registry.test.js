@@ -14,11 +14,11 @@ describe('ambiance registry', () => {
 		expect(getAmbianceName('competences')).toBe('tower')
 		expect(getAmbianceName('projets')).toBe('guild')
 		expect(getAmbianceName('faq')).toBe('oracle')
+		expect(getAmbianceName('contact')).toBe('sunrise')
 	})
 
-	it('falls back when the ambiance is not built yet', () => {
-		// 'sunrise' is planned for the village gate, but not built yet
-		expect(getAmbianceName('contact')).toBe(FALLBACK_AMBIANCE)
+	it('falls back on a section without an ambiance', () => {
+		expect(getAmbianceName('nulle-part')).toBe(FALLBACK_AMBIANCE)
 	})
 
 	it('falls back when no chapter is active', () => {

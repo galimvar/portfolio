@@ -27,6 +27,7 @@ export const AMBIANCE_COMPONENTS = {
 	tower: lazy(() => import('./Tower')),
 	guild: lazy(() => import('./Guild')),
 	oracle: lazy(() => import('./Oracle')),
+	sunrise: lazy(() => import('./Sunrise')),
 }
 
 /** Name of the ambiance to display for a section, falling back when it is not built yet. */
