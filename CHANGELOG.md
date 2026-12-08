@@ -15,6 +15,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 - **Navigation au clavier** : un lien vers une section (la navigation, « Chapitre suivant », la carte) y emmène aussi le clavier et le lecteur d'écran, et la touche Tab continue depuis la section atteinte, plus depuis l'en-tête. Les actions du menu de Galimvar suivent maintenant son portrait au clavier.
 - **Lecteurs d'écran** : le logo s'annonce en commençant par ce qu'il affiche (« R · L, Rémy Lagarre, accueil »), et le « + » des questions de la FAQ n'est plus lu.
+- **Liens directs vers une section** : un lien vers `/#contact` ou `/#faq` (partagé sur LinkedIn, par exemple) arrive bien sur la section dans Chrome et Safari, au lieu de s'arrêter un écran trop tôt : la page suit la section pendant que les projets se chargent. En aventure, le titre d'un chapitre atteint par un lien ne passe plus sous l'en-tête quand la navigation tient sur deux lignes.
 
 ### Modifié
 

@@ -43,6 +43,7 @@
 	--container-max: 80rem;
 	--gutter: clamp(1rem, 4vw, 3rem);
 	--tap-target: 44px;
-	/* Room kept above a section title when jumping to it, below the sticky header */
-	--header-offset: 7rem;
+	/* Room kept above a section title when jumping to it: the sticky header, plus a gap.
+	   --header-height is measured by useHeaderHeight.js; 6.5rem until then (or without JS) */
+	--header-offset: calc(var(--header-height, 6.5rem) + var(--space-2));
 }
