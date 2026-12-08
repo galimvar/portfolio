@@ -82,7 +82,7 @@ export default function Layout() {
 					</a>
 					<Header activeSectionId={activeSectionId} discovered={discovered} />
 					<main id="contenu" ref={mainRef} tabIndex={-1} className={styles.main}>
-						<Outlet context={{ discovered }} />
+						<Outlet context={{ discovered, activeSectionId }} />
 					</main>
 					{isOpeningShown && (
 						<OpeningScreen

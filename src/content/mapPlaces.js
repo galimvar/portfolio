@@ -16,8 +16,8 @@ export const MAP_LAYOUTS = {
 		image: '/map/carte-encre.webp',
 		size: { width: 1680, height: 944 },
 		secretSpots: {
-			// At the foot of the great forest's firs, left of the tower
-			champignon: { x: 68.5, y: 18.5, chapterId: 'competences' },
+			// At the edge of the great forest, on the home village's side: in its region (#77)
+			champignon: { x: 61.5, y: 22.5, chapterId: 'profil' },
 		},
 		places: {
 			accueil: {
@@ -66,8 +66,8 @@ export const MAP_LAYOUTS = {
 		image: '/map/carte-verticale.webp',
 		size: { width: 1024, height: 1536 },
 		secretSpots: {
-			// In the forest's firs, left of the tower, as on the wide map
-			champignon: { x: 68, y: 19, chapterId: 'competences' },
+			// At the top corner of the forest, on the home village's side, clear of its link
+			champignon: { x: 63, y: 16, chapterId: 'profil' },
 		},
 		places: {
 			accueil: {

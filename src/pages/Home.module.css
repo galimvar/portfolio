@@ -1,11 +1,18 @@
 .hero {
-	/* Holds a secret object, placed in % of the section */
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-4);
 	min-height: 60vh;
 	justify-content: center;
+}
+
+/* Above the hiding places of the lute and the cube (PaintedHidingPlace, z-index 0): the
+   text and the links always win over the painting's button */
+.hero > :not([data-hiding-place]),
+.section > :not([data-hiding-place]) {
+	position: relative;
+	z-index: 1;
 }
 
 .eyebrow {
@@ -49,9 +56,13 @@
 }
 
 /* In the adventure, a chapter just discovered settles in: it fades in, rising a little.
-   A section going from hidden to shown starts its animation again */
+   A section going from hidden to shown starts its animation again.
+   `backwards`, not `both`: once arrived, the section must keep no transform. A transform,
+   even translateY(0), makes it the box of its `position: fixed` children: the cube's hiding
+   place (PaintedHidingPlace) would be laid over the section instead of the screen, away
+   from the painted cube */
 :global([data-mode='aventure']) .section {
-	animation: discover 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	animation: discover 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @keyframes discover {

@@ -7,6 +7,23 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
+### Ajouté
+
+- **Le village natal** : en mode aventure, le chapitre « Les origines » se lit dans un village du bocage en fin d'après-midi. Le soleil couchant respire, des nuages dérivent, des oiseaux passent et du pollen flotte au-dessus du pré. Deux branches de chêne pendent des coins de l'écran : elles se balancent au vent, plus fort quand la souris ou le doigt approche, et perdent des feuilles quand on les secoue.
+- **La tour du mage** : en mode aventure, le chapitre « Les pouvoirs » se lit dans le cabinet du mage, à l'heure bleue, entre grimoires magiques et clins d'œil de développeur. Les bougies vacillent, le grimoire ouvert luit, le café fume, et sur la fenêtre, un sceau de runes tourne lentement : ses runes s'allument au passage de la souris ou du doigt.
+- **La guilde** : en mode aventure, le chapitre « Les exploits » se lit devant le mur des quêtes de la guilde, la nuit, où les projets ont l'air épinglés comme des avis de quête. Deux torches l'encadrent, leurs braises s'envolent, et elles s'embrasent quand la souris ou le doigt approche. Un tableau Kanban et un bug bounty attendent les développeurs attentifs.
+- **Le temple de l'oracle** : en mode aventure, le chapitre « Les questions » se lit dans un temple à ciel ouvert, au bord d'une falaise, la nuit. Les étoiles scintillent, une constellation en accolades luit, la brume dérive dans la vallée et l'encens fume. L'oracle répond par une étoile filante : quand une question s'ouvre, et depuis l'endroit même d'un clic ou d'un toucher dans le vide.
+- **La porte du village** : en mode aventure, le dernier chapitre se lit juste derrière la porte grande ouverte du village natal, devant un chemin qui s'éloigne dans le bocage. On y arrive de nuit, sous les étoiles, les lanternes allumées ; puis le soleil se lève, et la nuit laisse place à l'aube.
+
+### Modifié
+
+- **L'auberge** : en mode aventure, le premier chapitre se lit dans une vraie auberge, un tableau peint du coin du barde et de la fenêtre ouverte sur la route du village natal. Les bougies et la lanterne vacillent, les étoiles et les fenêtres du village scintillent, de la poussière dorée monte dans la lumière, et la bougie de la table frémit quand la souris approche. L'en-tête laisse deviner le décor à travers un voile flouté, assez sombre pour que les liens restent lisibles quand le contenu défile dessous.
+- **Le luth secret** est maintenant dans le tableau, contre le mur du coin du barde. Une fois gagné, il quitte vraiment l'auberge.
+- **Le champignon secret** est maintenant dessiné à l'encre sur la carte, comme un détail du cartographe, à l'orée de la forêt, côté village natal. Il apparaît dès que le village est découvert.
+- **Le cube secret** est maintenant dans le tableau de la tour, sur le rebord de la fenêtre, et non plus au coin d'une carte. Une fois gagné, il quitte vraiment la tour.
+
 ## [0.7.0] - 2026-12-04
 
 ### Ajouté
@@ -112,7 +129,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/galimvar/portfolio/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0

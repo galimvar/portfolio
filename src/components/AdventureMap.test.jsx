@@ -67,9 +67,9 @@ describe('AdventureMap', () => {
 		).toBeInTheDocument()
 	})
 
-	it("hides the mushroom under the fog, until the tower's region is discovered", async () => {
+	it("hides the mushroom under the fog, until the home village's region is discovered", async () => {
 		const mushroom = { name: 'Un champignon, au pied des sapins' }
-		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
+		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil']))
 		const user = userEvent.setup()
 		const { unmount } = renderApp('/')
 
@@ -77,10 +77,7 @@ describe('AdventureMap', () => {
 		expect(screen.queryByRole('button', mushroom)).not.toBeInTheDocument()
 		unmount()
 
-		localStorage.setItem(
-			'chapitres-parcourus',
-			JSON.stringify(['accueil', 'profil', 'competences']),
-		)
+		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
 		renderApp('/')
 		await openMap(user)
 		expect(screen.getByRole('button', mushroom)).toBeInTheDocument()

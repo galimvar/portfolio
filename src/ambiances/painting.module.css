@@ -1,0 +1,43 @@
+/*
+ * A painted decor covering the screen, like `background-size: cover` (#92).
+ *
+ * .frame covers the screen and measures itself (a size container). .box has the painting's
+ * proportions (--ratio, set by the component) and covers the frame: the wider of the two
+ * fits, the other overflows and is cut. Everything inside .box is placed in % of the
+ * painting, so it stays on its painted spot whatever the screen.
+ *
+ * Container units (cqw, cqh): Baseline since 2023.
+ */
+.frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	container-type: size;
+}
+
+.box {
+	/* Which part of the painting stays in view when its sides are cut: 0 = left, 1 = right */
+	--focus-x: 0.5;
+	--width: max(100cqw, 100cqh * var(--ratio));
+	position: absolute;
+	top: 50%;
+	left: calc((100cqw - var(--width)) * var(--focus-x));
+	width: var(--width);
+	aspect-ratio: var(--ratio);
+	translate: 0 -50%;
+}
+
+/* On a phone, the text covers the whole width: the painting shows its middle right (the
+   inn's lute), or the part its decor asks for with --phone-focus-x. A variable set on the
+   box, not a rule of the decor's own stylesheet: the hiding place of a secret object
+   (PaintedHidingPlace) must frame the painting exactly like its decor */
+@media (max-width: 40rem) {
+	.box {
+		--focus-x: var(--phone-focus-x, 0.62);
+	}
+}
+
+/* A piece of the painting placed in %, by its style (left, top, width, height) */
+.piece {
+	position: absolute;
+}

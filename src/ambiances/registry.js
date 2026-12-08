@@ -5,11 +5,11 @@ import { lazy } from 'react'
  * Adding an ambiance = one line here + one line in AMBIANCE_COMPONENTS.
  */
 export const AMBIANCE_BY_SECTION = {
-	accueil: 'candle', // L'auberge
+	accueil: 'inn', // L'auberge
 	profil: 'village', // Le village natal
-	competences: 'runes', // La tour du mage
-	projets: 'torches', // Le panneau de la guilde
-	faq: 'starryNight', // Le temple de l'oracle
+	competences: 'tower', // La tour du mage
+	projets: 'guild', // Le panneau de la guilde
+	faq: 'oracle', // Le temple de l'oracle
 	contact: 'sunrise', // La porte du village
 }
 
@@ -21,8 +21,13 @@ export const FALLBACK_AMBIANCE = 'starryNight'
  * a visitor only downloads the decor they actually reach.
  */
 export const AMBIANCE_COMPONENTS = {
-	candle: lazy(() => import('./Candle')),
+	inn: lazy(() => import('./Inn')),
 	starryNight: lazy(() => import('./StarryNight')),
+	village: lazy(() => import('./Village')),
+	tower: lazy(() => import('./Tower')),
+	guild: lazy(() => import('./Guild')),
+	oracle: lazy(() => import('./Oracle')),
+	sunrise: lazy(() => import('./Sunrise')),
 }
 
 /** Name of the ambiance to display for a section, falling back when it is not built yet. */
