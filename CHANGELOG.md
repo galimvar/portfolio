@@ -19,6 +19,7 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 - **L'auberge** : en mode aventure, le premier chapitre se lit dans une vraie auberge, un tableau peint du coin du barde et de la fenêtre ouverte sur la route du village natal. Les bougies et la lanterne vacillent, les étoiles et les fenêtres du village scintillent, de la poussière dorée monte dans la lumière, et la bougie de la table frémit quand la souris approche. L'en-tête laisse deviner le décor à travers un voile flouté, assez sombre pour que les liens restent lisibles quand le contenu défile dessous.
 - **Le luth secret** est maintenant dans le tableau, contre le mur du coin du barde. Une fois gagné, il quitte vraiment l'auberge.
+- **Le champignon secret** est maintenant dessiné à l'encre sur la carte, comme un détail du cartographe, à l'orée de la forêt, côté village natal. Il apparaît dès que le village est découvert.
 - **Le cube secret** est maintenant dans le tableau de la tour, sur le rebord de la fenêtre, et non plus au coin d'une carte. Une fois gagné, il quitte vraiment la tour.
 
 ## [0.7.0] - 2026-12-04

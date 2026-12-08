@@ -43,16 +43,23 @@ export default function SecretObject({ id, spot, area }) {
 	}
 
 	const { x, y } = spot ?? object.spot
+	// Drawn in the style of its hiding place (the map's ink): already its own light and shade
+	const isDrawn = Boolean(object.drawing)
 	return (
 		<button
 			type="button"
-			className={styles.object}
+			className={isDrawn ? `${styles.object} ${styles.drawn}` : styles.object}
 			data-object={id}
 			aria-label={object.label}
 			onClick={() => play(id)}
 			style={{ left: `${x}%`, top: `${y}%` }}
 		>
-			<img src={`/secrets/${object.image}.webp`} alt="" width="320" height="320" />
+			<img
+				src={`/secrets/${object.drawing ?? object.image}.webp`}
+				alt=""
+				width="320"
+				height="320"
+			/>
 			<span className={styles.sparkle} aria-hidden="true" />
 		</button>
 	)

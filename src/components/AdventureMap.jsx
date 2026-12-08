@@ -111,8 +111,8 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 									</span>
 								))}
 
-							{/* The mushroom grows at the foot of the great forest's firs, hidden
-							    by the fog until the tower's region is discovered */}
+							{/* The mushroom grows at the edge of the great forest, hidden by the
+							    fog until the home village's region is discovered (#77) */}
 							{visited.includes(layout.secretSpots.champignon.chapterId) && (
 								<SecretObject
 									id="champignon"
