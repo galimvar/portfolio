@@ -7,6 +7,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-08
+
 ### Ajouté
 
 - **Le village natal** : en mode aventure, le chapitre « Les origines » se lit dans un village du bocage en fin d'après-midi. Le soleil couchant respire, des nuages dérivent, des oiseaux passent et du pollen flotte au-dessus du pré. Deux branches de chêne pendent des coins de l'écran : elles se balancent au vent, plus fort quand la souris ou le doigt approche, et perdent des feuilles quand on les secoue.
@@ -127,7 +129,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/galimvar/portfolio/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/galimvar/portfolio/compare/v0.4.0...v0.5.0
