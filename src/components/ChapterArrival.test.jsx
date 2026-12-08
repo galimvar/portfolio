@@ -61,7 +61,7 @@ describe('ChapterArrival', () => {
 
 		// The voyage to the village plays, then the village becomes the section being read
 		await user.click(screen.getByRole('link', { name: 'Les origines' }))
-		await user.click(screen.getByRole('button', { name: 'Passer le voyage' }))
+		await user.click(await screen.findByRole('button', { name: 'Passer le voyage' }))
 		triggerIntersection([{ id: 'profil', isIntersecting: true }])
 
 		expect(screen.getByRole('log', { name: 'Répliques de Galimvar' })).toBeEmptyDOMElement()

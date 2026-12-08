@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Modifié
+
+- **Plus léger en accès direct** : le code de l'aventure (Galimvar, la carte, la visite guidée, le voyage, les mini-jeux) et la page Projet ne sont téléchargés que lorsqu'on en a besoin. Un recruteur en accès direct reçoit 10 Ko de JavaScript et 5 Ko de CSS compressés en moins. En aventure, le tableau du premier décor est demandé dès l'arrivée, sans attendre le code du décor.
+
 ## [0.8.0] - 2026-12-08
 
 ### Ajouté

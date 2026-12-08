@@ -6,12 +6,6 @@
 	padding-block: var(--space-8);
 }
 
-.status {
-	margin: 0;
-	padding-block: var(--space-8);
-	color: var(--color-text-muted);
-}
-
 .back {
 	align-self: flex-start;
 	display: inline-flex;

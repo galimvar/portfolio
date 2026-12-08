@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { getDiscoveredChapters } from '../adventure/discoveredChapters'
+import { ChapterArrival, GalimvarMenu, TourGuide } from '../adventure/lazyAdventure'
 import { SecretsProvider } from '../adventure/SecretsContext'
 import { useSecretObjects } from '../adventure/useSecretObjects'
 import { useTour } from '../adventure/useTour'
@@ -10,11 +11,8 @@ import AmbianceStage from '../ambiances/AmbianceStage'
 import { SECTION_IDS } from '../content/sections'
 import { TOUR_OFFER, TOUR_OFFER_AFTER_FIRE } from '../content/galimvarLines'
 import { useMode } from '../mode/ModeContext'
-import ChapterArrival from './ChapterArrival'
-import GalimvarMenu from './GalimvarMenu'
 import Header from './Header'
 import OpeningScreen from './OpeningScreen'
-import TourGuide from './TourGuide'
 import styles from './Layout.module.css'
 import { useActiveSection } from './useActiveSection'
 import { useScrollToHash } from './useScrollToHash'
@@ -93,9 +91,10 @@ export default function Layout() {
 						/>
 					)}
 					{/* After the content in the reading order: a keyboard user meets the page first.
-					    Not during the opening: Galimvar speaks there, one thing at a time */}
+					    Not during the opening: Galimvar speaks there, one thing at a time.
+					    Adventure only, loaded on demand (lazyAdventure.js) */}
 					{isAdventure && !isOpeningShown && (
-						<>
+						<Suspense fallback={null}>
 							<GalimvarMenu
 								activeSectionId={activeSectionId}
 								visited={visitedChapters}
@@ -112,7 +111,7 @@ export default function Layout() {
 								// Galimvar says one thing at a time: no line while the tour talks
 								isTourShown={['offered', 'running'].includes(tour.state.status)}
 							/>
-						</>
+						</Suspense>
 					)}
 				</div>
 			</SecretsProvider>

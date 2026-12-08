@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
-import Voyage from '../components/Voyage'
+import { createContext, Suspense, useCallback, useContext, useMemo, useState } from 'react'
+import { Voyage } from './lazyAdventure'
 import { useMode } from '../mode/ModeContext'
 import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 import { getRoute, shouldTravel } from './voyage'
@@ -44,7 +44,12 @@ export function VoyageProvider({ currentId, visited, children }) {
 	return (
 		<VoyageContext.Provider value={value}>
 			{children}
-			{voyage && <Voyage {...voyage} onEnd={() => setVoyage(null)} />}
+			{/* Adventure only, loaded on demand (lazyAdventure.js) */}
+			{voyage && (
+				<Suspense fallback={null}>
+					<Voyage {...voyage} onEnd={() => setVoyage(null)} />
+				</Suspense>
+			)}
 		</VoyageContext.Provider>
 	)
 }
