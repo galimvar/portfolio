@@ -13,7 +13,7 @@ describe('ambiance registry', () => {
 		expect(getAmbianceName('profil')).toBe('village')
 		expect(getAmbianceName('competences')).toBe('tower')
 		expect(getAmbianceName('projets')).toBe('guild')
-		expect(getAmbianceName('faq')).toBe('starryNight')
+		expect(getAmbianceName('faq')).toBe('oracle')
 	})
 
 	it('falls back when the ambiance is not built yet', () => {

@@ -9,7 +9,7 @@ export const AMBIANCE_BY_SECTION = {
 	profil: 'village', // Le village natal
 	competences: 'tower', // La tour du mage
 	projets: 'guild', // Le panneau de la guilde
-	faq: 'starryNight', // Le temple de l'oracle
+	faq: 'oracle', // Le temple de l'oracle
 	contact: 'sunrise', // La porte du village
 }
 
@@ -26,6 +26,7 @@ export const AMBIANCE_COMPONENTS = {
 	village: lazy(() => import('./Village')),
 	tower: lazy(() => import('./Tower')),
 	guild: lazy(() => import('./Guild')),
+	oracle: lazy(() => import('./Oracle')),
 }
 
 /** Name of the ambiance to display for a section, falling back when it is not built yet. */
