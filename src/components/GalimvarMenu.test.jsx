@@ -38,6 +38,17 @@ describe('GalimvarMenu', () => {
 		)
 	})
 
+	it('leads the keyboard from his portrait straight to his menu (#104)', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+		const portrait = screen.getByRole('button', { name: 'Menu de Galimvar' })
+
+		await user.click(portrait)
+		await user.tab()
+
+		expect(screen.getByRole('button', { name: "Carte de l'aventure" })).toHaveFocus()
+	})
+
 	it('closes his menu on Escape and gives the focus back to him', async () => {
 		const user = userEvent.setup()
 		renderApp('/')

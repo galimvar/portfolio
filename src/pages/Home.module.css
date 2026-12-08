@@ -122,3 +122,9 @@
 	margin: 0;
 	color: var(--color-text-muted);
 }
+
+/* Focused by the code when a link leads there (useScrollToHash): not a control, no ring */
+.hero:focus,
+.section:focus {
+	outline: none;
+}

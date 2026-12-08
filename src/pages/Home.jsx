@@ -43,7 +43,13 @@ export default function Home() {
 
 	return (
 		<>
-			<section id={welcome.id} aria-labelledby="hero-title" className={styles.hero}>
+			<section
+				id={welcome.id}
+				aria-labelledby="hero-title"
+				className={styles.hero}
+				// Reached by a link: takes the focus, outside the Tab order (useScrollToHash)
+				tabIndex={-1}
+			>
 				{isAdventure && (
 					<p className={styles.eyebrow}>
 						Chapitre 1 · {welcome.scene}, {welcome.place}
@@ -74,6 +80,7 @@ export default function Home() {
 					id={section.id}
 					aria-labelledby={`${section.id}-title`}
 					className={styles.section}
+					tabIndex={-1}
 					// Not discovered yet: neither seen nor read, until the visitor goes there
 					hidden={!discovered.includes(section.id)}
 				>

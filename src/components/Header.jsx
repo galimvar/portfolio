@@ -21,8 +21,9 @@ export default function Header({ activeSectionId, discovered }) {
 	return (
 		// data-menu-open drives the narrow-screen layout in Header.module.css
 		<header className={styles.header} data-menu-open={menu.isOpen}>
-			<Link to="/" className={styles.logo} aria-label="Rémy Lagarre, retour à l'accueil">
-				R · L
+			{/* The name starts with the visible text (WCAG 2.5.3): "R · L, Rémy Lagarre, accueil" */}
+			<Link to="/" className={styles.logo}>
+				R · L<span className="visually-hidden">, Rémy Lagarre, accueil</span>
 			</Link>
 
 			{/* Only visible on narrow screens (see Header.module.css) */}
