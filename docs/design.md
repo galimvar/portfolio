@@ -92,7 +92,7 @@ Chaque lieu de l'aventure a son propre **décor animé**, affiché derrière le 
 | 2 · Les origines             | Le village natal        | Un village du bocage en fin d'après-midi, nuages, oiseaux, branches de chêne aux bords             | Les branches bougent avec le vent et la souris, et perdent des feuilles |
 | 3 · Les pouvoirs             | La tour du mage         | Le cabinet du mage à l'heure bleue, grimoires mi-magiques mi-dev, un sceau de runes sur la fenêtre | Les runes du sceau s'allument au passage de la souris                   |
 | 4 · Les exploits             | Le panneau de la guilde | Le mur des quêtes la nuit, entre deux torches, avec un tableau Kanban et un bug bounty             | Les torches s'embrasent quand la souris approche                        |
-| 5 · Les questions            | Le temple de l'oracle   | Nuit étoilée et brume qui dérive                                                                   | Une étoile filante au clic                                              |
+| 5 · Les questions            | Le temple de l'oracle   | Un temple à ciel ouvert au bord d'une falaise, la nuit, une constellation en accolades             | Une étoile filante quand une question s'ouvre, ou au clic dans le vide  |
 | 6 · La suite de l'aventure ? | La porte du village     | Lever de soleil sur un chemin qui s'éloigne, de la nuit à l'aube                                   | —                                                                       |
 
 Règles :
@@ -144,6 +144,15 @@ Tableau `public/ambiances/guild/guild.webp` (1672 × 941, 163 Ko) : le **mur des
 - **Voile** : la colonne du contenu à 85 %, fondue sur ses bords ; 75 % sur téléphone, cadré sur le bord droit du tableau (une torche, le bug bounty). Mesuré, texte masqué, ligne par ligne : au moins 5,4:1 au pire pixel.
 - **Le voile n'est jamais plus étroit que la colonne et ses fondus** (guilde, tour, village) : sur un écran plus petit, les fondus sortent de l'écran, et le texte près d'une torche ou d'un symbole lumineux garde tout le voile.
 - Mouvement réduit : un tableau immobile, les torches allumées mais fixes, sans braises, et elles ne s'embrasent pas.
+
+### Le temple de l'oracle
+
+Tableau `public/ambiances/oracle/oracle.webp` (1672 × 941, 160 Ko) : un **temple à ciel ouvert** au bord d'une falaise, **la nuit**, sous la Voie lactée (#12). Le voyage suit le jour : après le crépuscule de la tour et la nuit de la guilde, la nuit profonde. Le temple est à droite, le ciel vide à gauche, au-dessus des questions. Le clin d'œil dev est dans le ciel : une **constellation en accolades** `{ }`.
+
+- **Ce qui vit** : les étoiles scintillent, chacune à son rythme ; les étoiles des accolades luisent en vague, l'une après l'autre ; la mer de brume dérive dans la vallée, en deux couches (la plus proche va plus loin et plus vite) ; l'encens fume sur le trépied ; les bougies vacillent ; un reflet glisse sur l'eau du bassin.
+- **L'oracle répond par une étoile filante** : quand une question s'ouvre, une étoile traverse le ciel, en haut à droite ; et au clic (ou au toucher) **dans le vide**, elle part de l'endroit même du clic. Dans le vide : sur aucun contenu, ni à utiliser (lien, bouton, champ…) ni à lire (titre, paragraphe, image…) ; seulement l'espace autour (`voidClick.js`). Trois étoiles au plus en même temps : une rafale de clics ne remplit pas le ciel.
+- **Voile** : la colonne des questions à 80 %, fondue sur 6rem ; sur téléphone, plus large que l'écran, il couvre tout, cadré sur la droite du tableau (le temple et son feu). Mesuré, texte masqué, ligne par ligne : au moins 5,3:1 au pire pixel.
+- Mouvement réduit : un tableau immobile, ses lumières fixes, sans brume qui dérive, sans fumée, et sans étoile filante.
 
 ## Écran d'ouverture
 
