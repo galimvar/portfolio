@@ -336,6 +336,15 @@ Piste A, validée (#84) : **la rune Raidho** (ᚱ, le voyage, et R pour Rémy), 
 - `public/apple-touch-icon.png` : 180 px, carré plein sans coins arrondis, car l'écran d'accueil du téléphone arrondit lui-même.
 - Écartées : la rune dans un cercle de sceau (trop petite en 16 px), les initiales « R L » (une tache en 16 px), la rune seule sans fond (fragile sur onglet clair).
 
+## Aperçu de partage
+
+Piste B, validée (#105) : quand on partage un lien du portfolio (LinkedIn, Slack, messagerie), l'aperçu montre **la taverne de l'auberge** derrière un voile d'encre, côté texte. On y lit « Portfolio · une aventure à découvrir » en arcane, le nom en Cinzel parchemin, un filet d'or, « Développeur web fullstack » en arcane et l'URL. À droite, l'avatar de Galimvar est cerclé d'or.
+
+- `public/share/portfolio.jpg` : 1200 × 630, l'aperçu de l'accueil et des projets sans capture.
+- `public/share/projects/<slug>.jpg` : le haut de la capture desktop du projet, recadré en 1200 × 630.
+- Titre d'un aperçu de projet : « Projet · Rémy Lagarre ». Description : la phrase de sa carte, coupée entre deux mots avec « … » au-delà de 155 caractères.
+- Écartée : la piste sobre (rune Raidho en grand sur fond d'encre), plus discrète dans un fil d'actualité.
+
 ## Avatar
 
 **Galimvar Moeris, mage de bataille** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.

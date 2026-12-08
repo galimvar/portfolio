@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Partage et référencement** : un lien du portfolio partagé sur LinkedIn, Slack ou une messagerie affiche un aperçu illustré : la taverne de l'aventure pour l'accueil, la capture du projet pour une page Projet, avec son titre et sa phrase de présentation. Chaque page Projet existe désormais en vrai fichier, lisible par les moteurs de recherche sans JavaScript, et le site publie un `sitemap.xml` et un `robots.txt`. Les pages introuvables ne sont plus indexées.
+
 ### Modifié
 
 - **Plus léger en accès direct** : le code de l'aventure (Galimvar, la carte, la visite guidée, le voyage, les mini-jeux) et la page Projet ne sont téléchargés que lorsqu'on en a besoin. Un recruteur en accès direct reçoit 10 Ko de JavaScript et 5 Ko de CSS compressés en moins. En aventure, le tableau du premier décor est demandé dès l'arrivée, sans attendre le code du décor.

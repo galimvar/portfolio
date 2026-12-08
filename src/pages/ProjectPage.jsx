@@ -61,6 +61,7 @@ export default function ProjectPage() {
 		return (
 			<section aria-labelledby="project-title" className={styles.page}>
 				<title>Projet introuvable · Rémy Lagarre</title>
+				<meta name="robots" content="noindex" />
 				<h1 id="project-title" className={styles.title}>
 					Projet introuvable
 				</h1>

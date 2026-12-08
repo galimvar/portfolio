@@ -29,6 +29,17 @@ describe('ProjectPage', () => {
 		expect(
 			await screen.findByRole('heading', { level: 1, name: 'Projet introuvable' }),
 		).toBeInTheDocument()
+		expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+			'content',
+			'noindex',
+		)
+	})
+
+	it('lets search engines index a real project', async () => {
+		renderApp(`/projets/${second.slug}`)
+
+		await screen.findByRole('heading', { level: 1, name: second.title })
+		expect(document.head.querySelector('meta[name="robots"]')).toBeNull()
 	})
 
 	it('links to the previous and the next project', async () => {
