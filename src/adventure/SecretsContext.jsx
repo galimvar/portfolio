@@ -1,6 +1,5 @@
-import { createContext, useContext, useMemo } from 'react'
-import SecretGame from '../components/SecretGame'
-import SecretsCelebration from '../components/SecretsCelebration'
+import { createContext, Suspense, useContext, useMemo } from 'react'
+import { SecretGame, SecretsCelebration } from './lazyAdventure'
 
 const SecretsContext = createContext(null)
 
@@ -25,11 +24,18 @@ export function SecretsProvider({ secrets, isActive, children }) {
 	return (
 		<SecretsContext.Provider value={value}>
 			{children}
-			{isActive && playing && (
-				<SecretGame objectId={playing} onWin={win} onGiveUp={stopPlaying} />
-			)}
+			{/* Adventure only, loaded on demand (lazyAdventure.js) */}
 			{isActive && (
-				<SecretsCelebration announcement={announcement} found={found} onDismiss={dismiss} />
+				<Suspense fallback={null}>
+					{playing && (
+						<SecretGame objectId={playing} onWin={win} onGiveUp={stopPlaying} />
+					)}
+					<SecretsCelebration
+						announcement={announcement}
+						found={found}
+						onDismiss={dismiss}
+					/>
+				</Suspense>
 			)}
 		</SecretsContext.Provider>
 	)

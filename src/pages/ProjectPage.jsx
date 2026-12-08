@@ -7,6 +7,7 @@ import { useMode } from '../mode/ModeContext'
 import { projectPath, projectsPath } from '../components/projectPaths'
 import { useTagParam } from '../components/useTagParam'
 import { getProjectPage } from '../services/projectsService'
+import ProjectLoading from './ProjectLoading'
 import styles from './ProjectPage.module.css'
 
 const projectsSection = SECTIONS.find((section) => section.id === 'projets')
@@ -53,11 +54,7 @@ export default function ProjectPage() {
 
 	// Still loading, or the page belongs to the project we just left ("Projet suivant")
 	if (page.status === 'loading' || page.path !== path) {
-		return (
-			<p role="status" className={styles.status}>
-				Chargement du projet…
-			</p>
-		)
+		return <ProjectLoading />
 	}
 
 	if (page.status === 'not-found') {

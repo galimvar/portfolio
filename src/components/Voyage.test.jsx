@@ -28,7 +28,7 @@ describe('Voyage', () => {
 		await goFromInnToVillage(user)
 
 		expect(
-			screen.getByRole('dialog', { name: 'Les origines · Le village natal' }),
+			await screen.findByRole('dialog', { name: 'Les origines · Le village natal' }),
 		).toBeInTheDocument()
 	})
 
