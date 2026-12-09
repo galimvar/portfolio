@@ -34,9 +34,12 @@
 	display: none;
 }
 
-/* A + that turns into a × when the answer opens */
+/* A + that turns into a × when the answer opens. Its alternative text is empty: a screen
+   reader does not read "plus" after each question, the open state is announced anyway.
+   A browser without the "/ alt" syntax ignores the second line and keeps the first. */
 .question::after {
 	content: '+';
+	content: '+' / '';
 	flex: none;
 	margin-left: auto;
 	font-size: 1.5rem;

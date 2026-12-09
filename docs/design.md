@@ -99,7 +99,7 @@ Règles :
 
 - **Le décor change pendant le voyage** sur la carte, entre deux chapitres. En attendant que le voyage existe (v0.5), il change avec la section en cours de lecture, par un fondu.
 - **Sur mobile, le toucher remplace la souris** : la flamme vacille là où l'on touche, une étoile filante part du doigt.
-- **Performance** : CSS en priorité, en animant uniquement `transform` et `opacity`. Chaque décor n'est téléchargé que lorsqu'il est affiché.
+- **Performance** : CSS en priorité, en animant uniquement `transform` et `opacity`. Chaque décor n'est téléchargé que lorsqu'il est affiché. Le reste de l'aventure aussi (#103) : le menu de Galimvar et sa carte, la visite guidée, ses répliques, le voyage, les mini-jeux et la collection forment un seul fichier (`adventureParts.js`), téléchargé la première fois que l'aventure en a besoin ; l'accès direct ne le reçoit jamais. Au démarrage, avant que React n'affiche quoi que ce soit, le tableau du décor où arrive le visiteur est demandé en priorité (`preload.js`) : la nuit pour la porte du village, rien en accès direct ni sur une page projet.
 - **Lisibilité** : le tableau est composé avec une zone calme là où vit le texte (à gauche sur ordinateur), et un voile d'encre la renforce. Contraste AA (4,5:1) mesuré sur le décor, texte masqué, pour chaque texte de la section, sur ordinateur, grand écran et téléphone.
 - **Un tableau couvre l'écran** comme `background-size: cover`, dans une boîte aux proportions de l'image (`painting.module.css`, unités de conteneur `cqw`/`cqh`). Tout ce qui s'y pose (lueurs, objets secrets) est placé en % du tableau et reste sur son point peint, quel que soit l'écran. Sur téléphone, le cadrage montre le milieu droit du tableau (`--focus-x: 0.62`).
 - **`prefers-reduced-motion`** : les décors restent immobiles, et les interactions sont désactivées.
@@ -335,6 +335,15 @@ Piste A, validée (#84) : **la rune Raidho** (ᚱ, le voyage, et R pour Rémy), 
 - `public/favicon.ico` : 32 px, pour les navigateurs qui ne lisent pas le SVG.
 - `public/apple-touch-icon.png` : 180 px, carré plein sans coins arrondis, car l'écran d'accueil du téléphone arrondit lui-même.
 - Écartées : la rune dans un cercle de sceau (trop petite en 16 px), les initiales « R L » (une tache en 16 px), la rune seule sans fond (fragile sur onglet clair).
+
+## Aperçu de partage
+
+Piste B, validée (#105) : quand on partage un lien du portfolio (LinkedIn, Slack, messagerie), l'aperçu montre **la taverne de l'auberge** derrière un voile d'encre, côté texte. On y lit « Portfolio · une aventure à découvrir » en arcane, le nom en Cinzel parchemin, un filet d'or, « Développeur web fullstack » en arcane et l'URL. À droite, l'avatar de Galimvar est cerclé d'or.
+
+- `public/share/portfolio.jpg` : 1200 × 630, l'aperçu de l'accueil et des projets sans capture.
+- `public/share/projects/<slug>.jpg` : le haut de la capture desktop du projet, recadré en 1200 × 630.
+- Titre d'un aperçu de projet : « Projet · Rémy Lagarre ». Description : la phrase de sa carte, coupée entre deux mots avec « … » au-delà de 155 caractères.
+- Écartée : la piste sobre (rune Raidho en grand sur fond d'encre), plus discrète dans un fil d'actualité.
 
 ## Avatar
 

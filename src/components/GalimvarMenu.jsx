@@ -91,6 +91,21 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart, onRe
 				visited={visited}
 			/>
 			<div ref={menu.containerRef} className={styles.galimvar} data-open={menu.isOpen}>
+				<button
+					ref={menu.buttonRef}
+					type="button"
+					className={styles.portrait}
+					aria-label="Menu de Galimvar"
+					data-tour="galimvar"
+					aria-expanded={menu.isOpen}
+					aria-controls={MENU_ID}
+					onClick={menu.toggle}
+				>
+					{/* Decorative: the button's name says who he is */}
+					<img src="/galimvar/avatar.webp" alt="" width="192" height="192" />
+				</button>
+
+				{/* After the button: once the menu is open, Tab goes straight to its entries (#104) */}
 				{menu.isOpen && (
 					<ul id={MENU_ID} className={styles.actions}>
 						{actions.map((action, index) => (
@@ -130,20 +145,6 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart, onRe
 						))}
 					</ul>
 				)}
-
-				<button
-					ref={menu.buttonRef}
-					type="button"
-					className={styles.portrait}
-					aria-label="Menu de Galimvar"
-					data-tour="galimvar"
-					aria-expanded={menu.isOpen}
-					aria-controls={MENU_ID}
-					onClick={menu.toggle}
-				>
-					{/* Decorative: the button's name says who he is */}
-					<img src="/galimvar/avatar.webp" alt="" width="192" height="192" />
-				</button>
 			</div>
 		</>
 	)

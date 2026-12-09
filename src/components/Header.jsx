@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useVoyage } from '../adventure/VoyageContext'
 import { SECTIONS } from '../content/sections'
@@ -5,6 +6,7 @@ import { useDisclosure } from '../hooks/useDisclosure'
 import { useMode } from '../mode/ModeContext'
 import ModeSwitch from './ModeSwitch'
 import styles from './Header.module.css'
+import { useHeaderHeight } from './useHeaderHeight'
 
 const NAV_ID = 'main-navigation'
 const UNEXPLORED_ID = 'nav-unexplored'
@@ -17,12 +19,15 @@ export default function Header({ activeSectionId, discovered }) {
 	const { isAdventure } = useMode()
 	const menu = useDisclosure()
 	const { travelTo } = useVoyage()
+	const headerRef = useRef(null)
+	useHeaderHeight(headerRef)
 
 	return (
 		// data-menu-open drives the narrow-screen layout in Header.module.css
-		<header className={styles.header} data-menu-open={menu.isOpen}>
-			<Link to="/" className={styles.logo} aria-label="Rémy Lagarre, retour à l'accueil">
-				R · L
+		<header ref={headerRef} className={styles.header} data-menu-open={menu.isOpen}>
+			{/* The name starts with the visible text (WCAG 2.5.3): "R · L, Rémy Lagarre, accueil" */}
+			<Link to="/" className={styles.logo}>
+				R · L<span className="visually-hidden">, Rémy Lagarre, accueil</span>
 			</Link>
 
 			{/* Only visible on narrow screens (see Header.module.css) */}

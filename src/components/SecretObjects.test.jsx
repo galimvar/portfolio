@@ -65,7 +65,9 @@ describe('Secret objects', () => {
 		readTheInn()
 
 		await user.click(screen.getByRole('button', { name: LUTH }))
-		await user.click(screen.getByRole('button', { name: 'Abandonner, revenir plus tard' }))
+		await user.click(
+			await screen.findByRole('button', { name: 'Abandonner, revenir plus tard' }),
+		)
 
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 		expect(screen.getByRole('button', { name: LUTH })).toBeInTheDocument()

@@ -7,6 +7,22 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-09
+
+### Ajouté
+
+- **Partage et référencement** : un lien du portfolio partagé sur LinkedIn, Slack ou une messagerie affiche un aperçu illustré : la taverne de l'aventure pour l'accueil, la capture du projet pour une page Projet, avec son titre et sa phrase de présentation. Chaque page Projet existe désormais en vrai fichier, lisible par les moteurs de recherche sans JavaScript, et le site publie un `sitemap.xml` et un `robots.txt`. Les pages introuvables ne sont plus indexées.
+
+### Corrigé
+
+- **Navigation au clavier** : un lien vers une section (la navigation, « Chapitre suivant », la carte) y emmène aussi le clavier et le lecteur d'écran, et la touche Tab continue depuis la section atteinte, plus depuis l'en-tête. Les actions du menu de Galimvar suivent maintenant son portrait au clavier.
+- **Lecteurs d'écran** : le logo s'annonce en commençant par ce qu'il affiche (« R · L, Rémy Lagarre, accueil »), et le « + » des questions de la FAQ n'est plus lu.
+- **Liens directs vers une section** : un lien vers `/#contact` ou `/#faq` (partagé sur LinkedIn, par exemple) arrive bien sur la section dans Chrome et Safari, au lieu de s'arrêter un écran trop tôt : la page suit la section pendant que les projets se chargent. En aventure, le titre d'un chapitre atteint par un lien ne passe plus sous l'en-tête quand la navigation tient sur deux lignes.
+
+### Modifié
+
+- **Plus léger en accès direct** : le code de l'aventure (Galimvar, la carte, la visite guidée, le voyage, les mini-jeux) et la page Projet ne sont téléchargés que lorsqu'on en a besoin. Un recruteur en accès direct reçoit 10 Ko de JavaScript et 5 Ko de CSS compressés en moins. En aventure, le tableau du premier décor est demandé dès l'arrivée, sans attendre le code du décor.
+
 ## [0.8.0] - 2026-12-08
 
 ### Ajouté
@@ -129,7 +145,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/galimvar/portfolio/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/galimvar/portfolio/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0

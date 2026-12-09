@@ -25,3 +25,39 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
+
+  # Lighthouse on the production build, one job per visit mode, side by side (#107).
+  # Below 90 in a category, the job fails. Settings: lighthouserc.cjs
+  lighthouse:
+    name: Lighthouse (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    strategy:
+      # One mode failing does not cancel the other: both tables stay readable
+      fail-fast: false
+      matrix:
+        mode: [direct, aventure]
+    env:
+      LHCI_MODE: ${{ matrix.mode }}
+      # The Chrome preinstalled on GitHub's Ubuntu runners
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Measure (3 runs per page) and check the threshold
+        run: npx lhci autorun
+      # Even when the threshold fails: that is when the scores matter most
+      - name: Scores in the job summary
+        if: always()
+        run: node scripts/lighthouse-summary.js >> "$GITHUB_STEP_SUMMARY"
+      - name: Full reports as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.mode }}
+          path: .lighthouseci/reports-${{ matrix.mode }}/
+          retention-days: 90

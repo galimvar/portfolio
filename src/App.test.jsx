@@ -8,9 +8,22 @@ describe('App', () => {
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Rémy Lagarre')
 	})
 
+	it('names the logo starting with what it shows (WCAG 2.5.3, #104)', () => {
+		renderApp('/')
+		// A voice command "click R L" finds it; a screen reader still hears whose site it is
+		expect(
+			screen.getByRole('link', { name: 'R · L, Rémy Lagarre, accueil' }),
+		).toBeInTheDocument()
+	})
+
 	it('renders a not found page for an unknown route', () => {
 		renderApp('/nimporte-quoi')
 		expect(screen.getByRole('heading', { name: 'Page introuvable' })).toBeInTheDocument()
+		// Answered with a 200 by Netlify: search engines must not index it
+		expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+			'content',
+			'noindex',
+		)
 	})
 
 	it('renders the project page for /projets/:slug', () => {

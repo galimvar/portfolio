@@ -9,6 +9,8 @@
 /* The portrait button: a round frame of gold around the avatar */
 .portrait {
 	position: relative;
+	/* Above the entries, which come after it in the HTML (the phone's panel rises behind it) */
+	z-index: 1;
 	display: block;
 	width: 84px;
 	height: 84px;
