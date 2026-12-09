@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderApp } from './test/renderApp'
 
@@ -24,6 +24,11 @@ describe('App', () => {
 			'content',
 			'noindex',
 		)
+	})
+
+	it('names the browser tab after the missing page', async () => {
+		renderApp('/nimporte-quoi')
+		await waitFor(() => expect(document.title).toBe('Page introuvable · Rémy Lagarre'))
 	})
 
 	it('renders the project page for /projets/:slug', () => {
