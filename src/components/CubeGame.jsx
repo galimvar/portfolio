@@ -55,7 +55,7 @@ export default function CubeGame({ onWin, random }) {
 				<img
 					className={styles.circle}
 					src="/secrets/cercle-raidho.webp"
-					alt="La rune Raidho brille au cœur d'un cercle magique"
+					alt="La rune Raidho brille au cœur d’un cercle magique"
 					width="480"
 					height="499"
 				/>
@@ -116,7 +116,7 @@ export default function CubeGame({ onWin, random }) {
 							/>
 						))}
 					</svg>
-					<p className={styles.moves}>Coups joués : {moves}</p>
+					<p className={styles.moves}>Coups joués : {moves}</p>
 				</figure>
 			</div>
 

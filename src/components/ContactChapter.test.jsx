@@ -51,7 +51,6 @@ describe('ContactChapter', () => {
 		)
 	})
 
-	// Red until the TODO(human) of handleSubmit (and of validateContact) is written
 	it('sends nothing with wrong fields, says why, and goes to the first one', async () => {
 		const user = userEvent.setup()
 		const { fetch } = pendingFetch()

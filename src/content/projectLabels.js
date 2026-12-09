@@ -5,8 +5,8 @@
 export const PAGE_SECTIONS = [
 	{ field: 'description', direct: 'Le projet', adventure: 'La quête' },
 	{ field: 'role', direct: 'Mon rôle', adventure: 'Mon rôle dans la compagnie' },
-	{ field: 'challenge', direct: 'La difficulté', adventure: "L'épreuve" },
-	{ field: 'learned', direct: "Ce que j'ai appris", adventure: 'La récompense' },
+	{ field: 'challenge', direct: 'La difficulté', adventure: 'L’épreuve' },
+	{ field: 'learned', direct: 'Ce que j’ai appris', adventure: 'La récompense' },
 ]
 
 /**
@@ -32,8 +32,8 @@ export function getContextLabel(context, isAdventure) {
 		return 'Projet personnel'
 	} else if (context.kind === 'school') {
 		if (context.teamSize > 1) {
-			return "Projet d'école · En équipe de " + context.teamSize
+			return 'Projet d’école · En équipe de ' + context.teamSize
 		}
-		return "Projet d'école en solo"
+		return 'Projet d’école en solo'
 	}
 }

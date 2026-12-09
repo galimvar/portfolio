@@ -26,13 +26,13 @@ export const LUTE_TEXTS = {
 	// the melody being played (string numbers, e.g. [3, 2, 4, 1]) and returns its text
 	hints: [
 		(melody) =>
-			`Oh bah ? Tu galères, allez va... \nPremier indice : la mélodie commence par la corde ${melody[0]}.`,
+			`Oh bah ? Tu galères, allez va… \nPremier indice : la mélodie commence par la corde ${melody[0]}.`,
 		(melody) =>
-			`La fantasy a un incroyable talent c'est pas pour demain ! \nSecond indice : ${melody.length} notes, et la mélodie commence par ${melody.slice(0, 2).join(', ')}.`,
+			`La fantasy a un incroyable talent ? C’est pas pour demain ! \nSecond indice : ${melody.length} notes, et la mélodie commence par ${melody.slice(0, 2).join(', ')}.`,
 	],
 	victory: {
-		text: "Wow ! Un vrai barde ! Je connais deux trois tavernes qui seraient ravies de t'embaucher !",
+		text: 'Wow ! T’as une âme de barde ! Je connais deux-trois tavernes qui seraient ravies de t’embaucher !',
 		expression: 'rire',
 	},
-	help: 'Les cordes s’illuminent dans l’ordre : on joue sans le son. Au clavier, touches 1 à 4. Pas de limite de temps ; une erreur fait réécouter la mélodie.',
+	help: 'Les cordes s’illuminent dans l’ordre : on joue sans le son. Au clavier, touches 1 à 4. Pas de limite de temps ; une erreur fait réécouter la mélodie.',
 }

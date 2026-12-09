@@ -58,7 +58,7 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart, onRe
 	const actions = [
 		{
 			id: 'map',
-			label: "Carte de l'aventure",
+			label: 'Carte de l’aventure',
 			shortLabel: 'Carte',
 			onSelect: () => setIsMapOpen(true),
 		},
@@ -70,7 +70,7 @@ export default function GalimvarMenu({ activeSectionId, visited, onRestart, onRe
 		},
 		{
 			id: 'restart',
-			label: "Recommencer l'aventure",
+			label: 'Recommencer l’aventure',
 			shortLabel: 'Recommencer',
 			onSelect: onRestart,
 		},

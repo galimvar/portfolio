@@ -1,6 +1,5 @@
 import { findSecretObject, loadFoundObjects, saveFoundObjects } from './secretObjects'
 
-// Red until the TODO(human) of findSecretObject is written
 describe('findSecretObject', () => {
 	it('adds the object just won', () => {
 		expect(findSecretObject([], 'cube')).toEqual({ found: ['cube'], celebrate: false })

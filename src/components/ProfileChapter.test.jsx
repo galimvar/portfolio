@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { PROFILE } from '../content/profile'
 import { discoverEveryChapter } from '../test/adventure'
 import { renderApp } from '../test/renderApp'
+import { asRead } from '../test/text'
 
 const chapter = () => within(document.getElementById('profil'))
 
@@ -20,13 +21,12 @@ describe('ProfileChapter', () => {
 		renderIn('direct')
 
 		expect(chapter().getByRole('img', { name: PROFILE.photo.alt })).toBeInTheDocument()
-		expect(chapter().getByText(PROFILE.intro)).toBeInTheDocument()
+		expect(chapter().getByText(asRead(PROFILE.intro))).toBeInTheDocument()
 		expect(
 			chapter().getByRole('heading', { level: 3, name: 'Ouvert aux opportunités' }),
 		).toBeInTheDocument()
 	})
 
-	// Red until the TODO(human) of formatPeriod is written
 	it('tells the journey in order, from the most recent, with its periods', () => {
 		renderIn('direct')
 
@@ -45,7 +45,7 @@ describe('ProfileChapter', () => {
 		expect(
 			chapter().getByRole('heading', { level: 3, name: 'La chronique du voyageur' }),
 		).toBeInTheDocument()
-		expect(chapter().getByText(PROFILE.intro)).toBeInTheDocument()
+		expect(chapter().getByText(asRead(PROFILE.intro))).toBeInTheDocument()
 		expect(screen.queryByRole('heading', { name: 'Parcours' })).not.toBeInTheDocument()
 	})
 })

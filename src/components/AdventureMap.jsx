@@ -74,7 +74,7 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 								{visited.length > 1 ? 's' : ''} sur {SECTIONS.length}
 							</p>
 							<h2 id="map-title" className={styles.title}>
-								Carte de l'aventure
+								Carte de l’aventure
 							</h2>
 						</div>
 						<button
@@ -89,7 +89,7 @@ export default function AdventureMap({ isOpen, onClose, currentId, visited }) {
 						</button>
 					</header>
 
-					<nav aria-label="Chapitres de l'aventure" className={styles.nav}>
+					<nav aria-label="Chapitres de l’aventure" className={styles.nav}>
 						<InkMap visited={visited} currentId={currentId} layout={layout}>
 							{/* Galimvar waits on the current chapter */}
 							{chapters

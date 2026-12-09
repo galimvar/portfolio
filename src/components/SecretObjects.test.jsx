@@ -4,6 +4,7 @@ import { CELEBRATION_LINE, OBJECT_LINES } from '../content/galimvarLines'
 import { discoverEveryChapter } from '../test/adventure'
 import { triggerIntersection } from '../test/intersectionObserver'
 import { renderApp } from '../test/renderApp'
+import { asRead } from '../test/text'
 
 // These tests follow the journey (find, win, celebrate), not the games: each game has its
 // own tests. Here, every game is replaced by a "Gagner" button
@@ -31,7 +32,6 @@ function readTheTower() {
 	triggerIntersection([{ id: 'competences', isIntersecting: true }])
 }
 
-// Red until the TODO(human) of findSecretObject is written
 describe('Secret objects', () => {
 	beforeEach(() => {
 		localStorage.clear()
@@ -82,7 +82,7 @@ describe('Secret objects', () => {
 
 		expect(screen.queryByRole('button', { name: LUTH })).not.toBeInTheDocument()
 		expect(screen.getByRole('log', { name: 'Objets secrets' })).toHaveTextContent(
-			OBJECT_LINES.luth.text,
+			asRead(OBJECT_LINES.luth.text),
 		)
 		expect(screen.getByText('Objets trouvés · 1 / 3')).toBeInTheDocument()
 	})
@@ -109,19 +109,19 @@ describe('Secret objects', () => {
 		await win(user, CUBE)
 
 		expect(screen.getByRole('dialog', { name: 'Objets secrets · 3 / 3' })).toHaveTextContent(
-			CELEBRATION_LINE.text,
+			asRead(CELEBRATION_LINE.text),
 		)
 		await user.click(screen.getByRole('button', { name: 'Merci, Galimvar' }))
 		expect(screen.getByText('Maître des secrets')).toBeInTheDocument()
 	})
 
-	it("puts every object back with « Recommencer l'aventure »", async () => {
+	it('puts every object back with « Recommencer l’aventure »', async () => {
 		localStorage.setItem('objets-trouves', JSON.stringify(['luth']))
 		const user = userEvent.setup()
 		renderApp('/')
 
 		await user.click(screen.getByRole('button', { name: 'Menu de Galimvar' }))
-		await user.click(screen.getByRole('button', { name: "Recommencer l'aventure" }))
+		await user.click(screen.getByRole('button', { name: 'Recommencer l’aventure' }))
 		readTheInn()
 
 		expect(screen.getByRole('button', { name: LUTH })).toBeInTheDocument()

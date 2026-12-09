@@ -158,9 +158,9 @@ export default function LuteGame({ onWin }) {
 function statusText(state, melody) {
 	if (state.phase === 'listening') {
 		return state.mistake
-			? 'Fausse note ! Galimvar rejoue la mélodie…'
+			? 'Fausse note ! Galimvar rejoue la mélodie…'
 			: 'Galimvar joue, écoute bien…'
 	}
 	const count = state.played.length
-	return `à toi de jouer : ${count} ${count > 1 ? 'notes' : 'note'} sur ${melody.length}`
+	return `à toi de jouer : ${count} ${count > 1 ? 'notes' : 'note'} sur ${melody.length}`
 }

@@ -2,10 +2,12 @@ import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import { TOUR_OFFER, TOUR_OFFER_AFTER_FIRE } from '../content/galimvarLines'
+import { OPENING, OPENING_INTRO } from '../content/opening'
 import { BURN_DURATION } from '../opening/useOpeningSequence'
 import { renderApp } from '../test/renderApp'
+import { asRead } from '../test/text'
 
-const opening = () => screen.queryByRole('dialog', { name: 'Comment voulez-vous visiter ?' })
+const opening = () => screen.queryByRole('dialog', { name: OPENING.title })
 const intro = () => screen.queryByRole('dialog', { name: 'Galimvar' })
 const findIntro = () => screen.findByRole('dialog', { name: 'Galimvar' })
 // The profile's title, read even when the chapter is not discovered yet (hidden in the adventure)
@@ -20,16 +22,13 @@ describe('OpeningScreen', () => {
 	})
 	afterEach(() => vi.useRealTimers())
 
-	// Red until the TODO(human) of ModeProvider is written
 	it('asks a first visitor how to visit, in front of the page in direct access', () => {
 		renderApp('/')
 
 		expect(opening()).toBeInTheDocument()
 		expect(
 			screen.getByRole('button', { name: 'Voir le portfolio' }),
-		).toHaveAccessibleDescription(
-			'Tout le portfolio sur une page, sans détour. Idéal si vous êtes pressé.',
-		)
+		).toHaveAccessibleDescription(OPENING.choices[0].text)
 		// What search engine robots see: they never click
 		expect(profileTitle()).toHaveTextContent('Profil')
 	})
@@ -57,10 +56,8 @@ describe('OpeningScreen', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
 
-		expect(await findIntro()).toHaveAccessibleDescription(/Bienvenue, voyageur/)
-		expect(
-			screen.getByRole('button', { name: 'Que l’aventure commence !' }),
-		).toBeInTheDocument()
+		expect(await findIntro()).toHaveAccessibleDescription(/Bienvenue, âme voyageuse/)
+		expect(screen.getByRole('button', { name: OPENING_INTRO.ignite })).toBeInTheDocument()
 	})
 
 	it('does not offer the guided tour before the end of the welcome', async () => {
@@ -72,13 +69,12 @@ describe('OpeningScreen', () => {
 		await findIntro()
 		expect(screen.queryByRole('button', { name: 'Oui, guide-moi' })).toBeNull()
 
-		// Red until the TODO(human) of useOpeningSequence is written
 		await user.click(screen.getByRole('button', { name: 'Passer' }))
 
 		expect(intro()).toBeNull()
 		expect(screen.getByRole('button', { name: 'Oui, guide-moi' })).toBeInTheDocument()
 		// No fire seen: Galimvar offers the tour as usual
-		expect(screen.getByText(TOUR_OFFER.text)).toBeInTheDocument()
+		expect(screen.getByText(asRead(TOUR_OFFER.text))).toBeInTheDocument()
 	})
 
 	it('lets Galimvar apologise for the fire, before offering the tour', async () => {
@@ -91,19 +87,19 @@ describe('OpeningScreen', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
 		await findIntro()
-		await user.click(screen.getByRole('button', { name: 'Que l’aventure commence !' }))
+		await user.click(screen.getByRole('button', { name: OPENING_INTRO.ignite }))
 		act(() => vi.advanceTimersByTime(BURN_DURATION))
 		const [apology, offer] = TOUR_OFFER_AFTER_FIRE
 
 		// Shocked first: one bubble, read at the visitor's pace
-		expect(screen.getByText(apology.text)).toBeInTheDocument()
+		expect(screen.getByText(asRead(apology.text))).toBeInTheDocument()
 		expect(expression('choque')).toBeInTheDocument()
 		expect(screen.queryByRole('button', { name: 'Oui, guide-moi' })).toBeNull()
 
 		await user.click(screen.getByRole('button', { name: apology.reply }))
 
 		// Then he speaks again, and offers the tour
-		expect(screen.getByText(offer.text)).toBeInTheDocument()
+		expect(screen.getByText(asRead(offer.text))).toBeInTheDocument()
 		expect(expression('choque')).toBeNull()
 		expect(expression('parle')).toBeInTheDocument()
 		expect(screen.getByRole('button', { name: 'Oui, guide-moi' })).toBeInTheDocument()
@@ -129,7 +125,7 @@ describe('OpeningScreen', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Commencer l’aventure' }))
 		await findIntro()
-		await user.click(screen.getByRole('button', { name: 'Que l’aventure commence !' }))
+		await user.click(screen.getByRole('button', { name: OPENING_INTRO.ignite }))
 		expect(intro()).toHaveAttribute('data-phase', 'burning')
 
 		act(() => vi.advanceTimersByTime(BURN_DURATION))

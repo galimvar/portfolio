@@ -18,7 +18,6 @@ async function pick(user, name) {
 const RED = 'Chapeau rouge à points blancs'
 const CEP = 'Chapeau brun, pied épais'
 
-// Red until the TODO(human) of pickMushroom is written
 describe('MushroomGame', () => {
 	it('shows the riddle and the four mushrooms as a group of radio buttons', () => {
 		render(<MushroomGame onWin={() => {}} />)
@@ -34,7 +33,7 @@ describe('MushroomGame', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Cueillir' }))
 
-		expect(status()).toHaveTextContent("Choisis d'abord un champignon.")
+		expect(status()).toHaveTextContent('Choisis d’abord un champignon.')
 	})
 
 	it('comments on a wrong mushroom, which stays available, marked as tried', async () => {

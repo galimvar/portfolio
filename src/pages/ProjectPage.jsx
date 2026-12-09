@@ -65,7 +65,7 @@ export default function ProjectPage() {
 				<h1 id="project-title" className={styles.title}>
 					Projet introuvable
 				</h1>
-				<p>Aucun projet ne porte ce nom. Il a peut-être changé d'adresse.</p>
+				<p>Aucun projet ne porte ce nom. Il a peut-être changé d’adresse.</p>
 				{backLink}
 			</section>
 		)
@@ -94,7 +94,7 @@ export default function ProjectPage() {
 			<header className={styles.intro}>
 				{isAdventure && (
 					<p className={styles.eyebrow}>
-						Chapitre {chapterNumber} · {projectsSection.scene} · Le récit d'une quête
+						Chapitre {chapterNumber} · {projectsSection.scene} · Le récit d’une quête
 					</p>
 				)}
 				<p className={styles.context}>{getContextLabel(project.context, isAdventure)}</p>

@@ -10,7 +10,6 @@ async function goFromInnToVillage(user) {
 	await user.click(screen.getByRole('link', { name: 'Les origines' }))
 }
 
-// Red until the TODO(human) of shouldTravel is written
 describe('Voyage', () => {
 	beforeEach(() => {
 		localStorage.clear()

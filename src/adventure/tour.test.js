@@ -5,7 +5,6 @@ const offered = { status: 'offered' }
 const running = (step) => ({ status: 'running', step })
 const done = { status: 'done' }
 
-// Red until the TODO(human) of tourReducer is written
 describe('tourReducer', () => {
 	describe('offer', () => {
 		it('offers the tour to a visitor who never saw it', () => {
