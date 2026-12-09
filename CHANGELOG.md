@@ -9,6 +9,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [1.0.0] - 2026-12-09
 
+Première version publique du portfolio, en ligne sur remy-lagarre.netlify.app : deux façons de le lire, l'accès direct pour aller à l'essentiel, l'aventure pour le découvrir en jouant.
+
 ### Corrigé
 
 - **Page introuvable** : l'onglet du navigateur affiche « Page introuvable · Rémy Lagarre », et plus le titre de l'accueil.
