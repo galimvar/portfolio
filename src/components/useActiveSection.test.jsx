@@ -1,5 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { activeObserverCount, triggerIntersection } from '../test/intersectionObserver'
+import { renderApp } from '../test/renderApp'
 import { scrollPage, setPageMetrics } from '../test/scroll'
 import { useActiveSection } from './useActiveSection'
 
@@ -168,5 +170,32 @@ describe('useActiveSection', () => {
 		unmount()
 
 		expect(activeObserverCount()).toBe(0)
+	})
+})
+
+// #122: in the adventure, after a project page and back, the decor and the active link froze.
+// Leaving the home page unmounts its sections; coming back creates new ones, that the
+// observer of Layout (which stays on screen) must watch instead of the old ones.
+describe('useActiveSection, after a round trip through a project page', () => {
+	beforeEach(() => {
+		localStorage.clear()
+		localStorage.setItem('mode', 'direct')
+	})
+
+	it('follows the reading again once back on the home page', async () => {
+		const user = userEvent.setup()
+		renderApp('/')
+		const [projectLink] = await screen.findAllByRole('link', { name: /^Voir le projet/ })
+
+		await user.click(projectLink)
+		const [backLink] = await screen.findAllByRole('link', { name: 'Retour aux projets' })
+		await user.click(backLink)
+		triggerIntersection([{ id: 'faq', isIntersecting: true }])
+
+		const nav = screen.getByRole('navigation', { name: 'Navigation principale' })
+		expect(within(nav).getByRole('link', { name: 'FAQ' })).toHaveAttribute(
+			'aria-current',
+			'location',
+		)
 	})
 })

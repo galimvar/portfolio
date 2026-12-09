@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Corrigé
+
+- **Retour d'une page Projet en aventure** : après avoir lu une quête puis être revenu sur le panneau de la guilde, le décor et le chapitre souligné dans la navigation suivent à nouveau la lecture, au lieu de rester figés jusqu'au rechargement de la page.
+
 ## [0.9.0] - 2026-12-09
 
 ### Ajouté

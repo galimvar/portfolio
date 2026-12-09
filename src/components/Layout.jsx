@@ -31,7 +31,8 @@ export default function Layout() {
 	// Right after the fire, Galimvar has already introduced himself: his offer changes
 	const [hasBurnt, setHasBurnt] = useState(false)
 	// One observer for the whole page, shared by the navigation and the ambiance
-	const activeSectionId = useActiveSection(SECTION_IDS)
+	// The pathname, not the hash: a new page brings new sections, a new hash does not
+	const activeSectionId = useActiveSection(SECTION_IDS, location.pathname)
 	// Remembered in both modes: a visitor who switches to the adventure keeps their progress
 	const [visitedChapters, resetVisitedChapters] = useVisitedChapters(activeSectionId)
 	// In the adventure, the page holds the chapters discovered so far (docs/design.md,

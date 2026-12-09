@@ -7,9 +7,12 @@ import { isAtPageBottom } from './pageBottom'
  * @param {string[]} sectionIds - ids of the observed sections, in page order.
  *   Must be a stable reference (defined outside the component), otherwise
  *   the effect would restart on every render.
+ * @param {string} pageKey - identifies the page on screen (Layout passes the pathname).
+ *   Leaving a page unmounts its sections, and coming back creates new elements: when the
+ *   key changes, the effect looks for the sections again and observes the new ones (#122)
  * @returns {string | null} id of the active section, or null if none is visible
  */
-export function useActiveSection(sectionIds) {
+export function useActiveSection(sectionIds, pageKey) {
 	const [activeId, setActiveId] = useState(null)
 
 	useEffect(() => {
@@ -56,7 +59,7 @@ export function useActiveSection(sectionIds) {
 			observer.disconnect()
 			window.removeEventListener('scroll', handleScroll)
 		}
-	}, [sectionIds])
+	}, [sectionIds, pageKey])
 
 	return activeId
 }
