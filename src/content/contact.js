@@ -16,7 +16,7 @@ export const CONTACT_FIELDS = ['name', 'company', 'email', 'message']
 
 export const CONTACT_TEXTS = {
 	direct: {
-		intro: 'Merci d’avoir parcouru mon portfolio. Je cherche une alternance pour débuter comme développeur : si votre équipe a une place pour moi, je serais heureux de la rejoindre. Écrivez-moi avec ce formulaire, je vous réponds rapidement.',
+		intro: 'Merci d’avoir parcouru mon portfolio. Je cherche une alternance pour débuter comme développeur : si votre équipe a une place pour moi, je serais heureux de la rejoindre. Écrivez-moi avec ce formulaire, je vous réponds rapidement.',
 		linksTitle: 'Retrouvez-moi aussi sur',
 		links: { linkedin: 'LinkedIn', github: 'GitHub', cv: 'Télécharger mon CV (PDF)' },
 		labels: {
@@ -35,12 +35,12 @@ export const CONTACT_TEXTS = {
 		},
 		submit: 'Envoyer',
 		sending: 'Envoi en cours…',
-		sent: { title: 'Message envoyé, merci !', text: 'Je vous réponds au plus vite.' },
+		sent: { title: 'Message envoyé, merci !', text: 'Je vous réponds au plus vite.' },
 		// The failure message wraps a link to LinkedIn: before, link, after
 		failure: ['L’envoi a échoué. Réessayez dans un moment, ou écrivez-moi sur ', '.'],
 	},
 	adventure: {
-		intro: 'Te voilà au bout de ton périple, voyageur. Je cherche une guilde pour mes prochaines aventures : si la tienne a besoin d’un nouvel aventurier, je serais heureux de la rejoindre. Pour me le faire savoir, envoie-moi un hibou numérique en remplissant ce parchemin.',
+		intro: 'Te voilà au bout de ton périple. Je cherche une guilde pour mes prochaines aventures : si la tienne a besoin d’un nouvel aventurier, je serais heureux de la rejoindre. Pour me le faire savoir, envoie-moi un hibou numérique en remplissant ce parchemin.',
 		linksTitle: 'Mes autres repaires',
 		links: { linkedin: 'LinkedIn', github: 'GitHub', cv: 'Emporter mon CV (PDF)' },
 		labels: {
@@ -59,9 +59,9 @@ export const CONTACT_TEXTS = {
 		},
 		submit: 'Envoyer le hibou',
 		sending: 'Le hibou prend son envol…',
-		sent: { title: 'Ton hibou s’est envolé !', text: 'Je te réponds au plus vite.' },
+		sent: { title: 'Ton hibou s’est envolé !', text: 'Je te réponds au plus vite.' },
 		failure: [
-			'Zut ! Les hiboux postaux sont chez le vétérinaire des créatures magiques. Réessaie plus tard, ou écris-moi sur ',
+			'Zut ! Les hiboux postaux sont chez le vétérinaire des créatures magiques. Réessaie plus tard, ou écris-moi sur ',
 			'.',
 		],
 	},

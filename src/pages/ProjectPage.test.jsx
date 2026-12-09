@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PROJECTS } from '../data/projects'
 import { renderApp } from '../test/renderApp'
+import { asRead } from '../test/text'
 
 const [first, second, third] = PROJECTS
 
@@ -13,7 +14,7 @@ describe('ProjectPage', () => {
 		expect(
 			await screen.findByRole('heading', { level: 1, name: second.title }),
 		).toBeInTheDocument()
-		expect(screen.getByText(second.summary)).toBeInTheDocument()
+		expect(screen.getByText(asRead(second.summary))).toBeInTheDocument()
 	})
 
 	it('names the browser tab after the project', async () => {

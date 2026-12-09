@@ -30,7 +30,7 @@ export default function NextChapter({ next }) {
 					</span>
 				</>
 			) : (
-				<>Section suivante : {next.label}</>
+				<>Section suivante : {next.label}</>
 			)}
 			<svg
 				aria-hidden="true"

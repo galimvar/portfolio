@@ -60,8 +60,8 @@ export default function Home() {
 				</h1>
 				<p className={styles.role}>Développeur web fullstack junior</p>
 				<p className={styles.pitch}>
-					Plus de 10 ans d'animation, de jeux et d'escape games : j'ai conçu des
-					expériences pour les autres. Aujourd'hui, je les code.
+					Plus de dix ans d’animation, de jeux et d’escape games : j’ai conçu des
+					expériences pour les autres. Aujourd’hui, je les code.
 				</p>
 				<NextChapter next={otherSections[0]} />
 				{/* The lute hides in the inn's painting (docs/design.md, "Objets secrets") */}

@@ -72,13 +72,13 @@ describe('Chapters to discover (#80)', () => {
 			).not.toHaveAccessibleDescription()
 		})
 
-		it("closes the page on the inn again with « Recommencer l'aventure »", async () => {
+		it('closes the page on the inn again with « Recommencer l’aventure »', async () => {
 			localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
 			const user = userEvent.setup()
 			renderApp('/')
 
 			await user.click(screen.getByRole('button', { name: 'Menu de Galimvar' }))
-			await user.click(screen.getByRole('button', { name: "Recommencer l'aventure" }))
+			await user.click(screen.getByRole('button', { name: 'Recommencer l’aventure' }))
 
 			expect(shownChapters()).toEqual(['accueil'])
 		})

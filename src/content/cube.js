@@ -31,12 +31,12 @@ export const CUBE_TEXTS = {
 		'Ah bah, nous voilà bien, tiens… Le cube de voyage est fermé. Il ne s’ouvre que si la rune est reformée. Touche une pièce pour la faire tourner d’un quart de tour.',
 	// After 20 moves, then after 40 (see getHint): the gentlest first
 	hints: [
-		'ᚱ, c’est Raidho, la rune du voyage. Pas étonnant qu’elle soit sur le cube : ton voyage n’est pas encore terminé !',
-		'Mets des lunettes, j’ai pas de sort pour te rendre la vue… Tu n’en as pas ? C’est moche, fallait venir préparé ! Bon, compare chaque pièce au modèle : celles qui brillent sont bien placées, n’y touche plus.',
+		'ᚱ, c’est Raidho, la rune du voyage. Pas étonnant qu’elle soit sur le cube : ton voyage n’est pas encore terminé !',
+		'Mets des lunettes, j’ai pas de sort pour te rendre la vue… Tu n’en as pas ? C’est moche, fallait prévoir le coup ! Bon, compare chaque pièce au modèle : celles qui brillent sont bien placées, n’y touche plus.',
 	],
 	victory: {
-		text: 'Aaah ! Tu m’as fait peur ! J’ai cru qu’il était cassé. C’est un artefact magique d’une grande puissance ! Bravo, en tout cas !',
+		text: 'Aaah ! Tu m’as fait peur ! J’ai cru qu’il était cassé. C’est un artefact magique d’une grande puissance ! Bravo, en tout cas !',
 		expression: 'crane',
 	},
-	help: 'Chaque pièce est un bouton : clic, toucher ou Entrée la tourne. Une pièce bien placée s’illumine.',
+	help: 'Chaque pièce est un bouton : clic, toucher ou Entrée la tourne. Une pièce bien placée s’illumine.',
 }

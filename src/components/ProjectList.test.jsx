@@ -40,7 +40,7 @@ describe('ProjectList', () => {
 		expect(screen.getByRole('status')).toHaveTextContent('Chargement des projets')
 
 		// findBy… waits (up to 1 s) for the element to appear: the projects arrive asynchronously
-		expect(await screen.findByRole('heading', { name: "Vi'Assist" })).toBeInTheDocument()
+		expect(await screen.findByRole('heading', { name: 'Vi’Assist' })).toBeInTheDocument()
 		expect(screen.queryByText('Chargement des projets…')).not.toBeInTheDocument()
 	})
 
