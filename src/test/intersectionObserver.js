@@ -49,7 +49,11 @@ export function triggerIntersection(changes) {
 		for (const observer of observers) {
 			const entries = changes
 				.map(({ id, isIntersecting }) => {
-					const target = [...observer.elements].find((element) => element.id === id)
+					// Same behavior as real browsers: an element removed from the page (unmounted
+					// by React) is still observed, but never reported again. #122
+					const target = [...observer.elements].find(
+						(element) => element.id === id && element.isConnected,
+					)
 					return (
 						target && {
 							target,
