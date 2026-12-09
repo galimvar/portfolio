@@ -133,7 +133,6 @@ describe('AdventureMap', () => {
 		const drawing = () => screen.getByRole('dialog').querySelector('img[src^="/map/"]')
 		const places = () => screen.getAllByRole('link', { name: /^Chapitre \d/ })
 
-		// Red until the TODO(human) of useMediaQuery is written
 		it('shows the tall map, with every chapter still a link on it', async () => {
 			setNarrowScreen(true)
 			const user = userEvent.setup()

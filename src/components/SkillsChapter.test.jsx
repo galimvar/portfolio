@@ -27,7 +27,6 @@ describe('SkillsChapter', () => {
 		).toBeInTheDocument()
 	})
 
-	// Red until the TODO(human) of countProjectsByTechnology is written
 	it('leads each technology used by projects to the filtered list, with its count', async () => {
 		renderIn('direct')
 

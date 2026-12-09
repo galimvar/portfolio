@@ -32,7 +32,6 @@ function readTheTower() {
 	triggerIntersection([{ id: 'competences', isIntersecting: true }])
 }
 
-// Red until the TODO(human) of findSecretObject is written
 describe('Secret objects', () => {
 	beforeEach(() => {
 		localStorage.clear()

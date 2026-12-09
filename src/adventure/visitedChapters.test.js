@@ -5,7 +5,6 @@ import {
 	saveVisitedChapters,
 } from './visitedChapters'
 
-// Red until the TODO(human) of addVisitedChapter is written
 describe('addVisitedChapter', () => {
 	it('adds the chapter being read', () => {
 		expect(addVisitedChapter([], 'profil')).toEqual(['profil'])

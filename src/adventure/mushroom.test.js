@@ -1,6 +1,5 @@
 import { initialMushroomState, pickMushroom } from './mushroom'
 
-// Red until the TODO(human) of pickMushroom is written
 describe('pickMushroom', () => {
 	it('wins with the cep', () => {
 		expect(pickMushroom(initialMushroomState, 'brun')).toMatchObject({ won: true, wrong: null })

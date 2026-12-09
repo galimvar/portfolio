@@ -9,7 +9,6 @@ const FIRST_TRIP = {
 	toId: 'profil',
 }
 
-// Red until the TODO(human) of shouldTravel is written
 describe('shouldTravel', () => {
 	it('plays the voyage to a chapter not read yet, in adventure mode', () => {
 		expect(shouldTravel(FIRST_TRIP)).toBe(true)

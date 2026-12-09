@@ -2,7 +2,6 @@ import { getHint } from './hints'
 
 const HINTS = ['first', 'second']
 
-// Red until the TODO(human) of getHint is written
 describe('getHint', () => {
 	it('gives no hint before 2 failures', () => {
 		expect(getHint(HINTS, 0)).toBeNull()

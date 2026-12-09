@@ -19,7 +19,6 @@ const status = () => screen.getByRole('status')
 /** A string that is not the first note of the melody */
 const wrongFirstNote = (melody) => (melody[0] === 1 ? 2 : 1)
 
-// Red until the TODO(human) of checkMelody (and of getHint, for the hints) is written
 describe('LuteGame', () => {
 	beforeEach(() => vi.useFakeTimers())
 	afterEach(() => vi.useRealTimers())

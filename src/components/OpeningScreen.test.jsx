@@ -22,7 +22,6 @@ describe('OpeningScreen', () => {
 	})
 	afterEach(() => vi.useRealTimers())
 
-	// Red until the TODO(human) of ModeProvider is written
 	it('asks a first visitor how to visit, in front of the page in direct access', () => {
 		renderApp('/')
 
@@ -70,7 +69,6 @@ describe('OpeningScreen', () => {
 		await findIntro()
 		expect(screen.queryByRole('button', { name: 'Oui, guide-moi' })).toBeNull()
 
-		// Red until the TODO(human) of useOpeningSequence is written
 		await user.click(screen.getByRole('button', { name: 'Passer' }))
 
 		expect(intro()).toBeNull()

@@ -101,7 +101,6 @@ describe('useActiveSection', () => {
 		expect(activeText()).toBe('profil')
 	})
 
-	// Red until the TODO(human) of isAtPageBottom is written
 	describe('at the bottom of the page (issue #11)', () => {
 		it('activates the last section, even if it never reached the band', () => {
 			render(<TestPage />)
