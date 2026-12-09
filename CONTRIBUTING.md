@@ -30,6 +30,30 @@ Le force-push et la suppression de ces deux branches sont interdits.
 4. Pousser la branche et ouvrir une PR vers `dev` en suivant le template.
 5. Relire le diff et l'aperçu Netlify (ordinateur et mobile 375px), puis fusionner avec **Squash and merge**.
 
+### Lighthouse dans la CI
+
+À chaque PR, la CI mesure le build de production avec [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci), dans deux jobs lancés en parallèle :
+
+- **`Lighthouse (direct)`** : une première visite, telle que la voit un recruteur, avec l'écran de choix du mode par-dessus le site ;
+- **`Lighthouse (aventure)`** : un visiteur qui a choisi l'aventure. `scripts/lighthouse-mode.cjs` enregistre le mode avant chaque mesure.
+
+Chaque job mesure l'accueil et une page Projet, 3 fois chacune, et retient le passage médian. **Sous 90 dans l'une des 4 catégories** (performance, accessibilité, bonnes pratiques, référencement), le job échoue.
+
+Pour lire le résultat depuis la PR : **Details** sur le job, puis **Summary**.
+
+- Le tableau des scores s'affiche en haut de la page.
+- Les rapports complets sont dans l'artefact `lighthouse-direct` ou `lighthouse-aventure`, en bas de la même page : un fichier `.html` par mesure, à ouvrir dans le navigateur.
+
+Les réglages sont dans `lighthouserc.cjs`. Pour mesurer en local :
+
+```bash
+npm run build
+npx lhci autorun                     # accès direct
+LHCI_MODE=aventure npx lhci autorun  # aventure (CHROME_PATH doit pointer vers Chrome)
+```
+
+Une extension du navigateur ou de l'éditeur qui injecte du code dans la page (Console Ninja, par exemple) fausse la mesure locale : en cas d'écart avec la CI, c'est la CI qui fait foi.
+
 ### Messages de commit
 
 ```
