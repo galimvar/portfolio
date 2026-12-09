@@ -345,6 +345,16 @@ Piste B, validée (#105) : quand on partage un lien du portfolio (LinkedIn, Slac
 - Titre d'un aperçu de projet : « Projet · Rémy Lagarre ». Description : la phrase de sa carte, coupée entre deux mots avec « … » au-delà de 155 caractères.
 - Écartée : la piste sobre (rune Raidho en grand sur fond d'encre), plus discrète dans un fil d'actualité.
 
+## Typographie des contenus
+
+Décidée à la relecture finale (#117) : tous les textes affichés suivent la typographie française.
+
+- **Apostrophe typographique** `’`, jamais l'apostrophe droite `'`.
+- **Espace fine insécable** (U+202F) avant `? ! ;`, **espace insécable** (U+00A0) avant `:` et `%`, et à l'intérieur des guillemets `« »`. Une ligne ne commence jamais par l'un de ces signes.
+- **Points de suspension** en un seul caractère `…`.
+- `src/content/typography.test.js` vérifie ces règles sur chaque texte de `src/content/` et de `data/projects.js`. Dans les tests, `asRead()` (`src/test/text.js`) donne un texte tel que Testing Library le lit sur la page, espaces insécables remplacées.
+- **Écriture inclusive sans point médian** : le visiteur est une « âme voyageuse », les gens sont « pressés » ou des « âmes courageuses », et Galimvar complimente une « vraie truffe des bois ». Le ton de Galimvar reste familier et drôle.
+
 ## Avatar
 
 **Galimvar Moeris, mage de bataille** : le personnage de jeu de rôle de Rémy, avec **le visage de Rémy** (crâne rasé, lunettes rondes noires, barbe courte). Sûr de lui, un brin orgueilleux, le ton tranchant mais drôle.

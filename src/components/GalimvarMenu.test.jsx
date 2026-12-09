@@ -46,7 +46,7 @@ describe('GalimvarMenu', () => {
 		await user.click(portrait)
 		await user.tab()
 
-		expect(screen.getByRole('button', { name: "Carte de l'aventure" })).toHaveFocus()
+		expect(screen.getByRole('button', { name: 'Carte de l’aventure' })).toHaveFocus()
 	})
 
 	it('closes his menu on Escape and gives the focus back to him', async () => {

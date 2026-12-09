@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { CUBE_TEXTS } from '../content/cube'
 import CubeGame from './CubeGame'
+import { asRead } from '../test/text'
 
 // A "random" that always says 0: every piece starts in its place, then the scramble turns
 // the first four once, so each of them needs three more quarter turns
@@ -63,9 +64,9 @@ describe('CubeGame', () => {
 		await play(19)
 		expect(screen.queryByText('Indice de Galimvar')).toBeNull()
 		await play(1)
-		expect(screen.getByText(CUBE_TEXTS.hints[0])).toBeInTheDocument()
+		expect(screen.getByText(asRead(CUBE_TEXTS.hints[0]))).toBeInTheDocument()
 		await play(20)
-		expect(screen.getByText(CUBE_TEXTS.hints[1])).toBeInTheDocument()
+		expect(screen.getByText(asRead(CUBE_TEXTS.hints[1]))).toBeInTheDocument()
 	})
 
 	it('is won when the rune is restored: the circle shines, and the cube can be taken', async () => {
@@ -76,7 +77,7 @@ describe('CubeGame', () => {
 		await solve(user)
 
 		expect(screen.getByRole('img', { name: /La rune Raidho/ })).toBeInTheDocument()
-		expect(screen.getByText(CUBE_TEXTS.victory.text)).toBeInTheDocument()
+		expect(screen.getByText(asRead(CUBE_TEXTS.victory.text))).toBeInTheDocument()
 		await user.click(screen.getByRole('button', { name: 'Emporter le cube' }))
 		expect(onWin).toHaveBeenCalledOnce()
 	})

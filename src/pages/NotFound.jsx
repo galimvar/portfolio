@@ -8,7 +8,7 @@ export default function NotFound() {
 			<meta name="robots" content="noindex" />
 			<h1 id="not-found-title">Page introuvable</h1>
 			<p>Ce chemin ne mène nulle part. Même Galimvar ne le trouve pas sur sa carte.</p>
-			<Link to="/">Retour à l'accueil</Link>
+			<Link to="/">Retour à l’accueil</Link>
 		</section>
 	)
 }

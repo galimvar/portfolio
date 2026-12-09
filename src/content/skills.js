@@ -40,7 +40,7 @@ export const SKILL_GROUPS = [
 	},
 	{
 		title: 'Outils et méthodes',
-		phrase: 'Travailler en équipe : branches, revues de code, tickets et tests.',
+		phrase: 'Travailler en équipe : branches, revues de code, tickets et tests.',
 		rune: 'ᛗ',
 		skills: [
 			{ label: 'Git et GitHub' },

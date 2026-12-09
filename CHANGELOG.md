@@ -11,6 +11,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 - **Retour d'une page Projet en aventure** : après avoir lu une quête puis être revenu sur le panneau de la guilde, le décor et le chapitre souligné dans la navigation suivent à nouveau la lecture, au lieu de rester figés jusqu'au rechargement de la page.
 
+### Modifié
+
+- **Relecture finale des contenus** : fautes corrigées, résumés de projets alignés sur ce que les projets font vraiment, dates de l'alternance précisées (dès janvier 2027), et des répliques de Galimvar qui s'adressent à toutes et à tous sans perdre leur humour. Les textes suivent maintenant la typographie française : apostrophes typographiques, et espaces insécables qui empêchent un « ? » ou un « : » de se retrouver seul en début de ligne.
+
 ## [0.9.0] - 2026-12-09
 
 ### Ajouté

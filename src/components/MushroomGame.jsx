@@ -93,7 +93,7 @@ export default function MushroomGame({ onWin }) {
 
 /** What Galimvar says under the mushrooms */
 function statusText(game, nothingChosen) {
-	if (nothingChosen) return "Choisis d'abord un champignon."
+	if (nothingChosen) return 'Choisis d’abord un champignon.'
 	if (game.wrong === null) return ''
 	return `${MUSHROOM_TEXTS.comments[game.wrong]} Essai ${game.failures + 1}.`
 }

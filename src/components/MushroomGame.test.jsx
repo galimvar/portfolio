@@ -34,7 +34,7 @@ describe('MushroomGame', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Cueillir' }))
 
-		expect(status()).toHaveTextContent("Choisis d'abord un champignon.")
+		expect(status()).toHaveTextContent('Choisis d’abord un champignon.')
 	})
 
 	it('comments on a wrong mushroom, which stays available, marked as tried', async () => {

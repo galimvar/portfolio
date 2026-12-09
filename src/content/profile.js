@@ -8,7 +8,7 @@ export const PROFILE = {
 		src: '/profile/remy.webp',
 		alt: 'Portrait de Rémy Lagarre dans son atelier, devant un écran de code',
 	},
-	intro: 'Pendant plus de dix ans, j’ai accompagné des groupes de jeunes pour qu’ils donnent vie à leurs projets, puis j’ai conçu et animé des escape games pour des équipes en entreprise. J’ai toujours aimé construire des choses qui fonctionnent pour les autres. Aujourd’hui, je reviens au développement, ma première formation : réfléchir à un problème concret, imaginer sa solution et la coder.',
+	intro: 'Pendant plus de dix ans, j’ai accompagné des groupes de jeunes pour qu’ils donnent vie à leurs projets, puis j’ai conçu et animé des escape games pour des équipes en entreprise. J’ai toujours aimé construire des choses qui fonctionnent pour les autres. Aujourd’hui, je reviens au développement, ma première formation : réfléchir à un problème concret, imaginer sa solution et la coder.',
 	opportunities: {
 		title: 'Ouvert aux opportunités',
 		// Each line: a highlighted part, then the rest
@@ -19,8 +19,8 @@ export const PROFILE = {
 			},
 			{ strong: '', text: '4 jours en entreprise, 1 jour en formation (le vendredi)' },
 			{
-				strong: 'Disponible dès janvier',
-				text: ' · Nantes et nord Loire-Atlantique, télétravail partiel ou total bienvenu',
+				strong: 'Disponible dès janvier 2027',
+				text: ' · Nantes et nord de la Loire-Atlantique, télétravail partiel ou total bienvenu',
 			},
 		],
 	},
@@ -35,7 +35,7 @@ export const PROFILE = {
 			start: 2026,
 			end: null,
 			name: 'Ada Tech School, Nantes',
-			detail: 'Formation développeur fullstack, en alternance',
+			detail: 'Formation développeur fullstack, en alternance dès 2027',
 			kept: 'Des projets en équipe, le Gitflow, les user stories, les revues de code, la collaboration et l’entraide dans le code',
 			dev: true,
 		},
@@ -44,14 +44,14 @@ export const PROFILE = {
 			end: null,
 			name: 'Micro-entrepreneur, Aq’Ab’Al Design',
 			detail: 'Team building en escape game',
-			kept: 'Concevoir une expérience pour un public, la tester, l’ajuster ; comprendre le besoin d’un client',
+			kept: 'Concevoir une expérience pour un public, la tester, l’ajuster ; comprendre le besoin d’un client',
 		},
 		{
 			start: 2020,
 			end: 2022,
 			name: 'Responsable du service jeunesse, La Barakatous',
 			detail: 'Derval · Refonte du service',
-			kept: 'Organiser, prioriser, tenir un budget ; mener une refonte complète du secteur avec une équipe',
+			kept: 'Organiser, prioriser, tenir un budget ; mener une refonte complète du secteur avec une équipe',
 		},
 		{
 			start: 2011,

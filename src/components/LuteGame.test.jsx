@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { LUTE_TEXTS, MELODIES } from '../content/lute'
 import LuteGame from './LuteGame'
+import { asRead } from '../test/text'
 
 // The melodies are played with fake timers, moved forward by the tests. user-event waits on
 // real timers between its steps, so the events are fired directly here.
@@ -89,7 +90,7 @@ describe('LuteGame', () => {
 			playKeys(melody)
 		}
 
-		expect(screen.getByText(LUTE_TEXTS.victory.text)).toBeInTheDocument()
+		expect(screen.getByText(asRead(LUTE_TEXTS.victory.text))).toBeInTheDocument()
 		fireEvent.click(screen.getByRole('button', { name: 'Emporter le luth' }))
 		expect(onWin).toHaveBeenCalledOnce()
 	})

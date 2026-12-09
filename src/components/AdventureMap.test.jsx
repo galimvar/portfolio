@@ -5,7 +5,7 @@ import { renderApp } from '../test/renderApp'
 
 async function openMap(user) {
 	await user.click(screen.getByRole('button', { name: 'Menu de Galimvar' }))
-	await user.click(screen.getByRole('button', { name: "Carte de l'aventure" }))
+	await user.click(screen.getByRole('button', { name: 'Carte de l’aventure' }))
 }
 
 describe('AdventureMap', () => {
@@ -23,9 +23,9 @@ describe('AdventureMap', () => {
 
 		await openMap(user)
 
-		expect(screen.getByRole('dialog', { name: "Carte de l'aventure" })).toBeInTheDocument()
+		expect(screen.getByRole('dialog', { name: 'Carte de l’aventure' })).toBeInTheDocument()
 		expect(
-			screen.getByRole('navigation', { name: "Chapitres de l'aventure" }),
+			screen.getByRole('navigation', { name: 'Chapitres de l’aventure' }),
 		).toBeInTheDocument()
 	})
 
@@ -83,13 +83,13 @@ describe('AdventureMap', () => {
 		expect(screen.getByRole('button', mushroom)).toBeInTheDocument()
 	})
 
-	it("starts again from zero with « Recommencer l'aventure »", async () => {
+	it('starts again from zero with « Recommencer l’aventure »', async () => {
 		localStorage.setItem('chapitres-parcourus', JSON.stringify(['accueil', 'profil']))
 		const user = userEvent.setup()
 		renderApp('/')
 
 		await user.click(screen.getByRole('button', { name: 'Menu de Galimvar' }))
-		await user.click(screen.getByRole('button', { name: "Recommencer l'aventure" }))
+		await user.click(screen.getByRole('button', { name: 'Recommencer l’aventure' }))
 		await openMap(user)
 
 		expect(screen.getByText('0 chapitre parcouru sur 6')).toBeInTheDocument()

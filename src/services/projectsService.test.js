@@ -18,7 +18,7 @@ describe('projectsService', () => {
 
 	it('finds a project by its slug', async () => {
 		const project = await getProjectBySlug('viassist')
-		expect(project.title).toBe("Vi'Assist")
+		expect(project.title).toBe('Vi’Assist')
 	})
 
 	it('returns null for an unknown slug', async () => {

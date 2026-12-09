@@ -4,12 +4,12 @@
  */
 export const OPENING = {
 	eyebrow: 'Rémy Lagarre · Développeur web fullstack junior',
-	title: 'Comment voulez-vous visiter ?',
+	title: 'Comment voulez-vous visiter ?',
 	choices: [
 		{
 			mode: 'direct',
 			title: 'Accès direct',
-			text: 'Tout le portfolio sur une page, sans détour. Idéal si vous êtes pressé.',
+			text: 'Tout le portfolio sur une page, sans détour. Idéal si le temps vous est compté.',
 			action: 'Voir le portfolio',
 		},
 		{
@@ -29,7 +29,7 @@ export const OPENING = {
  */
 export const OPENING_INTRO = {
 	speaker: 'Galimvar',
-	line: 'Bienvenue, voyageur. Je suis Galimvar, grand mage de bataille en Pangée. Je vais te guider à travers l’histoire de Rémy, six chapitres de l’auberge à la porte du village. Prêt ?',
-	ignite: 'Que l’aventure commence !',
+	line: 'Bienvenue, âme voyageuse. Je suis Galimvar, grand mage de bataille en Pangée. Je vais te guider à travers l’histoire de Rémy, six chapitres de l’auberge à la porte du village. Prêt ?',
+	ignite: 'Que l’aventure commence !',
 	skip: 'Passer',
 }
