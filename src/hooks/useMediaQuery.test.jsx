@@ -4,7 +4,6 @@ import { useMediaQuery } from './useMediaQuery'
 
 const PHONE = '(max-width: 40rem)'
 
-// Red until the TODO(human) of useMediaQuery is written
 describe('useMediaQuery', () => {
 	it('says false when the query does not match', () => {
 		const { result } = renderHook(() => useMediaQuery(PHONE))

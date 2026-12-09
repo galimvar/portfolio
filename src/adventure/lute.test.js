@@ -1,7 +1,6 @@
 import { MELODIES } from '../content/lute'
 import { checkMelody, initialLuteState, luteReducer } from './lute'
 
-// Red until the TODO(human) of checkMelody is written
 describe('checkMelody', () => {
 	it('is incomplete while every note played so far is right', () => {
 		expect(checkMelody([1, 3, 2], [])).toBe('incomplete')

@@ -25,7 +25,6 @@ describe('projectsService', () => {
 		expect(await getProjectBySlug('does-not-exist')).toBeNull()
 	})
 
-	// Red until the TODO(human) of getAdjacentProjects is written
 	it('gives a project page its project and its neighbours', async () => {
 		const [first, second, third] = PROJECTS
 		const page = await getProjectPage(second.slug)
@@ -39,7 +38,6 @@ describe('projectsService', () => {
 		expect(await getProjectPage('does-not-exist')).toBeNull()
 	})
 
-	// Red until the TODO(human) of getProjectPage is written
 	it('takes the neighbours among the filtered projects', async () => {
 		// The last backend project: among all projects, its neighbours are not backend ones
 		const backend = filterProjects(PROJECTS, 'backend')

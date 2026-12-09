@@ -27,7 +27,6 @@ describe('ProfileChapter', () => {
 		).toBeInTheDocument()
 	})
 
-	// Red until the TODO(human) of formatPeriod is written
 	it('tells the journey in order, from the most recent, with its periods', () => {
 		renderIn('direct')
 

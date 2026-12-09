@@ -18,7 +18,6 @@ async function solve(user) {
 	}
 }
 
-// Red until the TODO(human) of rotatePiece, isPieceRight and isRuneRestored are written
 describe('CubeGame', () => {
 	it('shows seven pieces to turn (the two stones do not turn) and the rune to restore', () => {
 		render(<CubeGame onWin={() => {}} random={NO_CHANCE} />)

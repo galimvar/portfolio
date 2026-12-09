@@ -4,7 +4,6 @@ import { TOUR_OFFER, TOUR_STEPS } from '../content/galimvarLines'
 import { renderApp } from '../test/renderApp'
 import { asRead } from '../test/text'
 
-// Red until the TODO(human) of tourReducer is written
 describe('TourGuide', () => {
 	beforeEach(() => {
 		localStorage.clear()

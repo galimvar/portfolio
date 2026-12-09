@@ -1,6 +1,5 @@
 import { countProjectsByTechnology } from './countProjectsByTechnology'
 
-// Red until the TODO(human) of countProjectsByTechnology is written
 describe('countProjectsByTechnology', () => {
 	it('counts the projects using each technology', () => {
 		const projects = [

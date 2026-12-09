@@ -139,7 +139,6 @@ describe('useDisclosure', () => {
 		expect(button).not.toHaveFocus()
 	})
 
-	// Red until the TODO(human) of useDisclosure is written
 	describe('click outside', () => {
 		it('closes when the visitor clicks outside the menu', async () => {
 			const user = userEvent.setup()

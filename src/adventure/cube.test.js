@@ -18,7 +18,6 @@ describe('turnSpoke', () => {
 	})
 })
 
-// Red until the TODO(human) of rotatePiece, isPieceRight and isRuneRestored are written
 describe('rotatePiece', () => {
 	const pieces = [
 		{ spokes: ['N'], rotation: 0 },

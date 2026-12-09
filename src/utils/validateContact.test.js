@@ -7,7 +7,6 @@ const valid = {
 	message: 'Bonjour Rémy',
 }
 
-// Red until the TODO(human) of validateContact is written
 describe('validateContact', () => {
 	it('finds nothing wrong in a complete form, without a company', () => {
 		expect(validateContact(valid)).toEqual({})

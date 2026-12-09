@@ -1,6 +1,5 @@
 import { formatPeriod } from './formatPeriod'
 
-// Red until the TODO(human) of formatPeriod is written
 describe('formatPeriod', () => {
 	it('shows a period of several years with an en dash', () => {
 		expect(formatPeriod(2011, 2018)).toBe('2011 – 2018')
