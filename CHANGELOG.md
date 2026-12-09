@@ -7,6 +7,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-09
+
 ### Ajouté
 
 - **Partage et référencement** : un lien du portfolio partagé sur LinkedIn, Slack ou une messagerie affiche un aperçu illustré : la taverne de l'aventure pour l'accueil, la capture du projet pour une page Projet, avec son titre et sa phrase de présentation. Chaque page Projet existe désormais en vrai fichier, lisible par les moteurs de recherche sans JavaScript, et le site publie un `sitemap.xml` et un `robots.txt`. Les pages introuvables ne sont plus indexées.
@@ -143,7 +145,8 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration de déploiement Netlify (repli SPA).
 - Templates d'issue et de pull request, licence MIT.
 
-[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/galimvar/portfolio/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/galimvar/portfolio/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/galimvar/portfolio/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/galimvar/portfolio/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/galimvar/portfolio/compare/v0.5.0...v0.6.0
