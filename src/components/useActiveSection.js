@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isAtPageBottom } from './pageBottom'
+import { pickActiveSection } from './pickActiveSection'
 
 /**
  * Tracks which page section is currently being read.
@@ -24,12 +25,27 @@ export function useActiveSection(sectionIds, pageKey) {
 			.map((id) => document.getElementById(id))
 			.filter((element) => element !== null)
 
+		// The browser only reports CHANGES (a section enters or leaves the band), never the
+		// whole picture: we keep it ourselves, to know who is still inside (slow scroll bug)
+		const inBand = new Set()
+
+		const showSectionInBand = () => {
+			const picked = pickActiveSection(sectionIds, inBand)
+			// Empty band, between two sections: keep the last one, so the underline does not blink
+			if (picked !== null) {
+				setActiveId(picked)
+			}
+		}
+
 		const observer = new IntersectionObserver((entries) => {
 			for (const entry of entries) {
 				if (entry.isIntersecting) {
-					setActiveId(entry.target.id)
+					inBand.add(entry.target.id)
+				} else {
+					inBand.delete(entry.target.id)
 				}
 			}
+			showSectionInBand()
 		}, options)
 
 		elements.forEach((element) => {
@@ -48,6 +64,9 @@ export function useActiveSection(sectionIds, pageKey) {
 			)
 			if (lastSection && atBottom) {
 				setActiveId(lastSection.id)
+			} else {
+				// Leaving the bottom: the browser reports nothing new, the band still knows
+				showSectionInBand()
 			}
 		}
 		// passive: tells the browser we never cancel the scroll, so it can scroll without waiting
