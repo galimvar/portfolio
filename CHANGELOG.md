@@ -7,6 +7,10 @@ et le projet respecte le [Versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Corrigé
+
+- **Scroll lent** : en faisant défiler la page lentement, avec de petits allers-retours, le décor de l'aventure et le chapitre souligné dans la navigation suivent maintenant la section lue, au lieu de rester bloqués sur la précédente. C'est aussi le cas en remontant depuis le bas de la page.
+
 ## [1.0.0] - 2026-12-09
 
 Première version publique du portfolio, en ligne sur remy-lagarre.netlify.app : deux façons de le lire, l'accès direct pour aller à l'essentiel, l'aventure pour le découvrir en jouant.

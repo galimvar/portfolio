@@ -91,6 +91,21 @@ describe('useActiveSection', () => {
 		expect(activeText()).toBe('profil')
 	})
 
+	it('comes back to the section still in the band when the newest one leaves it', () => {
+		// Slow scroll, with small back-and-forth movements (trackpad): the band (30% to 60%
+		// of the screen) often holds the end of one section AND the start of the next.
+		// #profil is in the band, #projets enters it: #projets is active. The visitor scrolls
+		// back up a little: #projets leaves, #profil never left, so the browser reports
+		// nothing about it. The section being read is #profil again.
+		render(<TestPage />)
+		triggerIntersection([{ id: 'profil', isIntersecting: true }])
+		triggerIntersection([{ id: 'projets', isIntersecting: true }])
+
+		triggerIntersection([{ id: 'projets', isIntersecting: false }])
+
+		expect(activeText()).toBe('profil')
+	})
+
 	it('ignores ids that have no matching section in the page', () => {
 		// Same situation as the header on /projets/:slug, where home sections don't exist.
 		// The fake observer throws on observe(null), like real browsers: rendering must not crash.
@@ -137,6 +152,18 @@ describe('useActiveSection', () => {
 			triggerIntersection([{ id: 'profil', isIntersecting: true }])
 
 			expect(activeText()).toBe('profil')
+		})
+
+		it('gives the band back to the observed section when leaving the bottom', () => {
+			// At the bottom, #contact is forced active. Scrolling back up a little, #projets is
+			// still in the band: it entered long ago, so the browser reports nothing new.
+			render(<TestPage />)
+			triggerIntersection([{ id: 'projets', isIntersecting: true }])
+			scrollPage({ scrollTop: 2200, viewportHeight: 800, pageHeight: 3000 })
+
+			scrollPage({ scrollTop: 2100, viewportHeight: 800, pageHeight: 3000 })
+
+			expect(activeText()).toBe('projets')
 		})
 
 		it('activates the last section on arrival when the whole page fits on the screen', () => {
